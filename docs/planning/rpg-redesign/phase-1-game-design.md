@@ -49,7 +49,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Character data and universe data are independent. | Choosing a character and choosing the universe to play in are separate decisions. |
 | The universe is the shared instance. | Every location has one history within that universe. Players and parties never get private copies of a location. |
 | Each character keeps a separate map for each universe. | Discovered locations persist between visits. Players can choose to share discoveries with other characters in that universe. |
-| Keep an automatic personal journal and an internal world journal. | Players should be able to review at least part of their own character's journal. They cannot browse the world journal. |
+| Keep an automatic personal journal and an internal world journal. | The personal journal links information to a mission once the character knows how it relates. Players cannot browse the world journal. |
 | A character retains faction membership, rank and standing. | A character who earned a faction's trust keeps that standing when visiting another universe. |
 | Faction standing is progression. | The narrative must be able to account for a visitor whose existing relationships change local opportunities or disrupt events. |
 
@@ -242,15 +242,17 @@ For example, a player might ask the dockmaster who worked the salvage shift. The
 
 ## Personal and world journals
 
-The personal journal follows the character's knowledge in each universe. Automatically record active and completed objectives, discovered clues and leads, relevant people and places, and conversation history. Let players add their own notes. Preserve who said what so players can weigh the evidence themselves.
+The personal journal follows the character's knowledge in each universe. Players can review active and completed objectives, automatically recorded discoveries, known contacts and locations, search conversations and add their own notes.
+
+Show an entry under a mission only when the character has learned why it matters to that mission. Until then, keep it available in the journal without a mission link or a clue label. If the character learns the connection later, link the earlier entry then. Preserve who said what so players can weigh the evidence themselves.
 
 The world journal is an internal record of significant events across sessions and changes of mode. A future news feed could draw on selected events to produce in-world reports while keeping the journal itself private.
 
-For example, the world journal could record who fired first in the convoy attack. A news report might mention only that the convoy came under fire. A pilot who questioned the dockmaster could review the dockmaster's claim that a tug pilot witnessed the first shot. The pilot still has to investigate that claim.
+For example, the dockmaster mentions a tug pilot who worked the night shift. The conversation stays searchable. Later, the investigator identifies that tug as the only vessel with a view of the first shot. The earlier remark now appears under the convoy investigation. The player still has to find out what the pilot actually saw.
 
-## Current question — personal journal visibility
+## Current question — campaign structure
 
-Should the personal journal flag the dockmaster's remark as a lead for the convoy investigation, or simply record who said what and let the player make the connection?
+Should each universe have an overarching story from the start, or should a central story emerge from the conflicts and characters the players choose to pursue?
 
 ## Remaining scope
 

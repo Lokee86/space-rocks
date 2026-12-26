@@ -46,7 +46,7 @@ Evaluate PostgreSQL for hosted data, SQLite for local play and Reliquary for mem
 
 Decide which discoveries change the universe, which become personal knowledge and which can be shared with other players.
 
-Trace one event into the internal world journal and two characters' personal journals. Define which personal entries players can see. Verify that reconnecting or switching universes reveals neither the world journal nor another character's private knowledge. Evaluate Reliquary or its individual libraries for storing and retrieving journal entries alongside the game's own records.
+Trace one event into the internal world journal and two characters' personal journals. Give both characters the same remark but let only one learn its relevance. Verify that both can find the remark and only the informed character sees the mission link. Check that reconnecting or switching universes reveals neither the world journal nor another character's private knowledge. Evaluate Reliquary or its individual libraries for storing and retrieving journal entries alongside the game's own records.
 
 **Output.** A data ownership specification covering identities, authoritative writes, save timing and recovery examples.
 
