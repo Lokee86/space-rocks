@@ -26,6 +26,7 @@ Space Rocks is exploring a multiplayer RPG where a player can bring an establish
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
 | Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
 | Some optional encounters can require a group. | Solo players can reach endgame without completing those encounters. |
+| Multiplayer encounters award personal loot. | Each eligible participant rolls independently. Balance drops so players have a reason to trade with one another. |
 | The narrative should give both settings comparable weight. | Give pilots and characters on foot opportunities to shape major events while leaving the choice of activities to the player. |
 | Jump gates connect sectors. | A sector is a space map where players pilot their ships. Gates let pilots cross long distances without crowding destinations together or requiring long stretches of empty travel. |
 | Players leave their ships to enter interiors. | An interior is an on-foot map, such as a station or a planetary outpost. |
@@ -45,7 +46,7 @@ A pilot who has earned a pirate faction's trust joins a friend's game. That stan
 
 Consider a pilot who hunts hostile ships and another player who explores stations on foot. Trace each player's path from starting equipment to endgame. A mandatory boarding fight would block the pilot. A compulsory fleet battle would block the player on foot. A mixed group should also be able to progress together.
 
-Direct player trading and basic crafting are possibilities. The need for a broader economy is undecided.
+Players should have opportunities to trade their finds. Trading rules, basic crafting and the need for a broader economy remain open.
 
 ## Exploration and travel
 
@@ -128,9 +129,13 @@ Give groups challenges that call for cooperation. If a threat appears in shared 
 
 Possible formats include encounters that players activate, dangerous locations, roaming threats and incursions. Robotic companions could help with some of these encounters. Decide later which formats to use and whether companions can fill any roles that would otherwise require another player.
 
-## Current question — cooperative loot
+## Personal loot and trading
 
-When two players defeat a boss together, should each get a personal loot roll or should they divide a shared set of drops?
+Players share the outcome of a fight. Each eligible participant gets an independent loot roll, so one player's reward leaves everyone else's chances intact. For example, a pilot who favours missiles might find a cannon that suits a friend's ship. Decide later how often gear for other builds drops and which items players can trade.
+
+## Current question — helping another crew
+
+If a pilot joins a boss fight already in progress and helps defeat the boss, should that contribution qualify them for personal loot even if they never joined the party?
 
 ## Remaining scope
 
