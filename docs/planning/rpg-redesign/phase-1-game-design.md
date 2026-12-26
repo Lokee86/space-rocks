@@ -23,6 +23,7 @@ Space Rocks is exploring a multiplayer RPG where a player can bring an establish
 | Decision | Consequence for play |
 | --- | --- |
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
+| Character progression is classless. | Players shape their on-foot builds through equipment, potentially alongside learned skills. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
 | Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
 | Some optional encounters can require a group. | Solo players can reach endgame without completing those encounters. |
@@ -174,9 +175,15 @@ Stored items persist in their original mode when the universe empties. Changing 
 
 The preferred rule is to remove any remaining items dropped by players when the last player leaves the entire universe. If a pilot drops a cannon and logs out while another player is still in a station elsewhere, that departure alone does not trigger cleanup. The rule would apply even if the next session uses the same mode. Uncollected encounter rewards and naturally occurring resources are separate questions.
 
-## Current question — character progression
+## Classless character builds
 
-Should players choose a class at character creation, develop a build freely through skills and equipment, or start with a specialization that leaves other paths open?
+Use the [ship loadout plan](../domains/gameplay/player-build-and-loadouts.md) as a starting point for on-foot equipment. The ship plan uses active modules to provide actions and passive modules to modify the build. Applying the same distinction on foot would give players one set of rules to learn.
+
+For example, a jump pack could grant a powered leap and a passive upgrade could shorten its cooldown. Whether a character can also learn skills independently of equipment remains open.
+
+## Current question — skills and gear
+
+If two characters equip identical gear, should they have the same combat abilities, or can learned skills give them different options?
 
 ## Remaining scope
 
