@@ -25,6 +25,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
 | The narrative engine works in the background. | Players experience what feels like an endlessly branching story through the people they meet, the choices they make and occasional surprises. |
 | The narrator can establish new facts when needed, directly or through the game engine. | Established facts stand even if no player has discovered them. The narrator cannot rewrite them or invent a replacement. |
+| NPC conversations support suggested replies and freeform text. | Players can choose a response or put it in their own words as the conversation unfolds. |
 | Character progression is classless. | Equipment determines combat abilities in the current design. Players can change their build by swapping gear. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
 | Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
@@ -197,9 +198,15 @@ The conventional simulation handles routine NPC behaviour and resolves gameplay 
 
 For example, if the convoy carried medicine, that fact stands even if nobody scanned it. If the recipient has never been established and the story needs one, the narrator can name a clinic. If the clinic needs another shipment, the narrator can use the game engine to create a delivery contract. Future conversations and events must respect the same facts.
 
-## Current question — NPC conversations
+## NPC conversations
 
-Should players be able to speak freely to NPCs, choose from written dialogue options, or use both?
+One approach is to give the NPC a concrete concern and interpret what the player means across several replies. A suggested response and a typed reply that communicate the same intent should have the same effect. If the player's meaning is unclear, the NPC can ask a natural follow-up.
+
+For example, the freighter captain fears an ambush on the way to testify. The player could select “I'll escort you to the hearing” or type “I'll fly with you.” If the captain asks “How far?” and the player replies “All the way to the tribunal,” the offer is clear. “I can't escort you” mentions the same topic but makes no promise. Whether the captain trusts the offer is a separate decision.
+
+## Current question — dialogue choices
+
+Should players who use only suggested replies have access to every meaningful outcome, or can a solution they propose in their own words open a path the suggestions never offer?
 
 ## Remaining scope
 
