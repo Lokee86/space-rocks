@@ -23,6 +23,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Decision | Consequence for play |
 | --- | --- |
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
+| The narrative engine works in the background. | Players experience what feels like an endlessly branching story through the people they meet, the choices they make and occasional surprises. |
 | Character progression is classless. | Equipment determines combat abilities in the current design. Players can change their build by swapping gear. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
 | Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
@@ -181,9 +182,17 @@ Use the [ship loadout plan](../domains/gameplay/player-build-and-loadouts.md) as
 
 For example, a jump pack could grant a powered leap and a passive upgrade could shorten its cooldown. Two characters with the same equipment would have the same combat abilities. Keep the arcade controls easy to learn and leave separate combat skill trees and proficiency ranks out of the initial design.
 
-## Current question — adaptive narrative
+## Adaptive narrative
 
-A pilot saves a merchant convoy without taking a mission. When the pilot next docks at the convoy's home station, what should be different because of that rescue?
+Give NPCs enough context to respond according to what they know and what they want. Use narration when the player needs context that the scene and the characters cannot readily convey. A choice can matter even if nobody immediately acknowledges it.
+
+For example, a pilot saves a merchant convoy and docks at its home station. The visit might pass without comment. Weeks later, the pilot needs a witness to a pirate attack. The freighter captain survived because of the rescue and saw who fired first. Whether she will testify could depend on who else she saw there.
+
+The player should be able to look back and understand how an unexpected turn grew out of earlier events. The engine can leave the connection for the player to make.
+
+## Current question — story facts
+
+If nobody has established what the convoy was carrying, should the cargo be fixed when the convoy appears, or can the narrative engine decide later as long as it respects everything already established?
 
 ## Remaining scope
 
