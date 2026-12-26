@@ -67,6 +67,8 @@ Review each candidate against the Phase 1 gameplay loop. Mark the features that 
 
 For exploration, trace one discovery from the first clue through investigation to its payoff. Use that example to evaluate navigation, search tools, hazards and rewards.
 
+Test [dynamic scaling](phase-1-game-design.md#universe-difficulty-and-dynamic-scaling) on each difficulty tier in space and on foot. Compare the same encounter with a starter build, an endgame build and both together. Check whether the newcomer survives ordinary hits and can influence the outcome, whether upgrades still help, and whether the tiers remain distinct. Repeat with the veteran joining or leaving mid-fight and check for sudden changes in boss health or incoming damage.
+
 **Output.** Focused system plans linked to the [gameplay planning index](../domains/gameplay/!INDEX.md). For each selected activity, define inputs, consequences, failure cases and a way to verify it in play.
 
 ## Phase 5 — Adaptive narrative framework

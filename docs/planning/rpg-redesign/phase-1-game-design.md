@@ -41,6 +41,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Death preserves encounter credit. | A participant still gets their personal loot roll and experience if the group wins before they return. |
 | The universe remembers Hardcore character deaths. | Those deaths remain part of its history across mode changes. Softcore deaths generally leave no lasting narrative record. |
 | Death penalties have multiple tiers. | The default carries moderate to severe consequences. Hardcore is optional. |
+| Each universe has a difficulty tier such as Easy, Normal or Hard. | Encounters scale dynamically with player power on every tier. Difficulty is independent of character modes such as Softcore and Hardcore. |
 | Players choose a mode at character creation. | Only characters of the same mode can occupy a universe together. All modes share its history across visits. |
 | Player storage is separate for each mode. | A Hardcore character cannot retrieve equipment stored in Softcore, even in the same universe. |
 | Each character has private storage and access to a shared stash for their account and mode. | Players can pass gear between their own characters in the same mode without arranging trades. |
@@ -271,9 +272,15 @@ The resolution belongs to the universe. A later visitor arrives in a world where
 
 To play the campaign again, create a new universe with a fresh campaign. An existing character can enter that universe and later return to the original one without resetting either campaign.
 
-## Current question — replay difficulty
+## Universe difficulty and dynamic scaling
 
-When an established character starts a fresh campaign, should the opening encounters have their usual difficulty or adapt to the character's equipment?
+The universe tier sets the intended challenge. Dynamic scaling applies from the opening encounters through endgame, including when an established character starts a fresh campaign.
+
+The hardest case is a shared encounter between players with very different equipment. A newcomer should be able to survive and contribute, and a veteran should still feel the benefit of better gear. One option to test is to narrow the gap in damage dealt and taken while keeping one shared boss, health pool and outcome. How to measure power and how much of the gap to preserve remain open.
+
+## Current question — playing together at different power levels
+
+If two equally skilled players fight the same boss with starter and endgame gear, how much stronger should the veteran feel after scaling?
 
 ## Remaining scope
 
