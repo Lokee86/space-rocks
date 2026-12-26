@@ -31,6 +31,7 @@ Space Rocks is exploring a multiplayer RPG where a player can bring an establish
 | Both map types use toroidal geometry. | Pilots can fly across a sector boundary and emerge on the opposite side. Interior layouts conceal the wrap so the space feels bounded. |
 | Universe generation combines authored story nodes with procedural variation. | The narrative can rely on key places or connections when a universe begins. Other details can vary between universes. |
 | Character data and universe data are independent. | Choosing a character and choosing the universe to play in are separate decisions. |
+| The universe is the shared instance. | Every location has one history within that universe. Players and parties never get private copies of a location. |
 | A character retains faction membership, rank and standing. | A character who earned a faction's trust keeps that standing when visiting another universe. |
 | Faction standing is progression. | The narrative must be able to account for a visitor whose existing relationships change local opportunities or disrupt events. |
 
@@ -107,9 +108,15 @@ Clearing a repeatable dungeon starts a recovery period. Players can pursue other
 
 Dungeon recovery is a candidate for real-world time. If enough time passes overnight, a new crew could occupy the shipyard by the next session while a battle elsewhere remains paused. The room could check the recovery deadline when it reopens. The clock choice and recovery duration remain open.
 
-## Current question — shared recovery
+## Shared dungeon state
 
-If one crew clears a dungeon and another arrives in the same universe a few minutes later, should the second crew find the site cleared or be able to start its own run?
+Each dungeon has one encounter state and one recovery timer per universe. If a second crew arrives during the shipyard raid, it finds the fight in progress. If it arrives after the first crew clears the yard, it finds the aftermath and shares the remaining recovery time. Both crews live with the same outcome.
+
+The server can simulate different sectors and interiors separately. When two crews enter the same location, they share the same simulation and story.
+
+## Current question — discovery records
+
+When one player discovers a hidden jump gate, should it appear on everyone's map in that universe, including players who join later, or should each character keep a separate record of discoveries there?
 
 ## Remaining scope
 
