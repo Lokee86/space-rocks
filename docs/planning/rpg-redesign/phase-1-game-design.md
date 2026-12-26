@@ -24,7 +24,8 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | --- | --- |
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
 | Keep the four existing arcade modes alongside the RPG. | Players can start an Arcade Survival, Score Attack, Free-for-all Deathmatch or Team Deathmatch session without starting a campaign. |
-| Arcade and RPG activities advance the same character progression. | Softcore characters can move between activities. Hardcore characters gain access to Arcade and standalone Mission play upon retirement. |
+| Arcade, one-shot missions and narrative play advance the same character progression. | Active Hardcore characters can enter narrative universes and one-shot missions. Retirement unlocks Arcade and preserves access to one-shot missions. |
+| Softcore Arcade participation carries a persistent equipment penalty once per round. | At round end, apply damage comparable to one narrative death regardless of the number of deaths in the round. |
 | Hardcore characters can retire voluntarily at any time. | Death or voluntary retirement permanently ends that character's narrative career, even if the campaign is unfinished. |
 | The campaign uses authored nodes centred on one conflict. | Players can find different paths through the same story. Separate subplots are outside the scope of Space Rocks. |
 | The author defines what resolves the central conflict. | Players choose how to reach that outcome. The narrator tells the ending from what actually happened, using the author's intentions and ideas as optional guidance. |
@@ -304,25 +305,29 @@ Keep all four modes playable as the RPG develops. The [original development road
 
 ## Shared progression
 
-All four arcade modes and campaign play contribute to the same progression. A Softcore pilot could earn currency in Score Attack, spend it on a ship module in the RPG and take that module into an arcade match. Hardcore progression moves in one direction, from narrative play to retirement.
+All four arcade modes, one-shot missions and campaign play contribute to the same progression. A Softcore pilot could earn currency in Score Attack, spend it on a ship module in the RPG and take that module into an arcade match.
 
 Keep campaign events and objectives with their universe. An arcade victory can advance the pilot without changing the outcome of a conflict in a saved universe. Compare reward rates across activities when tuning difficulty and match rules.
 
+## Softcore participation and death penalties
+
+In narrative play and one-shot missions, Softcore death penalties apply per death. In Arcade, endurance and repeated respawns are part of play. Apply persistent equipment damage once when the round ends. A pilot who survives the round and a pilot who dies five times each take roughly one death's worth of damage. This keeps farming costly without multiplying the penalty for repeated deaths.
+
 ## Hardcore retirement
 
-An active Hardcore character can play in narrative universes, including missions within the campaign. Arcade and standalone Mission modes become available only after retirement.
+An active Hardcore character can play in narrative universes and standalone one-shot missions. Death in either permanently ends the character's active career and triggers retirement, even if teammates finish the mission. Arcade remains unavailable while the character is active.
 
 Players can retire a living Hardcore character at any time, including before the first campaign objective. They never need to finish a campaign or deliberately die to unlock retirement. The universe remembers a death as a death. Voluntary retirement leaves the character alive in the story.
 
-Both paths are irreversible for that character across all universes. The retired character keeps their personal inventory and can continue progressing in Arcade and standalone Missions. They can no longer trade with active Hardcore characters or access the active Hardcore stash. This prevents arcade rewards from flowing back into active Hardcore play.
+Both paths are irreversible for that character across all universes. The retired character keeps their personal inventory and can continue progressing in Arcade and one-shot missions. They can no longer trade with active Hardcore characters or access the active Hardcore stash. This prevents arcade rewards from flowing back into active Hardcore play.
 
-## Current question — Softcore arcade deaths
+## Current question — one-shot mission groups
 
-Should a Softcore pilot who loses a ship in Deathmatch pay for repairs afterward, or should the consequences stay within the match?
+Can active and retired Hardcore characters play a one-shot mission together when only the active characters risk permanent retirement?
 
 ## Remaining scope
 
-Address remaining questions about solo and cooperative play, character progression, universe creation, player agency, adaptive narrative and Softcore arcade death rules.
+Address remaining questions about solo and cooperative play, character progression, universe creation, player agency and adaptive narrative.
 
 Keep proposed activities, faction-wide consequences, other NPC memory rules and hosting details open until their effects on the gameplay loop are clear.
 
