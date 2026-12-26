@@ -276,11 +276,13 @@ To play the campaign again, create a new universe with a fresh campaign. An exis
 
 The universe tier sets the intended challenge. Dynamic scaling applies from the opening encounters through endgame, including when an established character starts a fresh campaign.
 
-The hardest case is a shared encounter between players with very different equipment. A newcomer should be able to survive and contribute, and a veteran should still feel the benefit of better gear. One option to test is to narrow the gap in damage dealt and taken while keeping one shared boss, health pool and outcome. How to measure power and how much of the gap to preserve remain open.
+In a difficult shared encounter, both players should be able to influence the outcome even when one has starter gear and the other has endgame gear. Better equipment should let the veteran shoulder more of the fight and recover from a teammate's mistakes. The newcomer's participation should still make a noticeable difference to the group's chances.
 
-## Current question — playing together at different power levels
+One option to test is to narrow the gap in damage dealt and taken while keeping one shared boss, health pool and outcome. How to measure power and how much of the gap to preserve remain open. This balance goal leaves the existing rules for participation credit and personal loot intact.
 
-If two equally skilled players fight the same boss with starter and endgame gear, how much stronger should the veteran feel after scaling?
+## Current question — difficulty and loot
+
+Should the best equipment be obtainable on every difficulty with better odds on harder tiers, or should some equipment be exclusive to higher difficulties?
 
 ## Remaining scope
 

@@ -69,6 +69,8 @@ For exploration, trace one discovery from the first clue through investigation t
 
 Test [dynamic scaling](phase-1-game-design.md#universe-difficulty-and-dynamic-scaling) on each difficulty tier in space and on foot. Compare the same encounter with a starter build, an endgame build and both together. Check whether the newcomer survives ordinary hits and can influence the outcome, whether upgrades still help, and whether the tiers remain distinct. Repeat with the veteran joining or leaving mid-fight and check for sudden changes in boss health or incoming damage.
 
+In a difficult two-player fight, have the newcomer miss a key attack. Repeat with better gear on the other player and check whether the upgrade helps the pair recover. Then keep both loadouts fixed and compare runs where the newcomer contributes throughout with runs where they stand aside. Look for a clear benefit from both the upgrade and the newcomer's participation.
+
 **Output.** Focused system plans linked to the [gameplay planning index](../domains/gameplay/!INDEX.md). For each selected activity, define inputs, consequences, failure cases and a way to verify it in play.
 
 ## Phase 5 — Adaptive narrative framework
