@@ -27,6 +27,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | The narrator can establish new facts when needed, directly or through the game engine. | Established facts stand even if no player has discovered them. The narrator cannot rewrite them or invent a replacement. |
 | NPC conversations support suggested replies and freeform text. | Players can choose a response or put it in their own words as the conversation unfolds. |
 | Freeform dialogue can open paths beyond the suggested replies. | A new plan can proceed when the game mechanics support it and the NPC has a believable reason to agree. |
+| Mission objectives generally describe the outcome players need to achieve. | Players can change tactics or discover an unexpected solution and still satisfy the same objective. |
 | Character progression is classless. | Equipment determines combat abilities in the current design. Players can change their build by swapping gear. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
 | Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
@@ -209,11 +210,17 @@ For example, the freighter captain fears an ambush on the way to testify. The pl
 
 Recognizing a familiar intent is only one use of freeform dialogue. When a player proposes an unexpected solution, consider whether the game can carry it out and whether the NPC would agree given their knowledge, motives and circumstances. Evaluate those questions separately.
 
-For example, the player might suggest staging the captain's death. If the game can represent the pirates believing a false report while the captain remains alive, the plan is possible. She might still refuse because the deception would put her crew at risk. Even if she agrees, the players still have to convince the pirates.
+For example, the player might suggest staging the captain's death. If the game can represent the pirates believing a false report while the captain remains alive, the plan is possible. She might still refuse because the deception would put her crew at risk. Even if she agrees, the player can still change course.
 
-## Current question — following through on a plan
+## Mission objectives and player plans
 
-When an NPC agrees to a player-devised plan, should the game add it to the mission log with objectives or leave the player to work out the steps?
+Suppose the tribunal needs to establish who fired first. The captain is a potential witness, the pirates threaten her safety and staging her death is one possible way to protect her. The objective could read “Establish who fired first.” If authenticated flight recordings settle the question, the player can succeed without ever meeting the pirates. Fooling the pirates alone leaves the question unanswered.
+
+Use the [objective runtime plan](../domains/gameplay/objectives-and-objective-runtime.md) to check the outcome against established game facts. Keep proposed steps optional unless the method itself matters to the goal. The consequences of actions already taken still belong to the story.
+
+## Current question — prior discoveries
+
+If a pilot already recovered the flight recording before learning about the hearing, should they be able to present it immediately, even if they never accepted a mission to investigate?
 
 ## Remaining scope
 
