@@ -29,6 +29,7 @@ Space Rocks is exploring a multiplayer RPG where a player can bring an establish
 | Multiplayer encounters award personal loot. | Each eligible participant rolls independently. Balance drops so players have a reason to trade with one another. |
 | Any contribution that brings a character into combat in an encounter qualifies them for personal loot and experience from that encounter. | Players can help another crew without joining its party or meeting a minimum damage quota. |
 | Death preserves encounter credit. | A participant still gets their personal loot roll and experience if the group wins before they return. |
+| The universe remembers Hardcore character deaths. | Those deaths remain part of its history across mode changes. Softcore deaths generally leave no lasting narrative record. |
 | Death penalties have multiple tiers. | The default carries moderate to severe consequences. Hardcore is optional. |
 | Players choose a mode at character creation. | Only characters of the same mode can occupy a universe together. All modes share its history across visits. |
 | Player storage is separate for each mode. | A Hardcore character cannot retrieve equipment stored in Softcore, even in the same universe. |
@@ -148,6 +149,14 @@ In [Phase 2](planning-roadmap.md), consider tracking which encounters a characte
 
 The exact losses, recovery options and meaning of hardcore remain open. When defining each tier, consider what happens to a ship and its cargo in space and to a character's equipment on foot. Preserve credit for the encounter in either setting.
 
+## Death and narrative memory
+
+When a Softcore encounter resets after a death, restore the participating NPCs' memories and health together. Use the same point in time for both, either the start of combat or just before the encounter began. Preserve earlier memories and any injuries the NPCs already had at that point.
+
+For example, a wounded guard who already knows the pilot still recognizes them on a retry. The guard returns to the health they had at the chosen point and forgets what happened during the failed attempt.
+
+The reset point and the trigger for a group encounter remain open. Keep narrative memory separate from the rules for death penalties and contribution credit.
+
 ## Universe entry rules
 
 An empty universe has no active mode. The first character to enter sets the active mode for the whole universe, across all sectors and interiors. Every subsequent arrival must match that mode. The rule holds even if the first character leaves while others remain. When the last character leaves, the universe keeps its state and any mode can enter next.
@@ -160,7 +169,11 @@ Stored items persist in their original mode when the universe empties. Changing 
 
 The preferred rule is to remove any remaining items dropped by players when the last player leaves the entire universe. If a pilot drops a cannon and logs out while another player is still in a station elsewhere, that departure alone does not trigger cleanup. The rule would apply even if the next session uses the same mode. Uncollected encounter rewards and naturally occurring resources are separate questions.
 
-## Current question — storage within a mode
+## Current question — Softcore group encounters
+
+If one Softcore character dies while others keep fighting, should NPC health and memories reset only if the encounter ends in failure for the whole group?
+
+## Open question — storage within a mode
 
 Should characters on the same account playing the same mode have a shared stash, private storage for each character, or both?
 
@@ -168,7 +181,7 @@ Should characters on the same account playing the same mode have a shared stash,
 
 Address solo and cooperative play, character progression, universe creation, player agency, adaptive narrative and the place of arcade modes.
 
-Keep proposed activities, faction-wide consequences, individual NPC memories, limits on transferring possessions and hosting details open until their effects on the gameplay loop are clear.
+Keep proposed activities, faction-wide consequences, other NPC memory rules, limits on transferring possessions and hosting details open until their effects on the gameplay loop are clear.
 
 ## Related docs
 
