@@ -32,6 +32,7 @@ Space Rocks is exploring a multiplayer RPG where a player can bring an establish
 | Universe generation combines authored story nodes with procedural variation. | The narrative can rely on key places or connections when a universe begins. Other details can vary between universes. |
 | Character data and universe data are independent. | Choosing a character and choosing the universe to play in are separate decisions. |
 | The universe is the shared instance. | Every location has one history within that universe. Players and parties never get private copies of a location. |
+| Each character keeps a separate map for each universe. | Discovered locations persist between visits. Players can choose to share discoveries with other characters in that universe. |
 | A character retains faction membership, rank and standing. | A character who earned a faction's trust keeps that standing when visiting another universe. |
 | Faction standing is progression. | The narrative must be able to account for a visitor whose existing relationships change local opportunities or disrupt events. |
 
@@ -114,13 +115,19 @@ Each dungeon has one encounter state and one recovery timer per universe. If a s
 
 The server can simulate different sectors and interiors separately. When two crews enter the same location, they share the same simulation and story.
 
-## Current question — discovery records
+## Discovery records
 
-When one player discovers a hidden jump gate, should it appear on everyone's map in that universe, including players who join later, or should each character keep a separate record of discoveries there?
+Track map knowledge by both character and universe because procedural generation can change the geography. A pilot who finds a hidden gate in one universe remembers it on returning there. The same pilot starts a separate map in another universe. A second character on the same account also has an independent map.
+
+Sharing the gate adds it to the recipient's map for that universe. Other players can still discover it themselves. The gate's physical state remains shared by everyone.
+
+## Current question — solo and cooperative play
+
+Should a solo player be able to complete every dungeon and boss encounter, or should some optional endgame encounters require a group?
 
 ## Remaining scope
 
-Decide what players retain from discoveries between sessions. Then address solo and cooperative play, character progression, universe creation, player agency, adaptive narrative and the place of arcade modes.
+Address solo and cooperative play, character progression, universe creation, player agency, adaptive narrative and the place of arcade modes.
 
 Keep proposed activities, faction-wide consequences, individual NPC memories, limits on transferring possessions and hosting details open until their effects on the gameplay loop are clear.
 
