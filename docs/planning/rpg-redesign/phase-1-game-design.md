@@ -233,9 +233,15 @@ One branch of the convoy investigation illustrates the structure.
 | Three clues for who fired first | The captain's eyewitness account, the freighter's flight recording or the station's time-stamped sensor log. Each identifies the first shooter. |
 | Three leads to the flight recorder | A salvage bulletin lists the wreck's coordinates, a tug pilot can guide the player to it, or a scanner can home in on the recorder's beacon. |
 
-## Current question — offering hints
+## Asking for leads
 
-If a player gets stuck, should the narrator arrange a natural opportunity to encounter an existing lead, or leave it to the player to seek help?
+Players who want a lead can ask NPCs through suggested replies or freeform dialogue. NPCs respond according to what they know and are willing to share. The narrator does not try to infer that a player is stuck or arrange hints based on a lack of progress.
+
+For example, a player might ask the dockmaster who worked the salvage shift. The dockmaster could name the tug pilot who towed wreckage from the attack. A player exploring independently could still find the salvage bulletin or pick up the recorder's beacon.
+
+## Current question — keeping track of leads
+
+If the dockmaster names the tug pilot, should the game automatically record that lead in the character's journal or let the player decide what to save?
 
 ## Remaining scope
 
