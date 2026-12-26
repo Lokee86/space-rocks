@@ -30,6 +30,7 @@ Space Rocks is exploring a multiplayer RPG where a player can bring an establish
 | Any contribution that brings a character into combat in an encounter qualifies them for personal loot and experience from that encounter. | Players can help another crew without joining its party or meeting a minimum damage quota. |
 | Death preserves encounter credit. | A participant still gets their personal loot roll and experience if the group wins before they return. |
 | Death penalties have multiple tiers. | The default carries moderate to severe consequences. Hardcore is optional. |
+| A character's death penalty tier affects which universes they can join. | Each universe checks the character's tier against its entry rules. Players should expect to play with others on the same tier by default. |
 | The narrative should give both settings comparable weight. | Give pilots and characters on foot opportunities to shape major events while leaving the choice of activities to the player. |
 | Jump gates connect sectors. | A sector is a space map where players pilot their ships. Gates let pilots cross long distances without crowding destinations together or requiring long stretches of empty travel. |
 | Players leave their ships to enter interiors. | An interior is an on-foot map, such as a station or a planetary outpost. |
@@ -146,9 +147,15 @@ In [Phase 2](planning-roadmap.md), consider tracking which encounters a characte
 
 The exact losses, recovery options and meaning of hardcore remain open. When defining each tier, consider what happens to a ship and its cargo in space and to a character's equipment on foot. Preserve credit for the encounter in either setting.
 
-## Current question — choosing a death penalty
+## Universe entry rules
 
-When a character visits another universe, should their death penalty travel with them or follow the rules of the universe they join?
+Keep admission separate from the penalties a character faces after joining. For example, a hardcore universe could admit only hardcore characters. This would prevent a character on a less punishing tier from farming gear at lower risk and bringing it into that universe to trade.
+
+Which tiers can mix and whether a universe can change a visitor's penalties remain open.
+
+## Current question — compatible tiers
+
+Should every universe require an exact tier match, or should some non-hardcore tiers be able to play together?
 
 ## Remaining scope
 
