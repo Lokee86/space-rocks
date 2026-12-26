@@ -22,6 +22,8 @@ Space Rocks is exploring a multiplayer RPG where a player can bring an establish
 
 | Decision | Consequence for play |
 | --- | --- |
+| Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
+| Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
 | Character data and universe data are independent. | Choosing a character and choosing the universe to play in are separate decisions. |
 | A character retains faction membership, rank and standing. | A character who earned a faction's trust keeps that standing when visiting another universe. |
 | Faction standing is progression. | The narrative must be able to account for a visitor whose existing relationships change local opportunities or disrupt events. |
@@ -30,13 +32,19 @@ Space Rocks is exploring a multiplayer RPG where a player can bring an establish
 
 A pilot who has earned a pirate faction's trust joins a friend's game. That standing travels with the pilot. A contact could offer access to a job that the host could not obtain alone. Whether the crew takes it and how the local authorities respond are matters for play. The specific job remains illustrative.
 
-## Current question
+## Session design
 
-What do you picture a player spending most of a typical Space Rocks session doing?
+Consider a pilot who spends the evening hunting hostile ships and another who spends it exploring a station on foot. Both are representative players. When evaluating progression, check whether a preferred play style repeatedly forces someone into the other one to obtain essential upgrades. How far a player can specialize remains open.
+
+Direct player trading and basic crafting are possibilities. The need for a broader economy is undecided.
+
+## Current question — exploration
+
+Do you picture exploration as an activity players might choose for an entire session, primarily a way to find their next fight or mission, or a mix of both?
 
 ## Remaining scope
 
-Use the answer to describe a representative session, the decisions players make repeatedly and what carries into their next session. Then address solo and cooperative play, character progression, the balance between flight and on-foot activities, universe creation, player agency, adaptive narrative and the place of arcade modes.
+Describe what players can discover in space and on foot, what makes a discovery worthwhile and what carries into their next session. Then address solo and cooperative play, character progression, universe creation, player agency, adaptive narrative and the place of arcade modes.
 
 Keep proposed activities, faction-wide consequences, individual NPC memories, limits on transferring possessions and hosting details open until their effects on the gameplay loop are clear.
 

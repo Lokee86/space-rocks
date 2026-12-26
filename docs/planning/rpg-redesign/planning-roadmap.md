@@ -24,6 +24,8 @@ The phases below describe the order of design decisions. Phase 7 turns those dec
 
 Describe a typical session from the player's perspective. Establish the core activity, the choices that make it interesting and the reason to return. Cover character creation and progression, solo and cooperative play, creating or joining a universe, flight, on-foot play, exploration, combat, trading and resource gathering. Define how adaptive narrative responds to player agency and where standalone arcade modes fit.
 
+Give exploration a dedicated design pass. Describe what motivates a player to leave a known route, what they might discover in space or on foot and why the discovery matters. Check the loop against players who prefer to spend most of their time in either setting.
+
 **Output.** A high-level game design document with an example session, a repeatable gameplay loop, a first playable scope and explicit deferrals. Use the [player experience plan](../domains/gameplay/player-experience-systems.md) to identify what changes.
 
 ## Phase 2 — World and simulation architecture
@@ -32,6 +34,8 @@ Define the lifetimes of a universe, room, location, match and mission. Evaluate 
 
 Trace a pilot docking while a second pilot keeps flying. Account for the ship, the pilot, old input, the new scene and the last player leaving either location. Compare the proposed behavior with [session lifecycle](../domains/platform/multiplayer-session-and-lifecycle.md) and [participation rules](../domains/gameplay/participation-and-joining.md).
 
+For exploration, distinguish a location existing in the universe from a character learning about it. Decide how players reach unknown places and how the world handles a return visit.
+
 **Output.** A server and client architecture plan showing who owns each transition, how a failed transfer recovers and which assumptions need a prototype.
 
 ## Phase 3 — Persistence and data ownership
@@ -39,6 +43,8 @@ Trace a pilot docking while a second pilot keeps flying. Account for the ship, t
 Map account, character, universe and shared definition data to their owners. Trace an item from a world pickup to a ship, through a trade and across a universe change. Decide how to handle concurrent use, interrupted saves, restored timelines and duplicate grants.
 
 Evaluate PostgreSQL for hosted data, SQLite for local play and Reliquary for memories. Specify save boundaries, migrations, recovery, portability and the treatment of locally earned progress in hosted play. Consult [inventory and hangar](../domains/gameplay/inventory-and-hangar.md) and [compatibility and migrations](../domains/technical/compatibility-versioning-and-migrations.md).
+
+Decide which discoveries change the universe, which become personal knowledge and which can be shared with other players.
 
 **Output.** A data ownership specification covering identities, authoritative writes, save timing and recovery examples.
 
@@ -52,6 +58,8 @@ Review each candidate against the Phase 1 gameplay loop. Mark the features that 
 | Spacecraft | Ship classes, modules, loadouts, damage, repair, cargo, docking, boarding and space combat |
 | Universe | Systems, locations, factions, markets, NPC populations, encounter generation and environment simulation |
 | Activities | Mining, salvage, trading, exploration, missions, contracts, crafting, manufacturing, piracy and bounty hunting |
+
+For exploration, trace one discovery from the first clue through investigation to its payoff. Use that example to evaluate navigation, search tools, hazards and rewards.
 
 **Output.** Focused system plans linked to the [gameplay planning index](../domains/gameplay/!INDEX.md). For each selected activity, define inputs, consequences, failure cases and a way to verify it in play.
 
