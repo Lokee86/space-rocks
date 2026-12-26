@@ -16,14 +16,14 @@ Describe the experience a player returns to, then use that experience to decide 
 
 ## Overview
 
-Space Rocks is exploring a multiplayer RPG where a player can bring an established character into a shared universe. The character carries progression across visits. The universe has its own history. Adaptive narrative should accommodate the consequences when a visitor changes events.
+Space Rocks is a multiplayer action RPG with simple arcade combat in space and on foot. The adaptive narrative engine is the central feature. Players bring established characters into a shared universe with its own history. What they do there should shape the stories they encounter on later visits.
 
 ## Agreed direction
 
 | Decision | Consequence for play |
 | --- | --- |
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
-| Character progression is classless. | Players shape their on-foot builds through equipment, potentially alongside learned skills. |
+| Character progression is classless. | Equipment determines combat abilities in the current design. Players can change their build by swapping gear. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
 | Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
 | Some optional encounters can require a group. | Solo players can reach endgame without completing those encounters. |
@@ -179,11 +179,11 @@ The preferred rule is to remove any remaining items dropped by players when the 
 
 Use the [ship loadout plan](../domains/gameplay/player-build-and-loadouts.md) as a starting point for on-foot equipment. The ship plan uses active modules to provide actions and passive modules to modify the build. Applying the same distinction on foot would give players one set of rules to learn.
 
-For example, a jump pack could grant a powered leap and a passive upgrade could shorten its cooldown. Whether a character can also learn skills independently of equipment remains open.
+For example, a jump pack could grant a powered leap and a passive upgrade could shorten its cooldown. Two characters with the same equipment would have the same combat abilities. Keep the arcade controls easy to learn and leave separate combat skill trees and proficiency ranks out of the initial design.
 
-## Current question — skills and gear
+## Current question — adaptive narrative
 
-If two characters equip identical gear, should they have the same combat abilities, or can learned skills give them different options?
+A pilot saves a merchant convoy without taking a mission. When the pilot next docks at the convoy's home station, what should be different because of that rescue?
 
 ## Remaining scope
 
