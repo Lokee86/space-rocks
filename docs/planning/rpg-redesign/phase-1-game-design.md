@@ -23,6 +23,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Decision | Consequence for play |
 | --- | --- |
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
+| Keep the four existing arcade modes alongside the RPG. | Players can start an Arcade Survival, Score Attack, Free-for-all Deathmatch or Team Deathmatch session without starting a campaign. |
 | The campaign uses authored nodes centred on one conflict. | Players can find different paths through the same story. Separate subplots are outside the scope of Space Rocks. |
 | The author defines what resolves the central conflict. | Players choose how to reach that outcome. The narrator tells the ending from what actually happened, using the author's intentions and ideas as optional guidance. |
 | Each universe remains playable indefinitely after the campaign ends. | Players can return to the consequences of their choices. Replaying the campaign starts in a new universe. |
@@ -295,13 +296,17 @@ All recipes are available even before the player collects any ingredients. A pla
 
 One option is to reuse recipes for upgrades and modifications by including an existing item as an ingredient. An upgrade might improve a cannon's cooling. A modification might trade sustained fire for a stronger burst. Both uses remain open.
 
-## Current question — standalone arcade modes
+## Standalone arcade modes
 
-Should the existing arcade modes remain playable alongside the RPG as standalone options?
+Keep all four modes playable as the RPG develops. The [original development roadmap](../development-roadmap.md) remains a source of planned work for both parts of the game. Its ship loadouts, equipment and encounter systems are candidates for reuse. Additional arcade modes and completing more of that roadmap are options for later releases. Their scope and timing remain open.
+
+## Current question — arcade rewards
+
+Should playing a standalone arcade match earn anything a player can use in the RPG, or should arcade and campaign progression stay separate?
 
 ## Remaining scope
 
-Address solo and cooperative play, character progression, universe creation, player agency, adaptive narrative and the place of arcade modes.
+Address remaining questions about solo and cooperative play, character progression, universe creation, player agency, adaptive narrative and arcade rewards.
 
 Keep proposed activities, faction-wide consequences, other NPC memory rules and hosting details open until their effects on the gameplay loop are clear.
 

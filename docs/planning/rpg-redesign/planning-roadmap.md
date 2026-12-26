@@ -103,6 +103,8 @@ Review networking, generated packet schemas, simulation budgets, Godot scene tra
 
 Compare each existing system and plan with the agreed design. Review main, the modes and match rules branch, and preserved P4 work separately. Check implementation, tests and dependencies before assigning a disposition.
 
+Retain the four [standalone arcade modes](phase-1-game-design.md#standalone-arcade-modes). For changes to shared systems, verify that each mode can still start, play through to its own end condition and report results without loading a campaign. Identify which parts of the original roadmap serve both arcade and RPG play. Schedule any extra modes and remaining arcade work separately from the first playable campaign.
+
 | Disposition | Meaning |
 | --- | --- |
 | Retain | The existing design meets the requirement. |
