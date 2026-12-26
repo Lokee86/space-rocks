@@ -37,6 +37,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
 | Some optional encounters can require a group. | Solo players can reach endgame without completing those encounters. |
 | Multiplayer encounters award personal loot. | Each eligible participant rolls independently. Balance drops so players have a reason to trade with one another. |
+| Players can sell unwanted gear to NPC merchants or dismantle it for crafting materials. | Simple recipes give players a use for spare equipment even when they have no trading partner. |
 | Any contribution that brings a character into combat in an encounter qualifies them for personal loot and experience from that encounter. | Players can help another crew without joining its party or meeting a minimum damage quota. |
 | Death preserves encounter credit. | A participant still gets their personal loot roll and experience if the group wins before they return. |
 | The universe remembers Hardcore character deaths. | Those deaths remain part of its history across mode changes. Softcore deaths generally leave no lasting narrative record. |
@@ -66,7 +67,7 @@ A pilot who has earned a pirate faction's trust joins a friend's game. That stan
 
 Consider a pilot who hunts hostile ships and another player who explores stations on foot. Trace each player's path from starting equipment to endgame. A mandatory boarding fight would block the pilot. A compulsory fleet battle would block the player on foot. A mixed group should also be able to progress together.
 
-Players can trade their finds freely within the same mode. Basic crafting and the need for a broader economy remain open.
+Players can trade their finds freely within the same mode, sell them to merchants for currency or dismantle them for materials. The need for a broader economy remains open.
 
 ## Exploration and travel
 
@@ -287,9 +288,15 @@ Keep most ship and on-foot equipment obtainable on Easy, Normal and Hard. A play
 
 For example, a Softcore pilot finds a cannon that drops only on Hard. In a Normal universe that pilot can trade it to another Softcore pilot who has never played on Hard. The recipient can equip it on Normal. The cannon stays within Softcore under the same trading and storage rules as any other item.
 
-## Current question — unwanted equipment
+## Crafting and equipment changes
 
-When players find equipment they have no use for and nobody wants to trade, should they be able to sell it to NPC merchants, dismantle it for materials, or both?
+Keep crafting simple. Players combine materials according to a recipe to make an item. For example, a player could dismantle a spare cannon and use the recovered parts and some alloy to build a cooling module.
+
+One option is to reuse recipes for upgrades and modifications by including an existing item as an ingredient. An upgrade might improve a cannon's cooling. A modification might trade sustained fire for a stronger burst. Both uses remain open.
+
+## Current question — learning recipes
+
+Should recipes become available as players find the ingredients, or should some require blueprints earned through play?
 
 ## Remaining scope
 

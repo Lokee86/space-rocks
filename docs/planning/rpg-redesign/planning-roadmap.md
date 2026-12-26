@@ -73,6 +73,8 @@ In a difficult two-player fight, have the newcomer miss a key attack. Repeat wit
 
 Check [difficulty and loot](phase-1-game-design.md#difficulty-and-loot) for ships and on-foot characters. Compare the odds of finding the same item across tiers and the expected time to earn it once longer fights are taken into account. Verify that most equipment can drop on every tier and that Hard has exclusive drops.
 
+Trace two uses of the same unwanted item in separate runs. Sell it to a merchant in one run. In the other, dismantle it and use the [stackable materials](../domains/gameplay/inventory-and-hangar.md) in a [simple recipe](phase-1-game-design.md#crafting-and-equipment-changes). Check that each transaction consumes its inputs and grants its output once. Evaluate whether the same recipe system could support optional gear upgrades and modifications.
+
 **Output.** Focused system plans linked to the [gameplay planning index](../domains/gameplay/!INDEX.md). For each selected activity, define inputs, consequences, failure cases and a way to verify it in play.
 
 ## Phase 5 — Adaptive narrative framework
