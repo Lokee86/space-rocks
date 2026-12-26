@@ -101,9 +101,15 @@ One option is to give the dungeon a recurring loot table. For example, a pirate 
 
 Decide whether successors inherit drops directly or draw from a shared dungeon table, which rewards remain unique, and whether some locations serve only a single story event. For repeatable sites, consider what draws new occupants, how long that takes and how players learn the site is active again.
 
-## Current question — dungeon recovery
+## Dungeon recovery
 
-Should players be able to start another run at the same dungeon immediately, or should they have a reason to visit other locations while it recovers?
+Clearing a repeatable dungeon starts a recovery period. Players can pursue other activities before the next run. Recovery brings back a playable encounter while preserving the story boss's death.
+
+Dungeon recovery is a candidate for real-world time. If enough time passes overnight, a new crew could occupy the shipyard by the next session while a battle elsewhere remains paused. The room could check the recovery deadline when it reopens. The clock choice and recovery duration remain open.
+
+## Current question — shared recovery
+
+If one crew clears a dungeon and another arrives in the same universe a few minutes later, should the second crew find the site cleared or be able to start its own run?
 
 ## Remaining scope
 
