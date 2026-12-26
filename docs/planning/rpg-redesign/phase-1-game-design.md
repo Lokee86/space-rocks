@@ -24,6 +24,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | --- | --- |
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
 | Keep the four existing arcade modes alongside the RPG. | Players can start an Arcade Survival, Score Attack, Free-for-all Deathmatch or Team Deathmatch session without starting a campaign. |
+| Arcade and RPG activities advance the same character progression. | Players keep their progress when switching activities. Softcore and Hardcore remain separate. |
 | The campaign uses authored nodes centred on one conflict. | Players can find different paths through the same story. Separate subplots are outside the scope of Space Rocks. |
 | The author defines what resolves the central conflict. | Players choose how to reach that outcome. The narrator tells the ending from what actually happened, using the author's intentions and ideas as optional guidance. |
 | Each universe remains playable indefinitely after the campaign ends. | Players can return to the consequences of their choices. Replaying the campaign starts in a new universe. |
@@ -300,13 +301,19 @@ One option is to reuse recipes for upgrades and modifications by including an ex
 
 Keep all four modes playable as the RPG develops. The [original development roadmap](../development-roadmap.md) remains a source of planned work for both parts of the game. Its ship loadouts, equipment and encounter systems are candidates for reuse. Additional arcade modes and completing more of that roadmap are options for later releases. Their scope and timing remain open.
 
-## Current question — arcade rewards
+## Shared progression
 
-Should playing a standalone arcade match earn anything a player can use in the RPG, or should arcade and campaign progression stay separate?
+All four arcade modes and campaign play contribute to the same progression. Experience, currency and equipment earned in either can benefit the same character in the other. For example, a pilot could earn currency in Score Attack, spend it on a ship module in the RPG and take that module into an arcade match.
+
+Keep campaign events and objectives with their universe. An arcade victory can advance the pilot without changing the outcome of a conflict in a saved universe. Compare reward rates across activities when tuning difficulty and match rules.
+
+## Current question — arcade deaths
+
+If a Hardcore pilot loses a ship in Deathmatch, should that loss affect only the match or also carry the character's usual Hardcore consequences?
 
 ## Remaining scope
 
-Address remaining questions about solo and cooperative play, character progression, universe creation, player agency, adaptive narrative and arcade rewards.
+Address remaining questions about solo and cooperative play, character progression, universe creation, player agency, adaptive narrative and arcade death rules.
 
 Keep proposed activities, faction-wide consequences, other NPC memory rules and hosting details open until their effects on the gameplay loop are clear.
 
