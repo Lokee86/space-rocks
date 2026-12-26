@@ -46,6 +46,8 @@ Evaluate PostgreSQL for hosted data, SQLite for local play and Reliquary for mem
 
 Decide which discoveries change the universe, which become personal knowledge and which can be shared with other players.
 
+Trace one event into the world journal and two characters' personal journals. Check what each character can read after reconnecting or switching universes. Evaluate Reliquary or its individual libraries for storing and retrieving journal entries alongside the game's own records.
+
 **Output.** A data ownership specification covering identities, authoritative writes, save timing and recovery examples.
 
 ## Phase 4 — Gameplay systems
@@ -66,6 +68,8 @@ For exploration, trace one discovery from the first clue through investigation t
 ## Phase 5 — Adaptive narrative framework
 
 Define which authoritative events the narrative system may observe, which changes it may propose and how the game validates them. Cover NPC memory and cognition, faction behavior, dynamic missions, continuity across sessions, local inference budgets and play when inference is unavailable.
+
+Use the [journal example](phase-1-game-design.md#personal-and-world-journals) to test whether the narrator and NPCs can recall relevant events while keeping private discoveries, witness claims and established facts distinct.
 
 Evaluate a Rust component alongside the Go simulation. Identify which capabilities could belong to Enclave and which depend on Space Rocks. Trace a completed contract through a delayed response, a duplicate response and an unavailable model.
 
