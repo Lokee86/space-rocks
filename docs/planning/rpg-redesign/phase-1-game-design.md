@@ -42,6 +42,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | The universe remembers Hardcore character deaths. | Those deaths remain part of its history across mode changes. Softcore deaths generally leave no lasting narrative record. |
 | Death penalties have multiple tiers. | The default carries moderate to severe consequences. Hardcore is optional. |
 | Each universe has a difficulty tier such as Easy, Normal or Hard. | Encounters scale dynamically with player power on every tier. Difficulty is independent of character modes such as Softcore and Hardcore. |
+| Higher difficulties improve drop rates. Hard also offers a limited selection of exclusive equipment. | Players can find most gear on any difficulty and have specific items to pursue on Hard. |
 | Players choose a mode at character creation. | Only characters of the same mode can occupy a universe together. All modes share its history across visits. |
 | Player storage is separate for each mode. | A Hardcore character cannot retrieve equipment stored in Softcore, even in the same universe. |
 | Each character has private storage and access to a shared stash for their account and mode. | Players can pass gear between their own characters in the same mode without arranging trades. |
@@ -280,9 +281,13 @@ In a difficult shared encounter, both players should be able to influence the ou
 
 One option to test is to narrow the gap in damage dealt and taken while keeping one shared boss, health pool and outcome. How to measure power and how much of the gap to preserve remain open. This balance goal leaves the existing rules for participation credit and personal loot intact.
 
-## Current question — difficulty and loot
+## Difficulty and loot
 
-Should the best equipment be obtainable on every difficulty with better odds on harder tiers, or should some equipment be exclusive to higher difficulties?
+Keep most ship and on-foot equipment obtainable on Easy, Normal and Hard. A player hunting a particular item from the shared pool has better odds on higher difficulties. Reserve a small part of the equipment pool for drops on Hard. The exact items, drop rates and trading rules remain open.
+
+## Current question — trading Hard rewards
+
+If a player finds a Hard-exclusive item, can they trade it to someone who has only played on Normal, or must each player earn that equipment on Hard?
 
 ## Remaining scope
 

@@ -71,6 +71,8 @@ Test [dynamic scaling](phase-1-game-design.md#universe-difficulty-and-dynamic-sc
 
 In a difficult two-player fight, have the newcomer miss a key attack. Repeat with better gear on the other player and check whether the upgrade helps the pair recover. Then keep both loadouts fixed and compare runs where the newcomer contributes throughout with runs where they stand aside. Look for a clear benefit from both the upgrade and the newcomer's participation.
 
+Check [difficulty and loot](phase-1-game-design.md#difficulty-and-loot) for ships and on-foot characters. Compare the odds of finding the same item across tiers and the expected time to earn it once longer fights are taken into account. Verify that most equipment can drop on every tier and that Hard has exclusive drops.
+
 **Output.** Focused system plans linked to the [gameplay planning index](../domains/gameplay/!INDEX.md). For each selected activity, define inputs, consequences, failure cases and a way to verify it in play.
 
 ## Phase 5 — Adaptive narrative framework
