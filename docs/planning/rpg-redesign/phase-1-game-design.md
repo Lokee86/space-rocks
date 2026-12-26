@@ -24,6 +24,7 @@ Space Rocks is exploring a multiplayer RPG where a player can bring an establish
 | --- | --- |
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
+| Jump gates connect distinct space maps. | Pilots fly locally and jump across the long distances between maps. This keeps destinations within a useful flying distance without crowding the universe or requiring long stretches of empty travel. |
 | Character data and universe data are independent. | Choosing a character and choosing the universe to play in are separate decisions. |
 | A character retains faction membership, rank and standing. | A character who earned a faction's trust keeps that standing when visiting another universe. |
 | Faction standing is progression. | The narrative must be able to account for a visitor whose existing relationships change local opportunities or disrupt events. |
@@ -38,9 +39,15 @@ Consider a pilot who spends the evening hunting hostile ships and another who sp
 
 Direct player trading and basic crafting are possibilities. The need for a broader economy is undecided.
 
-## Current question — exploration
+## Exploration and travel
 
-Do you picture exploration as an activity players might choose for an entire session, primarily a way to find their next fight or mission, or a mix of both?
+The current preference is to keep exploration in support of the action RPG. A dedicated exploration career would expand the scope. A limited set of maps could give the narrative a defined geography while leaving room for discoveries within each map.
+
+The number of maps and their generation remain open. Decide separately how the gate network is laid out, how individual locations are built and how encounters change on return visits. Choosing jump gates leaves all three decisions open.
+
+## Current question — map scale
+
+What should a single space map represent — a whole solar system, a local region such as a planet and its moons, or something else?
 
 ## Remaining scope
 
