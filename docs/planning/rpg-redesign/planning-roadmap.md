@@ -75,6 +75,8 @@ Check [difficulty and loot](phase-1-game-design.md#difficulty-and-loot) for ship
 
 Trace two uses of the same unwanted item in separate runs. Sell it to a merchant in one run. In the other, dismantle it and use the [stackable materials](../domains/gameplay/inventory-and-hangar.md) in a [simple recipe](phase-1-game-design.md#crafting-and-equipment-changes). Check that each transaction consumes its inputs and grants its output once. Evaluate whether the same recipe system could support optional gear upgrades and modifications.
 
+Verify that a new character has access to every recipe before collecting materials. Check that crafting fails if an ingredient is missing or the character is away from a crafting station. With all materials at a station, the first attempt should succeed without any prior unlock.
+
 **Output.** Focused system plans linked to the [gameplay planning index](../domains/gameplay/!INDEX.md). For each selected activity, define inputs, consequences, failure cases and a way to verify it in play.
 
 ## Phase 5 — Adaptive narrative framework
