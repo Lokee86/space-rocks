@@ -93,9 +93,17 @@ Offer both a ship-based and an on-foot route to a major objective when each make
 
 For example, players could disable a jammer by shooting out its antenna from space or shutting down the transmitter inside a station. In a rescue operation, players on foot could free the trapped crew while pilots could break the blockade. Either mission could advance the evacuation independently.
 
-## Current question — revisiting known locations
+## Story bosses and repeatable dungeons
 
-After clearing an optional dungeon, should players be able to return to farm a particular boss for gear, or should they expect a different encounter when the location becomes active again?
+Once players kill a story boss, that boss stays dead in that universe. Players should still be able to farm the dungeon for gear. Returning to the location preserves the outcome of the story.
+
+One option is to give the dungeon a recurring loot table. For example, a pirate captain dies during a raid on a shipyard. A rival crew later moves in because the yard can still produce military engines. Its commander can drop the same engines, while the captain's personal log remains part of the original story. A player who joins after the raid can still hunt for the engines.
+
+Decide whether successors inherit drops directly or draw from a shared dungeon table, which rewards remain unique, and whether some locations serve only a single story event. For repeatable sites, consider what draws new occupants, how long that takes and how players learn the site is active again.
+
+## Current question — dungeon recovery
+
+Should players be able to start another run at the same dungeon immediately, or should they have a reason to visit other locations while it recovers?
 
 ## Remaining scope
 
