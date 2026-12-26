@@ -54,9 +54,15 @@ The number of maps, the layout of the gate network and the specific elements to 
 
 In [Phase 2](planning-roadmap.md), check how the interior layout hides the wrap from the camera and prevents unintended shortcuts. For example, two characters near opposite edges should not be able to see or shoot through solid exterior walls simply because the simulation places them close together.
 
-## Current question — story nodes
+## A changing universe
 
-If a station is a required story node when a universe begins, can players later destroy it and force the story to adapt, or must it remain available?
+Factions should be able to change an unoccupied sector while the players are elsewhere. For example, a station might come under attack, fall and eventually be rebuilt. This should work without running ship movement, collisions and combat in every sector. Destruction and recovery are desirable, but the rules for permanent losses, protected story nodes and replacement remain open.
+
+One option for [Phase 2](planning-roadmap.md) is to schedule events on a shared universe clock. An off-screen battle could track the forces on each side, station damage and the next decision time. If a player arrives, the local simulation takes over from that state. Test that the scheduled outcome cannot also resolve the same fight and that leaving and returning cannot reset the battle.
+
+## Current question — universe time
+
+When the last player leaves and the room closes, should the universe pause or should time away affect the world when it next opens?
 
 ## Remaining scope
 
