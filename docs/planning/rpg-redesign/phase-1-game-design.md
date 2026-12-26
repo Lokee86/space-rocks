@@ -57,7 +57,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Players leave their ships to enter interiors. | An interior is an on-foot map, such as a station or a planetary outpost. |
 | Both map types use toroidal geometry. | Pilots can fly across a sector boundary and emerge on the opposite side. Interior layouts conceal the wrap so the space feels bounded. |
 | Universe generation combines authored story nodes with procedural variation. | The narrative can rely on key places or connections when a universe begins. Other details can vary between universes. |
-| Character data and universe data are independent. | Choosing a character and choosing the universe to play in are separate decisions. |
+| Each account owns its characters and universes independently. | Players select a character and a compatible universe separately. A character's death or retirement leaves the account's universes intact. |
 | The universe is the shared instance. | Every location has one history within that universe. Players and parties never get private copies of a location. |
 | Each character keeps a separate map for each universe. | Discovered locations persist between visits. Players can choose to share discoveries with other characters in that universe. |
 | Keep an automatic personal journal and an internal world journal. | The personal journal links information to a mission once the character knows how it relates. Players cannot browse the world journal. |
@@ -183,7 +183,7 @@ The exact reset point remains open. Keep narrative memory separate from the rule
 
 Set the universe's mode when it is created. Every sector and interior uses that mode for the lifetime of the universe. Closing the room or changing hosts leaves the mode intact. A Hardcore universe can have Easy, Normal or Hard difficulty, just as a Softcore universe can.
 
-For example, a Hardcore pilot dies defending a shipyard. The universe retains the death and the outcome of the battle. After conversion to Softcore, that pilot can visit Softcore universes only. Another eligible Hardcore character can continue the shipyard's story.
+For example, a Hardcore pilot dies defending a shipyard. The universe retains the death and the outcome of the battle. After conversion to Softcore, that pilot can visit Softcore universes only. The account owner can reopen the same Hardcore universe with another Hardcore character, even one created after the battle. The new pilot has their own map and journal.
 
 ## Player storage and dropped items
 
@@ -321,11 +321,11 @@ Players can retire a living Hardcore character at any time, including before the
 
 The preferred design converts the character to Softcore once, permanently, whether they retire voluntarily or die. Retirement is a transition between the two existing modes. The character keeps their progression and personal inventory. The Hardcore shared stash stays in Hardcore.
 
-After the transition, ordinary Softcore rules cover matchmaking, penalties, trading and shared storage. The character can join Softcore players in Arcade, one-shot missions and narrative play. Whether they died or retired voluntarily, their new mode prevents them from returning to any Hardcore universe, including one they created.
+After the transition, ordinary Softcore rules cover matchmaking, penalties, trading and shared storage. The character can join Softcore players in Arcade, one-shot missions and narrative play. Whether they died or retired voluntarily, their new mode prevents them from returning to any Hardcore universe, including those their account owns.
 
-## Current question — universe ownership
+## Current question — guest access
 
-Should the account own its universes so the player can reopen a Hardcore universe with another Hardcore character after the original creator dies or retires?
+Should an owner be able to give selected friends permission to open and advance a universe while the owner is offline?
 
 ## Remaining scope
 
