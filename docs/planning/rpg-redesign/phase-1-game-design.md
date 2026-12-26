@@ -79,9 +79,15 @@ In [Phase 2](planning-roadmap.md), consider checking elapsed deadlines when the 
 
 One possibility is a raid on an orbital shipyard. Pilots could disable a reinforcement beacon or a repair dock before engaging the flagship. The surviving installation would change the final fight. This could give an open sector the route choices and escalating encounters of a dungeon. The format remains open.
 
-## Current question — shared missions
+## Shared missions
 
-Should a major mission offer both a ship-based and an on-foot route to the same objective, or can distinct missions advance the same larger story?
+Offer both a ship-based and an on-foot route to a major objective when each makes sense. When the objective naturally belongs to one setting, separate missions can advance the same story. Check the full progression path for each playstyle. Individual missions can stay specialized.
+
+For example, players could disable a jammer by shooting out its antenna from space or shutting down the transmitter inside a station. In a rescue operation, players on foot could free the trapped crew while pilots could break the blockade. Either mission could advance the evacuation independently.
+
+## Current question — discovery
+
+When players go off the mission route in a sector or an interior, what would make the detour worthwhile?
 
 ## Remaining scope
 
