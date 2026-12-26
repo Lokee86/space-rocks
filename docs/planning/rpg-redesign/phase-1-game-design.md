@@ -28,6 +28,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | NPC conversations support suggested replies and freeform text. | Players can choose a response or put it in their own words as the conversation unfolds. |
 | Freeform dialogue can open paths beyond the suggested replies. | A new plan can proceed when the game mechanics support it and the NPC has a believable reason to agree. |
 | Mission objectives generally describe the outcome players need to achieve. | Players can change tactics or discover an unexpected solution and still satisfy the same objective. |
+| Earlier discoveries count toward later objectives. | Players can use evidence they already have. They still need to perform any action the outcome requires, such as handing evidence to an investigator. |
 | Character progression is classless. | Equipment determines combat abilities in the current design. Players can change their build by swapping gear. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
 | Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
@@ -214,13 +215,27 @@ For example, the player might suggest staging the captain's death. If the game c
 
 ## Mission objectives and player plans
 
-Suppose the tribunal needs to establish who fired first. The captain is a potential witness, the pirates threaten her safety and staging her death is one possible way to protect her. The objective could read “Establish who fired first.” If authenticated flight recordings settle the question, the player can succeed without ever meeting the pirates. Fooling the pirates alone leaves the question unanswered.
+Suppose the tribunal needs to establish who fired first. The captain is a potential witness, the pirates threaten her safety and staging her death is one possible way to protect her. The objective could read “Get proof of who fired first to the investigator.” The player might arrange for the captain to testify or hand over an authenticated flight recorder. Fooling the pirates alone leaves the question unanswered.
 
 Use the [objective runtime plan](../domains/gameplay/objectives-and-objective-runtime.md) to check the outcome against established game facts. Keep proposed steps optional unless the method itself matters to the goal. The consequences of actions already taken still belong to the story.
 
-## Current question — prior discoveries
+## Prior discoveries and the 3/3/3 rule
 
-If a pilot already recovered the flight recording before learning about the hearing, should they be able to present it immediately, even if they never accepted a mission to investigate?
+If a pilot salvaged the flight recorder before hearing about the investigation, they can give it to the investigator at their first meeting. Possession makes that option available. The handoff completes the objective. The pilot can skip the search entirely.
+
+Use the 3/3/3 rule to provide hints toward possible solutions. For an investigation, prepare three principal discoveries. Give each discovery at least three clues, any one of which can establish it. Give each clue at least three independent leads, any one of which can take a player to that clue. Players can enter at any point, follow the threads they care about or find another solution.
+
+One branch of the convoy investigation illustrates the structure.
+
+| Design element | Example |
+| --- | --- |
+| Three discoveries | Who fired first, who hired the attackers and where the missing crew went. |
+| Three clues for who fired first | The captain's eyewitness account, the freighter's flight recording or the station's time-stamped sensor log. Each identifies the first shooter. |
+| Three leads to the flight recorder | A salvage bulletin lists the wreck's coordinates, a tug pilot can guide the player to it, or a scanner can home in on the recorder's beacon. |
+
+## Current question — offering hints
+
+If a player gets stuck, should the narrator arrange a natural opportunity to encounter an existing lead, or leave it to the player to seek help?
 
 ## Remaining scope
 
