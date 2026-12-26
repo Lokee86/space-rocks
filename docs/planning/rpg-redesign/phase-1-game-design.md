@@ -29,6 +29,7 @@ Space Rocks is exploring a multiplayer RPG where a player can bring an establish
 | Multiplayer encounters award personal loot. | Each eligible participant rolls independently. Balance drops so players have a reason to trade with one another. |
 | Any contribution that brings a character into combat in an encounter qualifies them for personal loot and experience from that encounter. | Players can help another crew without joining its party or meeting a minimum damage quota. |
 | Death preserves encounter credit. | A participant still gets their personal loot roll and experience if the group wins before they return. |
+| Death penalties have multiple tiers. | The default carries moderate to severe consequences. Hardcore is optional. |
 | The narrative should give both settings comparable weight. | Give pilots and characters on foot opportunities to shape major events while leaving the choice of activities to the player. |
 | Jump gates connect sectors. | A sector is a space map where players pilot their ships. Gates let pilots cross long distances without crowding destinations together or requiring long stretches of empty travel. |
 | Players leave their ships to enter interiors. | An interior is an on-foot map, such as a station or a planetary outpost. |
@@ -141,9 +142,13 @@ For example, if repairing a ship under fire brings a pilot into the boss fight, 
 
 In [Phase 2](planning-roadmap.md), consider tracking which encounters a character is fighting in separately from their record of participation. A character can leave combat before the encounter ends. In Phase 4, define what starts and ends combat in space and on foot. Treat voluntary withdrawal and disconnection as open questions distinct from death.
 
-## Current question — consequences of death
+## Death penalties
 
-Should death cost only the time it takes to get back into the action, or should it also carry a material cost such as repairs or lost cargo?
+The exact losses, recovery options and meaning of hardcore remain open. When defining each tier, consider what happens to a ship and its cargo in space and to a character's equipment on foot. Preserve credit for the encounter in either setting.
+
+## Current question — choosing a death penalty
+
+When a character visits another universe, should their death penalty travel with them or follow the rules of the universe they join?
 
 ## Remaining scope
 
