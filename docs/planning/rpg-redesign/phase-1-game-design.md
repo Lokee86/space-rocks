@@ -26,6 +26,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | The narrative engine works in the background. | Players experience what feels like an endlessly branching story through the people they meet, the choices they make and occasional surprises. |
 | The narrator can establish new facts when needed, directly or through the game engine. | Established facts stand even if no player has discovered them. The narrator cannot rewrite them or invent a replacement. |
 | NPC conversations support suggested replies and freeform text. | Players can choose a response or put it in their own words as the conversation unfolds. |
+| Freeform dialogue can open paths beyond the suggested replies. | A new plan can proceed when the game mechanics support it and the NPC has a believable reason to agree. |
 | Character progression is classless. | Equipment determines combat abilities in the current design. Players can change their build by swapping gear. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
 | Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
@@ -204,9 +205,15 @@ One approach is to give the NPC a concrete concern and interpret what the player
 
 For example, the freighter captain fears an ambush on the way to testify. The player could select “I'll escort you to the hearing” or type “I'll fly with you.” If the captain asks “How far?” and the player replies “All the way to the tribunal,” the offer is clear. “I can't escort you” mentions the same topic but makes no promise. Whether the captain trusts the offer is a separate decision.
 
-## Current question — dialogue choices
+## Player proposals
 
-Should players who use only suggested replies have access to every meaningful outcome, or can a solution they propose in their own words open a path the suggestions never offer?
+Recognizing a familiar intent is only one use of freeform dialogue. When a player proposes an unexpected solution, consider whether the game can carry it out and whether the NPC would agree given their knowledge, motives and circumstances. Evaluate those questions separately.
+
+For example, the player might suggest staging the captain's death. If the game can represent the pirates believing a false report while the captain remains alive, the plan is possible. She might still refuse because the deception would put her crew at risk. Even if she agrees, the players still have to convince the pirates.
+
+## Current question — following through on a plan
+
+When an NPC agrees to a player-devised plan, should the game add it to the mission log with objectives or leave the player to work out the steps?
 
 ## Remaining scope
 
