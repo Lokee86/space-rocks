@@ -60,9 +60,22 @@ Factions should be able to change an unoccupied sector while the players are els
 
 One option for [Phase 2](planning-roadmap.md) is to schedule events on a shared universe clock. An off-screen battle could track the forces on each side, station damage and the next decision time. If a player arrives, the local simulation takes over from that state. Test that the scheduled outcome cannot also resolve the same fight and that leaving and returning cannot reset the battle.
 
-## Current question — universe time
+## Universe time
 
-When the last player leaves and the room closes, should the universe pause or should time away affect the world when it next opens?
+An empty sector can keep changing while players are active elsewhere in the universe. Closing the room is a separate decision about time. Support both a complete pause and selective use of real-world time. A complete pause is the preferred default.
+
+| Timing | Effect when the room reopens |
+| --- | --- |
+| Universe time | Events resume with the same time remaining as when the room closed. |
+| Real-world time | Only events explicitly tied to this clock count time spent away. Other events remain paused. |
+
+For example, a repair with two hours remaining could finish overnight if it uses real-world time. A nearby battle using universe time would resume where it stopped. Which events, if any, use real-world time remains open.
+
+In [Phase 2](planning-roadmap.md), consider checking elapsed deadlines when the room reopens. Verify that an overdue event resolves once and that its consequences do not advance paused events through the offline interval.
+
+## Current question — progression
+
+Can a player reach the endgame almost entirely through space combat or almost entirely on foot, or should some major milestones require both?
 
 ## Remaining scope
 
