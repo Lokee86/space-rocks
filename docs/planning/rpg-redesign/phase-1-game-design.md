@@ -24,6 +24,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | --- | --- |
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
 | The campaign uses authored nodes centred on one conflict. | Players can find different paths through the same story. Separate subplots are outside the scope of Space Rocks. |
+| The author defines what resolves the central conflict. | Players choose how to reach that outcome. The narrator tells the ending from what actually happened, using the author's intentions and ideas as optional guidance. |
 | The narrative engine works in the background. | Players experience what feels like an endlessly branching story through the people they meet, the choices they make and occasional surprises. |
 | The narrator can establish new facts when needed, directly or through the game engine. | Established facts stand even if no player has discovered them. The narrator cannot rewrite them or invent a replacement. |
 | NPC conversations support suggested replies and freeform text. | Players can choose a response or put it in their own words as the conversation unfolds. |
@@ -257,9 +258,15 @@ Author the situations, people, locations and discoveries that matter to the cent
 
 One way to test the first playable version is to play through the same conflict twice. In the convoy example, one crew brings the captain to the hearing. Another submits the flight recording and keeps the captain's identity secret. At the next node, check whether the pirates know who testified and whether their response fits what they could have learned. The convoy remains an example, with the actual campaign premise still open.
 
-## Current question — resolving the central conflict
+## Campaign resolution
 
-Should the author define the possible endings in advance, or can the narrator accept an unforeseen resolution when the players have genuinely resolved the conflict?
+Apply the same principle to the campaign as to individual objectives. State what must be true for the conflict to be over. Keep suggested routes, scenes and endings separate from those conditions. An unforeseen solution counts when it meets the conditions. The narrator draws on established events to explain how the players resolved the conflict and what their choices meant for the people involved.
+
+For example, suppose the conflict ends when civilian ships can once again travel safely between two settlements. The author might suggest a final battle against a blockading fleet. If players instead broker safe passage and civilian traffic resumes safely, the narrator can describe the first convoy crossing under the agreement. The fleet can still be intact.
+
+## Current question — after the campaign
+
+Once players resolve the central conflict, should they be able to keep playing in that universe with the consequences of their choices, or should the ending close out that universe?
 
 ## Remaining scope
 

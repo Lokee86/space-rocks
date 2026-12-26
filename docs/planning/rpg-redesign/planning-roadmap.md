@@ -71,6 +71,8 @@ For exploration, trace one discovery from the first clue through investigation t
 
 Test two routes through the same campaign conflict. Check that later encounters reflect what happened along each route and what each NPC could reasonably know, including when players found an unplanned solution.
 
+Test [campaign resolution](phase-1-game-design.md#campaign-resolution) in both directions. An unforeseen solution that satisfies the authored conditions should end the conflict. Playing through a suggested finale while the conflict remains unresolved should leave it open. Check that the narrator describes the events that occurred and treats the author's suggested scenes as optional.
+
 Define which authoritative events the narrative system may observe, which changes it may propose and how the game validates them. Cover NPC memory and cognition, faction behavior, dynamic missions, continuity across sessions, local inference budgets and play when inference is unavailable.
 
 Use the [journal example](phase-1-game-design.md#personal-and-world-journals) to test whether the narrator and NPCs can recall relevant events while keeping private discoveries, witness claims and established facts distinct.
