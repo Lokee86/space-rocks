@@ -24,6 +24,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | --- | --- |
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
 | The narrative engine works in the background. | Players experience what feels like an endlessly branching story through the people they meet, the choices they make and occasional surprises. |
+| The game establishes facts independently of what players discover. | The narrative engine uses those facts and never invents or revises the past to fit a storyline. |
 | Character progression is classless. | Equipment determines combat abilities in the current design. Players can change their build by swapping gear. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
 | Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
@@ -190,9 +191,11 @@ For example, a pilot saves a merchant convoy and docks at its home station. The 
 
 The player should be able to look back and understand how an unexpected turn grew out of earlier events. The engine can leave the connection for the player to make.
 
-## Current question — story facts
+The game determines the convoy's cargo when it creates the convoy. If the convoy carried medicine, that remains true even if nobody scanned it. The player might learn later that the delivery kept a clinic open. The narrative engine can reveal that consequence if it happened. If the game has no record of the delivery's outcome, the engine leaves it unknown.
 
-If nobody has established what the convoy was carrying, should the cargo be fixed when the convoy appears, or can the narrative engine decide later as long as it respects everything already established?
+## Current question — future events
+
+After the convoy rescue, can the narrative engine propose that the pirates retaliate, or should it wait for the game's faction system to initiate a response?
 
 ## Remaining scope
 
