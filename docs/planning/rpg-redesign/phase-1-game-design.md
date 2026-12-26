@@ -33,6 +33,7 @@ Space Rocks is exploring a multiplayer RPG where a player can bring an establish
 | Death penalties have multiple tiers. | The default carries moderate to severe consequences. Hardcore is optional. |
 | Players choose a mode at character creation. | Only characters of the same mode can occupy a universe together. All modes share its history across visits. |
 | Player storage is separate for each mode. | A Hardcore character cannot retrieve equipment stored in Softcore, even in the same universe. |
+| Each character has private storage and access to a shared stash for their account and mode. | Players can pass gear between their own characters in the same mode without arranging trades. |
 | The narrative should give both settings comparable weight. | Give pilots and characters on foot opportunities to shape major events while leaving the choice of activities to the player. |
 | Jump gates connect sectors. | A sector is a space map where players pilot their ships. Gates let pilots cross long distances without crowding destinations together or requiring long stretches of empty travel. |
 | Players leave their ships to enter interiors. | An interior is an on-foot map, such as a station or a planetary outpost. |
@@ -167,13 +168,15 @@ For example, a Softcore character creates a universe, defeats the pirate captain
 
 ## Player storage and dropped items
 
+Give players generous storage from the start and let them unlock more space. A pilot can keep a spare loadout in private storage and put a cannon in the shared stash for another character on the same account and mode. The starting capacity, size of each expansion and unlock method remain open.
+
 Stored items persist in their original mode when the universe empties. Changing the active mode leaves those items in storage for a later visit in the original mode.
 
 The preferred rule is to remove any remaining items dropped by players when the last player leaves the entire universe. If a pilot drops a cannon and logs out while another player is still in a station elsewhere, that departure alone does not trigger cleanup. The rule would apply even if the next session uses the same mode. Uncollected encounter rewards and naturally occurring resources are separate questions.
 
-## Current question — storage within a mode
+## Current question — character progression
 
-Should characters on the same account playing the same mode have a shared stash, private storage for each character, or both?
+Should players choose a class at character creation, develop a build freely through skills and equipment, or start with a specialization that leaves other paths open?
 
 ## Remaining scope
 
