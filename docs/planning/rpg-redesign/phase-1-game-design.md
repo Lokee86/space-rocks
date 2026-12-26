@@ -24,6 +24,8 @@ Space Rocks is exploring a multiplayer RPG where a player can bring an establish
 | --- | --- |
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
+| Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
+| The narrative should give both settings comparable weight. | Give pilots and characters on foot opportunities to shape major events while leaving the choice of activities to the player. |
 | Jump gates connect sectors. | A sector is a space map where players pilot their ships. Gates let pilots cross long distances without crowding destinations together or requiring long stretches of empty travel. |
 | Players leave their ships to enter interiors. | An interior is an on-foot map, such as a station or a planetary outpost. |
 | Both map types use toroidal geometry. | Pilots can fly across a sector boundary and emerge on the opposite side. Interior layouts conceal the wrap so the space feels bounded. |
@@ -38,7 +40,7 @@ A pilot who has earned a pirate faction's trust joins a friend's game. That stan
 
 ## Session design
 
-Consider a pilot who spends the evening hunting hostile ships and another who spends it exploring a station on foot. Both are representative players. When evaluating progression, check whether a preferred play style repeatedly forces someone into the other one to obtain essential upgrades. How far a player can specialize remains open.
+Consider a pilot who hunts hostile ships and another player who explores stations on foot. Trace each player's path from starting equipment to endgame. A mandatory boarding fight would block the pilot. A compulsory fleet battle would block the player on foot. A mixed group should also be able to progress together.
 
 Direct player trading and basic crafting are possibilities. The need for a broader economy is undecided.
 
@@ -73,9 +75,13 @@ For example, a repair with two hours remaining could finish overnight if it uses
 
 In [Phase 2](planning-roadmap.md), consider checking elapsed deadlines when the room reopens. Verify that an overdue event resolves once and that its consequences do not advance paused events through the offline interval.
 
-## Current question — progression
+## Ship-based dungeons to explore
 
-Can a player reach the endgame almost entirely through space combat or almost entirely on foot, or should some major milestones require both?
+One possibility is a raid on an orbital shipyard. Pilots could disable a reinforcement beacon or a repair dock before engaging the flagship. The surviving installation would change the final fight. This could give an open sector the route choices and escalating encounters of a dungeon. The format remains open.
+
+## Current question — shared missions
+
+Should a major mission offer both a ship-based and an on-foot route to the same objective, or can distinct missions advance the same larger story?
 
 ## Remaining scope
 
