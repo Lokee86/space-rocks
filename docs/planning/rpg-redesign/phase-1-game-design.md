@@ -24,7 +24,9 @@ Space Rocks is exploring a multiplayer RPG where a player can bring an establish
 | --- | --- |
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
-| Jump gates connect distinct space maps. | Pilots fly locally and jump across the long distances between maps. This keeps destinations within a useful flying distance without crowding the universe or requiring long stretches of empty travel. |
+| Jump gates connect sectors. | A sector is a space map where players pilot their ships. Gates let pilots cross long distances without crowding destinations together or requiring long stretches of empty travel. |
+| Players leave their ships to enter interiors. | An interior is an on-foot map, such as a station or a planetary outpost. |
+| Both map types use toroidal geometry. | Pilots can fly across a sector boundary and emerge on the opposite side. Interior layouts conceal the wrap so the space feels bounded. |
 | Character data and universe data are independent. | Choosing a character and choosing the universe to play in are separate decisions. |
 | A character retains faction membership, rank and standing. | A character who earned a faction's trust keeps that standing when visiting another universe. |
 | Faction standing is progression. | The narrative must be able to account for a visitor whose existing relationships change local opportunities or disrupt events. |
@@ -45,9 +47,13 @@ The current preference is to keep exploration in support of the action RPG. A de
 
 The number of maps and their generation remain open. Decide separately how the gate network is laid out, how individual locations are built and how encounters change on return visits. Choosing jump gates leaves all three decisions open.
 
-## Current question — map scale
+## Interior boundaries
 
-What should a single space map represent — a whole solar system, a local region such as a planet and its moons, or something else?
+In [Phase 2](planning-roadmap.md), check how the interior layout hides the wrap from the camera and prevents unintended shortcuts. For example, two characters near opposite edges should not be able to see or shoot through solid exterior walls simply because the simulation places them close together.
+
+## Current question — universe layout
+
+When players start a new universe, should the same sectors and jump gates be in the same places, or should each universe have its own layout?
 
 ## Remaining scope
 
