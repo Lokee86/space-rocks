@@ -42,7 +42,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | The universe remembers Hardcore character deaths. | Those deaths remain part of its history across mode changes. Softcore deaths generally leave no lasting narrative record. |
 | Death penalties have multiple tiers. | The default carries moderate to severe consequences. Hardcore is optional. |
 | Each universe has a difficulty tier such as Easy, Normal or Hard. | Encounters scale dynamically with player power on every tier. Difficulty is independent of character modes such as Softcore and Hardcore. |
-| Higher difficulties improve drop rates. Hard also offers a limited selection of exclusive equipment. | Players can find most gear on any difficulty and have specific items to pursue on Hard. |
+| Higher difficulties improve drop rates. A small selection of gear drops only on Hard. | Characters in the same mode can trade freely. Difficulty places no restrictions on trading or equipping gear. |
 | Players choose a mode at character creation. | Only characters of the same mode can occupy a universe together. All modes share its history across visits. |
 | Player storage is separate for each mode. | A Hardcore character cannot retrieve equipment stored in Softcore, even in the same universe. |
 | Each character has private storage and access to a shared stash for their account and mode. | Players can pass gear between their own characters in the same mode without arranging trades. |
@@ -66,7 +66,7 @@ A pilot who has earned a pirate faction's trust joins a friend's game. That stan
 
 Consider a pilot who hunts hostile ships and another player who explores stations on foot. Trace each player's path from starting equipment to endgame. A mandatory boarding fight would block the pilot. A compulsory fleet battle would block the player on foot. A mixed group should also be able to progress together.
 
-Players should have opportunities to trade their finds. Trading rules, basic crafting and the need for a broader economy remain open.
+Players can trade their finds freely within the same mode. Basic crafting and the need for a broader economy remain open.
 
 ## Exploration and travel
 
@@ -151,7 +151,7 @@ Possible formats include encounters that players activate, dangerous locations, 
 
 ## Personal loot and trading
 
-Players share the outcome of a fight. Each eligible participant gets an independent loot roll, so one player's reward leaves everyone else's chances intact. For example, a pilot who favours missiles might find a cannon that suits a friend's ship. Decide later how often gear for other builds drops and which items players can trade.
+Players share the outcome of a fight. Each eligible participant gets an independent loot roll, so one player's reward leaves everyone else's chances intact. A pilot who favours missiles can trade a cannon to a friend in the same mode. Decide later how often gear for other builds drops.
 
 ## Encounter participation
 
@@ -283,17 +283,19 @@ One option to test is to narrow the gap in damage dealt and taken while keeping 
 
 ## Difficulty and loot
 
-Keep most ship and on-foot equipment obtainable on Easy, Normal and Hard. A player hunting a particular item from the shared pool has better odds on higher difficulties. Reserve a small part of the equipment pool for drops on Hard. The exact items, drop rates and trading rules remain open.
+Keep most ship and on-foot equipment obtainable on Easy, Normal and Hard. A player hunting a particular item from the shared pool has better odds on higher difficulties. Reserve a small part of the equipment pool for drops on Hard. The exact items and drop rates remain open.
 
-## Current question — trading Hard rewards
+For example, a Softcore pilot finds a cannon that drops only on Hard. In a Normal universe that pilot can trade it to another Softcore pilot who has never played on Hard. The recipient can equip it on Normal. The cannon stays within Softcore under the same trading and storage rules as any other item.
 
-If a player finds a Hard-exclusive item, can they trade it to someone who has only played on Normal, or must each player earn that equipment on Hard?
+## Current question — unwanted equipment
+
+When players find equipment they have no use for and nobody wants to trade, should they be able to sell it to NPC merchants, dismantle it for materials, or both?
 
 ## Remaining scope
 
 Address solo and cooperative play, character progression, universe creation, player agency, adaptive narrative and the place of arcade modes.
 
-Keep proposed activities, faction-wide consequences, other NPC memory rules, limits on transferring possessions and hosting details open until their effects on the gameplay loop are clear.
+Keep proposed activities, faction-wide consequences, other NPC memory rules and hosting details open until their effects on the gameplay loop are clear.
 
 ## Related docs
 

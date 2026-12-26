@@ -42,7 +42,7 @@ For exploration, distinguish a location existing in the universe from a characte
 
 ## Phase 3 — Persistence and data ownership
 
-Map account, character, universe and shared definition data to their owners. Trace an item from a world pickup to a ship, through a trade and across a universe change. Decide how to handle concurrent use, interrupted saves, restored timelines and duplicate grants.
+Map account, character, universe and shared definition data to their owners. Trace a Softcore pilot taking a [cannon that drops only on Hard](phase-1-game-design.md#difficulty-and-loot) into a Normal universe. Verify that a Softcore recipient who has never played on Hard can trade for it and equip it, and that neither trading nor storage can move it into Hardcore. Decide how to handle concurrent use, interrupted saves, restored timelines and duplicate grants.
 
 Evaluate PostgreSQL for hosted data, SQLite for local play and Reliquary for memories. Specify save boundaries, migrations, recovery, portability and the treatment of locally earned progress in hosted play. Consult [inventory and hangar](../domains/gameplay/inventory-and-hangar.md) and [compatibility and migrations](../domains/technical/compatibility-versioning-and-migrations.md).
 
