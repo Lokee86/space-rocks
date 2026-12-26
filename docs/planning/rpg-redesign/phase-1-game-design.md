@@ -143,7 +143,7 @@ Players share the outcome of a fight. Each eligible participant gets an independ
 
 For example, if repairing a ship under fire brings a pilot into the boss fight, that pilot qualifies even without firing a shot. Fighting unrelated enemies elsewhere in the same sector gives no credit for the boss.
 
-In [Phase 2](planning-roadmap.md), consider tracking which encounters a character is fighting in separately from their record of participation. A character can leave combat before the encounter ends. In Phase 4, define what starts and ends combat in space and on foot. Treat voluntary withdrawal and disconnection as open questions distinct from death.
+In [Phase 2](planning-roadmap.md), consider tracking which encounters a character is fighting in separately from their record of participation. A character can leave combat before the encounter ends. In Phase 4, define what counts as engagement and disengagement in space and on foot, how to handle disconnects and whether voluntary withdrawal affects reward eligibility.
 
 ## Death penalties
 
@@ -151,11 +151,13 @@ The exact losses, recovery options and meaning of hardcore remain open. When def
 
 ## Death and narrative memory
 
-When a Softcore encounter resets after a death, restore the participating NPCs' memories and health together. Use the same point in time for both, either the start of combat or just before the encounter began. Preserve earlier memories and any injuries the NPCs already had at that point.
+A Softcore encounter continues as long as at least one player remains engaged, regardless of party membership. If the group wins, preserve the encounter's outcome and have NPCs remember fallen characters as incapacitated. Those characters retain their personal loot rolls and experience.
+
+Reset an unresolved encounter only when every participating player has died or disengaged. This includes a retreat by the entire group and a mix of deaths and withdrawals. Restore the participating NPCs' memories and health together. Use the same point in time for both, either the start of combat or just before the encounter began. Preserve earlier memories and any injuries the NPCs already had at that point.
 
 For example, a wounded guard who already knows the pilot still recognizes them on a retry. The guard returns to the health they had at the chosen point and forgets what happened during the failed attempt.
 
-The reset point and the trigger for a group encounter remain open. Keep narrative memory separate from the rules for death penalties and contribution credit.
+The exact reset point remains open. Keep narrative memory separate from the rules for death penalties and contribution credit.
 
 ## Universe entry rules
 
@@ -169,11 +171,7 @@ Stored items persist in their original mode when the universe empties. Changing 
 
 The preferred rule is to remove any remaining items dropped by players when the last player leaves the entire universe. If a pilot drops a cannon and logs out while another player is still in a station elsewhere, that departure alone does not trigger cleanup. The rule would apply even if the next session uses the same mode. Uncollected encounter rewards and naturally occurring resources are separate questions.
 
-## Current question — Softcore group encounters
-
-If one Softcore character dies while others keep fighting, should NPC health and memories reset only if the encounter ends in failure for the whole group?
-
-## Open question — storage within a mode
+## Current question — storage within a mode
 
 Should characters on the same account playing the same mode have a shared stash, private storage for each character, or both?
 
