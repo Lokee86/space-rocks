@@ -25,6 +25,7 @@ Space Rocks is exploring a multiplayer RPG where a player can bring an establish
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
 | Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
+| Some optional encounters can require a group. | Solo players can reach endgame without completing those encounters. |
 | The narrative should give both settings comparable weight. | Give pilots and characters on foot opportunities to shape major events while leaving the choice of activities to the player. |
 | Jump gates connect sectors. | A sector is a space map where players pilot their ships. Gates let pilots cross long distances without crowding destinations together or requiring long stretches of empty travel. |
 | Players leave their ships to enter interiors. | An interior is an on-foot map, such as a station or a planetary outpost. |
@@ -121,9 +122,15 @@ Track map knowledge by both character and universe because procedural generation
 
 Sharing the gate adds it to the recipient's map for that universe. Other players can still discover it themselves. The gate's physical state remains shared by everyone.
 
-## Current question — solo and cooperative play
+## Optional multiplayer encounters
 
-Should a solo player be able to complete every dungeon and boss encounter, or should some optional endgame encounters require a group?
+Give groups challenges that call for cooperation. If a threat appears in shared space, a solo player should still be able to pursue essential objectives without having to defeat it.
+
+Possible formats include encounters that players activate, dangerous locations, roaming threats and incursions. Robotic companions could help with some of these encounters. Decide later which formats to use and whether companions can fill any roles that would otherwise require another player.
+
+## Current question — cooperative loot
+
+When two players defeat a boss together, should each get a personal loot roll or should they divide a shared set of drops?
 
 ## Remaining scope
 
