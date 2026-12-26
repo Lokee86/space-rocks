@@ -36,6 +36,7 @@ This folder owns the planning index for work that has not yet become current doc
 - [devtools](devtools/!INDEX.md) - Devtools documentation.
 - [domains](domains/!INDEX.md) - Domains documentation.
 - [protocol](protocol/!INDEX.md) - Protocol documentation.
+- [rpg-redesign](rpg-redesign/!INDEX.md) - Seven-phase RPG planning roadmap and game design decisions.
 - [services](services/!INDEX.md) - Services documentation.
 - [systems-design](systems-design/!INDEX.md) - Systems Design documentation.
 - [web](web/!INDEX.md) - Web documentation.

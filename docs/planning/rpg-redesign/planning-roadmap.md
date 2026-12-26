@@ -1,0 +1,97 @@
+---
+author: brian
+created: "2026-12-25"
+document_id: 759f1f0d-2f29-4401-8da1-697bbca63c4b
+document_type: general
+policy_exempt: false
+summary: Seven phases for designing the RPG and reconciling it with the arcade game and preserved P4 work.
+---
+# Space Rocks RPG planning roadmap
+
+Parent index: [RPG Redesign](!INDEX.md)
+
+## Purpose
+
+Define what players will do in Space Rocks, then determine what the game needs to support that experience. Preserve the reasoning in the [original development roadmap](../development-roadmap.md) while the RPG design takes shape.
+
+## Overview
+
+**Current phase — [1. Game design and scope](phase-1-game-design.md).** Resolve one design question at a time. Record agreed decisions, their consequences and any assumptions still open. Keep examples provisional until selected.
+
+The phases below describe the order of design decisions. Phase 7 turns those decisions into an implementation sequence. Revisit an earlier decision if a later constraint changes its cost or its effect on play.
+
+## Phase 1 — Game design and scope
+
+Describe a typical session from the player's perspective. Establish the core activity, the choices that make it interesting and the reason to return. Cover character creation and progression, solo and cooperative play, creating or joining a universe, flight, on-foot play, exploration, combat, trading and resource gathering. Define how adaptive narrative responds to player agency and where standalone arcade modes fit.
+
+**Output.** A high-level game design document with an example session, a repeatable gameplay loop, a first playable scope and explicit deferrals. Use the [player experience plan](../domains/gameplay/player-experience-systems.md) to identify what changes.
+
+## Phase 2 — World and simulation architecture
+
+Define the lifetimes of a universe, room, location, match and mission. Evaluate multiple location simulations within one room. Cover generation, loading, suspension, travel, avatar control, docking, NPC activity, world time, late joins, disconnects and reconnects.
+
+Trace a pilot docking while a second pilot keeps flying. Account for the ship, the pilot, old input, the new scene and the last player leaving either location. Compare the proposed behavior with [session lifecycle](../domains/platform/multiplayer-session-and-lifecycle.md) and [participation rules](../domains/gameplay/participation-and-joining.md).
+
+**Output.** A server and client architecture plan showing who owns each transition, how a failed transfer recovers and which assumptions need a prototype.
+
+## Phase 3 — Persistence and data ownership
+
+Map account, character, universe and shared definition data to their owners. Trace an item from a world pickup to a ship, through a trade and across a universe change. Decide how to handle concurrent use, interrupted saves, restored timelines and duplicate grants.
+
+Evaluate PostgreSQL for hosted data, SQLite for local play and Reliquary for memories. Specify save boundaries, migrations, recovery, portability and the treatment of locally earned progress in hosted play. Consult [inventory and hangar](../domains/gameplay/inventory-and-hangar.md) and [compatibility and migrations](../domains/technical/compatibility-versioning-and-migrations.md).
+
+**Output.** A data ownership specification covering identities, authoritative writes, save timing and recovery examples.
+
+## Phase 4 — Gameplay systems
+
+Review each candidate against the Phase 1 gameplay loop. Mark the features that belong in the first playable version and identify the rules they share.
+
+| Area | Subjects to evaluate |
+| --- | --- |
+| Character | Attributes, skills, equipment, health, death, advancement, faction standing and on-foot combat |
+| Spacecraft | Ship classes, modules, loadouts, damage, repair, cargo, docking, boarding and space combat |
+| Universe | Systems, locations, factions, markets, NPC populations, encounter generation and environment simulation |
+| Activities | Mining, salvage, trading, exploration, missions, contracts, crafting, manufacturing, piracy and bounty hunting |
+
+**Output.** Focused system plans linked to the [gameplay planning index](../domains/gameplay/!INDEX.md). For each selected activity, define inputs, consequences, failure cases and a way to verify it in play.
+
+## Phase 5 — Adaptive narrative framework
+
+Define which authoritative events the narrative system may observe, which changes it may propose and how the game validates them. Cover NPC memory and cognition, faction behavior, dynamic missions, continuity across sessions, local inference budgets and play when inference is unavailable.
+
+Evaluate a Rust component alongside the Go simulation. Identify which capabilities could belong to Enclave and which depend on Space Rocks. Trace a completed contract through a delayed response, a duplicate response and an unavailable model.
+
+**Output.** Narrative framework specification and integration contracts, including fallback behavior and the limits of narrative authority.
+
+## Phase 6 — Technical and platform realignment
+
+Review networking, generated packet schemas, simulation budgets, Godot scene transitions, development tools, content creation, modding, authentication, hosting, packaging, deployment and verification. Compare a player-operated session with hosted infrastructure before fixing the distribution model.
+
+**Output.** Revised technical plans and measurable checks for the selected release scope. Start with the [realtime protocol](../protocol/realtime-protocol-architecture.md), [runtime budgets](../domains/technical/runtime-performance-and-scale-budget.md) and [quality gates](../domains/technical/verification-and-quality-gates.md).
+
+## Phase 7 — Development roadmap
+
+Compare each existing system and plan with the agreed design. Review main, the modes and match rules branch, and preserved P4 work separately. Check implementation, tests and dependencies before assigning a disposition.
+
+| Disposition | Meaning |
+| --- | --- |
+| Retain | The existing design meets the requirement. |
+| Extend | Preserve the owner and add behavior. |
+| Redesign | Change a fundamental assumption or ownership boundary. |
+| Recover | Adapt preserved work with its tests and required contracts. |
+| Retire | Remove the requirement from the forward plan and preserve its history. |
+| Defer | Record the condition that would bring it back into scope. |
+| New | Define a new system and its responsibilities. |
+
+**Output.** A reconciliation register and a dependency-ordered implementation roadmap with playable milestones, release targets and acceptance tests. Record the reason and verification owner for each disposition.
+
+## Related docs
+
+- [Phase 1 design record](phase-1-game-design.md)
+- [Maintainer map](../../maintainer-map.md)
+- [P4 integration history](../p4-team-contracts-worktree-status.md)
+- [Behavioral contracts](../../development/behavioral-contract-matrix.md)
+
+## Notes
+
+Technology choices and candidate activities remain open until the relevant design work settles them. Keep historical plans available when a decision changes.
