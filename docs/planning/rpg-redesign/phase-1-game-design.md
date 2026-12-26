@@ -30,7 +30,7 @@ Space Rocks is exploring a multiplayer RPG where a player can bring an establish
 | Any contribution that brings a character into combat in an encounter qualifies them for personal loot and experience from that encounter. | Players can help another crew without joining its party or meeting a minimum damage quota. |
 | Death preserves encounter credit. | A participant still gets their personal loot roll and experience if the group wins before they return. |
 | Death penalties have multiple tiers. | The default carries moderate to severe consequences. Hardcore is optional. |
-| A character's death penalty tier affects which universes they can join. | Each universe checks the character's tier against its entry rules. Players should expect to play with others on the same tier by default. |
+| Players choose a mode at character creation. | Only characters of the same mode can occupy a universe together. All modes share its history across visits. |
 | The narrative should give both settings comparable weight. | Give pilots and characters on foot opportunities to shape major events while leaving the choice of activities to the player. |
 | Jump gates connect sectors. | A sector is a space map where players pilot their ships. Gates let pilots cross long distances without crowding destinations together or requiring long stretches of empty travel. |
 | Players leave their ships to enter interiors. | An interior is an on-foot map, such as a station or a planetary outpost. |
@@ -149,13 +149,13 @@ The exact losses, recovery options and meaning of hardcore remain open. When def
 
 ## Universe entry rules
 
-Keep admission separate from the penalties a character faces after joining. For example, a hardcore universe could admit only hardcore characters. This would prevent a character on a less punishing tier from farming gear at lower risk and bringing it into that universe to trade.
+An empty universe has no active mode. The first character to enter sets the active mode for the whole universe, across all sectors and interiors. Every subsequent arrival must match that mode. The rule holds even if the first character leaves while others remain. When the last character leaves, the universe keeps its state and any mode can enter next.
 
-Which tiers can mix and whether a universe can change a visitor's penalties remain open.
+For example, a Softcore character creates a universe, defeats the pirate captain and leaves. A Hardcore character enters the empty universe, finds the captain still dead and helps rebuild the shipyard. The Softcore creator cannot rejoin while any Hardcore character remains. Once the universe empties, the creator can return to the rebuilt shipyard.
 
-## Current question — compatible tiers
+## Current question — equipment left in the world
 
-Should every universe require an exact tier match, or should some non-hardcore tiers be able to play together?
+If a Softcore character leaves equipment in a container that persists between sessions, should a Hardcore character be able to collect it on a later visit?
 
 ## Remaining scope
 
