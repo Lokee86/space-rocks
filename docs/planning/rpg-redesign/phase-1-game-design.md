@@ -16,13 +16,14 @@ Describe the experience a player returns to, then use that experience to decide 
 
 ## Overview
 
-Space Rocks is a multiplayer action RPG with simple arcade combat in space and on foot. The adaptive narrative engine is the central feature. Players bring established characters into a shared universe with its own history. What they do there should shape the stories they encounter on later visits.
+Space Rocks is a multiplayer action RPG with simple arcade combat in space and on foot. Its purpose is to demonstrate how an adaptive narrative engine can support one authored campaign built around a central conflict. Players bring established characters into a shared universe where earlier decisions shape later encounters.
 
 ## Agreed direction
 
 | Decision | Consequence for play |
 | --- | --- |
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
+| The campaign uses authored nodes centred on one conflict. | Players can find different paths through the same story. Separate subplots are outside the scope of Space Rocks. |
 | The narrative engine works in the background. | Players experience what feels like an endlessly branching story through the people they meet, the choices they make and occasional surprises. |
 | The narrator can establish new facts when needed, directly or through the game engine. | Established facts stand even if no player has discovered them. The narrator cannot rewrite them or invent a replacement. |
 | NPC conversations support suggested replies and freeform text. | Players can choose a response or put it in their own words as the conversation unfolds. |
@@ -250,9 +251,15 @@ The world journal is an internal record of significant events across sessions an
 
 For example, the dockmaster mentions a tug pilot who worked the night shift. The conversation stays searchable. Later, the investigator identifies that tug as the only vessel with a view of the first shot. The earlier remark now appears under the convoy investigation. The player still has to find out what the pilot actually saw.
 
-## Current question — campaign structure
+## Campaign structure
 
-Should each universe have an overarching story from the start, or should a central story emerge from the conflicts and characters the players choose to pursue?
+Author the situations, people, locations and discoveries that matter to the central conflict. Give players room to change how those nodes connect through their decisions. Unexpected developments can emerge from play without requiring a system for generating independent storylines.
+
+One way to test the first playable version is to play through the same conflict twice. In the convoy example, one crew brings the captain to the hearing. Another submits the flight recording and keeps the captain's identity secret. At the next node, check whether the pirates know who testified and whether their response fits what they could have learned. The convoy remains an example, with the actual campaign premise still open.
+
+## Current question — resolving the central conflict
+
+Should the author define the possible endings in advance, or can the narrator accept an unforeseen resolution when the players have genuinely resolved the conflict?
 
 ## Remaining scope
 

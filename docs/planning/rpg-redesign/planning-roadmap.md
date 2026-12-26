@@ -22,6 +22,8 @@ The phases below describe the order of design decisions. Phase 7 turns those dec
 
 ## Phase 1 — Game design and scope
 
+Use [one authored, node-based campaign](phase-1-game-design.md#campaign-structure) to demonstrate how player choices reshape a central conflict. Keep independent subplots outside the project scope. Unexpected developments may arise during play.
+
 Describe a typical session from the player's perspective. Establish the core activity, the choices that make it interesting and the reason to return. Cover character creation and progression, solo and cooperative play, creating or joining a universe, flight, on-foot play, exploration, combat, trading and resource gathering. Define how adaptive narrative responds to player agency and where standalone arcade modes fit.
 
 Give exploration a dedicated design pass. Describe what motivates a player to leave a known route, what they might discover in space or on foot and why the discovery matters. Check the loop against players who prefer to spend most of their time in either setting.
@@ -66,6 +68,8 @@ For exploration, trace one discovery from the first clue through investigation t
 **Output.** Focused system plans linked to the [gameplay planning index](../domains/gameplay/!INDEX.md). For each selected activity, define inputs, consequences, failure cases and a way to verify it in play.
 
 ## Phase 5 — Adaptive narrative framework
+
+Test two routes through the same campaign conflict. Check that later encounters reflect what happened along each route and what each NPC could reasonably know, including when players found an unplanned solution.
 
 Define which authoritative events the narrative system may observe, which changes it may propose and how the game validates them. Cover NPC memory and cognition, faction behavior, dynamic missions, continuity across sessions, local inference budgets and play when inference is unavailable.
 
