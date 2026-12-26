@@ -24,7 +24,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | --- | --- |
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
 | The narrative engine works in the background. | Players experience what feels like an endlessly branching story through the people they meet, the choices they make and occasional surprises. |
-| The game establishes facts independently of what players discover. | The narrative engine uses those facts and never invents or revises the past to fit a storyline. |
+| The narrator can establish new facts when needed, directly or through the game engine. | Established facts stand even if no player has discovered them. The narrator cannot rewrite them or invent a replacement. |
 | Character progression is classless. | Equipment determines combat abilities in the current design. Players can change their build by swapping gear. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
 | Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
@@ -191,11 +191,15 @@ For example, a pilot saves a merchant convoy and docks at its home station. The 
 
 The player should be able to look back and understand how an unexpected turn grew out of earlier events. The engine can leave the connection for the player to make.
 
-The game determines the convoy's cargo when it creates the convoy. If the convoy carried medicine, that remains true even if nobody scanned it. The player might learn later that the delivery kept a clinic open. The narrative engine can reveal that consequence if it happened. If the game has no record of the delivery's outcome, the engine leaves it unknown.
+## Narrative authority in the first version
 
-## Current question — future events
+The conventional simulation handles routine NPC behaviour and resolves gameplay actions. Limit individual NPC reasoning to chat interactions. Outside conversations, the narrator makes any necessary decisions that the simulation cannot resolve. This lets the world respond to events without running a separate thought process for every NPC.
 
-After the convoy rescue, can the narrative engine propose that the pirates retaliate, or should it wait for the game's faction system to initiate a response?
+For example, if the convoy carried medicine, that fact stands even if nobody scanned it. If the recipient has never been established and the story needs one, the narrator can name a clinic. If the clinic needs another shipment, the narrator can use the game engine to create a delivery contract. Future conversations and events must respect the same facts.
+
+## Current question — NPC conversations
+
+Should players be able to speak freely to NPCs, choose from written dialogue options, or use both?
 
 ## Remaining scope
 
