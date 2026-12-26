@@ -25,6 +25,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
 | The campaign uses authored nodes centred on one conflict. | Players can find different paths through the same story. Separate subplots are outside the scope of Space Rocks. |
 | The author defines what resolves the central conflict. | Players choose how to reach that outcome. The narrator tells the ending from what actually happened, using the author's intentions and ideas as optional guidance. |
+| Each universe remains playable indefinitely after the campaign ends. | Players can return to the consequences of their choices. Replaying the campaign starts in a new universe. |
 | The narrative engine works in the background. | Players experience what feels like an endlessly branching story through the people they meet, the choices they make and occasional surprises. |
 | The narrator can establish new facts when needed, directly or through the game engine. | Established facts stand even if no player has discovered them. The narrator cannot rewrite them or invent a replacement. |
 | NPC conversations support suggested replies and freeform text. | Players can choose a response or put it in their own words as the conversation unfolds. |
@@ -264,9 +265,15 @@ Apply the same principle to the campaign as to individual objectives. State what
 
 For example, suppose the conflict ends when civilian ships can once again travel safely between two settlements. The author might suggest a final battle against a blockading fleet. If players instead broker safe passage and civilian traffic resumes safely, the narrator can describe the first convoy crossing under the agreement. The fleet can still be intact.
 
-## Current question — after the campaign
+## After the campaign
 
-Once players resolve the central conflict, should they be able to keep playing in that universe with the consequences of their choices, or should the ending close out that universe?
+The resolution belongs to the universe. A later visitor arrives in a world where the conflict has already ended. Players can keep exploring and revisiting repeatable encounters while the universe retains its history. The usual rules for pausing and resuming still apply.
+
+To play the campaign again, create a new universe with a fresh campaign. An existing character can enter that universe and later return to the original one without resetting either campaign.
+
+## Current question — replay difficulty
+
+When an established character starts a fresh campaign, should the opening encounters have their usual difficulty or adapt to the character's equipment?
 
 ## Remaining scope
 

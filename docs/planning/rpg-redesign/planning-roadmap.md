@@ -48,6 +48,8 @@ Evaluate PostgreSQL for hosted data, SQLite for local play and Reliquary for mem
 
 Decide which discoveries change the universe, which become personal knowledge and which can be shared with other players.
 
+Check [campaign replay](phase-1-game-design.md#after-the-campaign) with one character and two universes. Resolve the conflict in the first, close the room and start a fresh campaign in the second. Return to the first and verify that it remains playable with its original resolution and consequences intact. Reopen the second and verify that its separate progress persists.
+
 Trace one event into the internal world journal and two characters' personal journals. Give both characters the same remark but let only one learn its relevance. Verify that both can find the remark and only the informed character sees the mission link. Check that reconnecting or switching universes reveals neither the world journal nor another character's private knowledge. Evaluate Reliquary or its individual libraries for storing and retrieving journal entries alongside the game's own records.
 
 **Output.** A data ownership specification covering identities, authoritative writes, save timing and recovery examples.
