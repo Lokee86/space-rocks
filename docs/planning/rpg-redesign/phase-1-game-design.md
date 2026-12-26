@@ -24,7 +24,8 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | --- | --- |
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
 | Keep the four existing arcade modes alongside the RPG. | Players can start an Arcade Survival, Score Attack, Free-for-all Deathmatch or Team Deathmatch session without starting a campaign. |
-| Arcade and RPG activities advance the same character progression. | Players keep their progress when switching activities. Softcore and Hardcore remain separate. |
+| Arcade and RPG activities advance the same character progression. | Softcore characters can move between activities. Hardcore characters gain access to Arcade and standalone Mission play upon retirement. |
+| Hardcore characters can retire voluntarily at any time. | Death or voluntary retirement permanently ends that character's narrative career, even if the campaign is unfinished. |
 | The campaign uses authored nodes centred on one conflict. | Players can find different paths through the same story. Separate subplots are outside the scope of Space Rocks. |
 | The author defines what resolves the central conflict. | Players choose how to reach that outcome. The narrator tells the ending from what actually happened, using the author's intentions and ideas as optional guidance. |
 | Each universe remains playable indefinitely after the campaign ends. | Players can return to the consequences of their choices. Replaying the campaign starts in a new universe. |
@@ -165,7 +166,7 @@ In [Phase 2](planning-roadmap.md), consider tracking which encounters a characte
 
 ## Death penalties
 
-The exact losses, recovery options and meaning of hardcore remain open. When defining each tier, consider what happens to a ship and its cargo in space and to a character's equipment on foot. Preserve credit for the encounter in either setting.
+The exact equipment losses and recovery options remain open. When defining each tier, consider what happens to a ship and its cargo in space and to a character's equipment on foot. Preserve credit for the encounter in either setting.
 
 ## Death and narrative memory
 
@@ -303,17 +304,25 @@ Keep all four modes playable as the RPG develops. The [original development road
 
 ## Shared progression
 
-All four arcade modes and campaign play contribute to the same progression. Experience, currency and equipment earned in either can benefit the same character in the other. For example, a pilot could earn currency in Score Attack, spend it on a ship module in the RPG and take that module into an arcade match.
+All four arcade modes and campaign play contribute to the same progression. A Softcore pilot could earn currency in Score Attack, spend it on a ship module in the RPG and take that module into an arcade match. Hardcore progression moves in one direction, from narrative play to retirement.
 
 Keep campaign events and objectives with their universe. An arcade victory can advance the pilot without changing the outcome of a conflict in a saved universe. Compare reward rates across activities when tuning difficulty and match rules.
 
-## Current question — arcade deaths
+## Hardcore retirement
 
-If a Hardcore pilot loses a ship in Deathmatch, should that loss affect only the match or also carry the character's usual Hardcore consequences?
+An active Hardcore character can play in narrative universes, including missions within the campaign. Arcade and standalone Mission modes become available only after retirement.
+
+Players can retire a living Hardcore character at any time, including before the first campaign objective. They never need to finish a campaign or deliberately die to unlock retirement. The universe remembers a death as a death. Voluntary retirement leaves the character alive in the story.
+
+Both paths are irreversible for that character across all universes. The retired character keeps their personal inventory and can continue progressing in Arcade and standalone Missions. They can no longer trade with active Hardcore characters or access the active Hardcore stash. This prevents arcade rewards from flowing back into active Hardcore play.
+
+## Current question — Softcore arcade deaths
+
+Should a Softcore pilot who loses a ship in Deathmatch pay for repairs afterward, or should the consequences stay within the match?
 
 ## Remaining scope
 
-Address remaining questions about solo and cooperative play, character progression, universe creation, player agency, adaptive narrative and arcade death rules.
+Address remaining questions about solo and cooperative play, character progression, universe creation, player agency, adaptive narrative and Softcore arcade death rules.
 
 Keep proposed activities, faction-wide consequences, other NPC memory rules and hosting details open until their effects on the gameplay loop are clear.
 

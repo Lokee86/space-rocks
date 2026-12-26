@@ -48,7 +48,9 @@ Evaluate PostgreSQL for hosted data, SQLite for local play and Reliquary for mem
 
 Decide which discoveries change the universe, which become personal knowledge and which can be shared with other players.
 
-Test [shared progression](phase-1-game-design.md#shared-progression) against the [existing reward plan](../domains/gameplay/progression-and-rewards.md). Trace an arcade reward into the RPG and an RPG upgrade back into arcade play. Verify that retrying a match result grants the reward only once, that the correct character receives it and that neither activity transfers rewards between Softcore and Hardcore.
+Test [shared progression](phase-1-game-design.md#shared-progression) against the [existing reward plan](../domains/gameplay/progression-and-rewards.md). With a Softcore character, trace an arcade reward into the RPG and an RPG upgrade back into arcade play. Verify that retrying a match result grants the reward only once, that the correct character receives it and that neither activity transfers rewards between Softcore and Hardcore.
+
+Test [Hardcore retirement](phase-1-game-design.md#hardcore-retirement) with two characters. Retire one voluntarily before the first objective and let the other die during a campaign. Verify that only the death enters the universe's history as a death. After reconnecting, both characters should retain personal inventory and qualify for Arcade and standalone Missions. Check that neither can enter a new or existing narrative universe or transfer rewards back to active Hardcore characters through trades or shared storage.
 
 Check [campaign replay](phase-1-game-design.md#after-the-campaign) with one character and two universes. Resolve the conflict in the first, close the room and start a fresh campaign in the second. Return to the first and verify that it remains playable with its original resolution and consequences intact. Reopen the second and verify that its separate progress persists.
 
