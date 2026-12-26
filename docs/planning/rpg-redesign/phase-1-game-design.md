@@ -52,6 +52,14 @@ For each story node, identify what the narrative needs to be true when a univers
 
 The number of maps, the layout of the gate network and the specific elements to generate remain open. Decide separately how a location can change through play and what persists on return visits.
 
+## Discoveries and return visits
+
+Detours in sectors and interiors can lead to hidden bosses, optional dungeons, abandoned ships and installations, rare equipment and crafting materials, secret missions and NPCs, lore and historical records, or hidden jump gates and shortcuts.
+
+Exploration should stay rewarding after players have mapped the universe. One option is to keep known routes useful and introduce fresh discoveries in familiar places. Some encounters could return periodically. Others could arise from events in the universe. Which discoveries recur, what to generate and how often to refresh them remain open.
+
+For example, a player discovers a hidden gate into a mining sector. Later, a convoy loses a freighter there. The gate still provides a shortcut, but now a distress signal leads to a wreck. Players might find survivors inside or catch the raiders returning for the cargo. The wreck gives players a new reason to use the route they discovered.
+
 ## Interior boundaries
 
 In [Phase 2](planning-roadmap.md), check how the interior layout hides the wrap from the camera and prevents unintended shortcuts. For example, two characters near opposite edges should not be able to see or shoot through solid exterior walls simply because the simulation places them close together.
@@ -85,13 +93,13 @@ Offer both a ship-based and an on-foot route to a major objective when each make
 
 For example, players could disable a jammer by shooting out its antenna from space or shutting down the transmitter inside a station. In a rescue operation, players on foot could free the trapped crew while pilots could break the blockade. Either mission could advance the evacuation independently.
 
-## Current question — discovery
+## Current question — revisiting known locations
 
-When players go off the mission route in a sector or an interior, what would make the detour worthwhile?
+After clearing an optional dungeon, should players be able to return to farm a particular boss for gear, or should they expect a different encounter when the location becomes active again?
 
 ## Remaining scope
 
-Describe what players can discover in space and on foot, what makes a discovery worthwhile and what carries into their next session. Then address solo and cooperative play, character progression, universe creation, player agency, adaptive narrative and the place of arcade modes.
+Decide what players retain from discoveries between sessions. Then address solo and cooperative play, character progression, universe creation, player agency, adaptive narrative and the place of arcade modes.
 
 Keep proposed activities, faction-wide consequences, individual NPC memories, limits on transferring possessions and hosting details open until their effects on the gameplay loop are clear.
 
