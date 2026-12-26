@@ -26,7 +26,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Keep the four existing arcade modes alongside the RPG. | Players can start an Arcade Survival, Score Attack, Free-for-all Deathmatch or Team Deathmatch session without starting a campaign. |
 | Arcade, one-shot missions and narrative play advance the same character progression. | Active Hardcore characters can enter narrative universes and one-shot missions. Retirement unlocks Arcade and preserves access to one-shot missions. |
 | Softcore Arcade participation carries a persistent equipment penalty once per round. | At round end, apply damage comparable to one narrative death regardless of the number of deaths in the round. |
-| Hardcore characters can retire voluntarily at any time. | Death or voluntary retirement permanently ends that character's narrative career, even if the campaign is unfinished. |
+| Hardcore characters can retire voluntarily at any time. | Death or voluntary retirement permanently ends that character's Hardcore career. The preferred design moves the character directly to Softcore. |
 | The campaign uses authored nodes centred on one conflict. | Players can find different paths through the same story. Separate subplots are outside the scope of Space Rocks. |
 | The author defines what resolves the central conflict. | Players choose how to reach that outcome. The narrator tells the ending from what actually happened, using the author's intentions and ideas as optional guidance. |
 | Each universe remains playable indefinitely after the campaign ends. | Players can return to the consequences of their choices. Replaying the campaign starts in a new universe. |
@@ -315,15 +315,17 @@ In narrative play and one-shot missions, Softcore death penalties apply per deat
 
 ## Hardcore retirement
 
-An active Hardcore character can play in narrative universes and standalone one-shot missions. Death in either permanently ends the character's active career and triggers retirement, even if teammates finish the mission. Arcade remains unavailable while the character is active.
+Hardcore characters can play in narrative universes and standalone one-shot missions with other Hardcore characters. Arcade is unavailable until retirement. Death in either activity triggers retirement, even if teammates finish the mission. A character who dies cannot rejoin that Hardcore group as a Softcore participant.
 
 Players can retire a living Hardcore character at any time, including before the first campaign objective. They never need to finish a campaign or deliberately die to unlock retirement. The universe remembers a death as a death. Voluntary retirement leaves the character alive in the story.
 
-Both paths are irreversible for that character across all universes. The retired character keeps their personal inventory and can continue progressing in Arcade and one-shot missions. They can no longer trade with active Hardcore characters or access the active Hardcore stash. This prevents arcade rewards from flowing back into active Hardcore play.
+The preferred design converts the character to Softcore once, permanently, whether they retire voluntarily or die. Retirement is a transition between the two existing modes. The character keeps their progression and personal inventory. The Hardcore shared stash stays in Hardcore.
 
-## Current question — one-shot mission groups
+After the transition, ordinary Softcore rules cover matchmaking, penalties, trading and shared storage. The character can join Softcore players in Arcade, one-shot missions and narrative play. The universe where a Hardcore death occurred retains that history. Returning to that particular universe remains an open question.
 
-Can active and retired Hardcore characters play a one-shot mission together when only the active characters risk permanent retirement?
+## Current question — returning after a Hardcore death
+
+Should a character who died in a narrative universe be permanently barred from that universe while remaining free to enter other universes as a Softcore character?
 
 ## Remaining scope
 
