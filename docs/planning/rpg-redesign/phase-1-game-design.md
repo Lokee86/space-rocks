@@ -27,6 +27,7 @@ Space Rocks is exploring a multiplayer RPG where a player can bring an establish
 | Jump gates connect sectors. | A sector is a space map where players pilot their ships. Gates let pilots cross long distances without crowding destinations together or requiring long stretches of empty travel. |
 | Players leave their ships to enter interiors. | An interior is an on-foot map, such as a station or a planetary outpost. |
 | Both map types use toroidal geometry. | Pilots can fly across a sector boundary and emerge on the opposite side. Interior layouts conceal the wrap so the space feels bounded. |
+| Universe generation combines authored story nodes with procedural variation. | The narrative can rely on key places or connections when a universe begins. Other details can vary between universes. |
 | Character data and universe data are independent. | Choosing a character and choosing the universe to play in are separate decisions. |
 | A character retains faction membership, rank and standing. | A character who earned a faction's trust keeps that standing when visiting another universe. |
 | Faction standing is progression. | The narrative must be able to account for a visitor whose existing relationships change local opportunities or disrupt events. |
@@ -45,15 +46,17 @@ Direct player trading and basic crafting are possibilities. The need for a broad
 
 The current preference is to keep exploration in support of the action RPG. A dedicated exploration career would expand the scope. A limited set of maps could give the narrative a defined geography while leaving room for discoveries within each map.
 
-The number of maps and their generation remain open. Decide separately how the gate network is laid out, how individual locations are built and how encounters change on return visits. Choosing jump gates leaves all three decisions open.
+For each story node, identify what the narrative needs to be true when a universe begins. For example, a mission might require a particular station and a way to reach it while allowing the surrounding asteroid field and nearby wrecks to vary. The station and its surroundings are illustrative.
+
+The number of maps, the layout of the gate network and the specific elements to generate remain open. Decide separately how a location can change through play and what persists on return visits.
 
 ## Interior boundaries
 
 In [Phase 2](planning-roadmap.md), check how the interior layout hides the wrap from the camera and prevents unintended shortcuts. For example, two characters near opposite edges should not be able to see or shoot through solid exterior walls simply because the simulation places them close together.
 
-## Current question — universe layout
+## Current question — story nodes
 
-When players start a new universe, should the same sectors and jump gates be in the same places, or should each universe have its own layout?
+If a station is a required story node when a universe begins, can players later destroy it and force the story to adapt, or must it remain available?
 
 ## Remaining scope
 
