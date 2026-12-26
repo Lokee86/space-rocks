@@ -27,6 +27,7 @@ Space Rocks is exploring a multiplayer RPG where a player can bring an establish
 | Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
 | Some optional encounters can require a group. | Solo players can reach endgame without completing those encounters. |
 | Multiplayer encounters award personal loot. | Each eligible participant rolls independently. Balance drops so players have a reason to trade with one another. |
+| Any contribution that brings a character into combat in an encounter qualifies them for personal loot and experience from that encounter. | Players can help another crew without joining its party or meeting a minimum damage quota. |
 | The narrative should give both settings comparable weight. | Give pilots and characters on foot opportunities to shape major events while leaving the choice of activities to the player. |
 | Jump gates connect sectors. | A sector is a space map where players pilot their ships. Gates let pilots cross long distances without crowding destinations together or requiring long stretches of empty travel. |
 | Players leave their ships to enter interiors. | An interior is an on-foot map, such as a station or a planetary outpost. |
@@ -133,9 +134,15 @@ Possible formats include encounters that players activate, dangerous locations, 
 
 Players share the outcome of a fight. Each eligible participant gets an independent loot roll, so one player's reward leaves everyone else's chances intact. For example, a pilot who favours missiles might find a cannon that suits a friend's ship. Decide later how often gear for other builds drops and which items players can trade.
 
-## Current question — helping another crew
+## Encounter participation
 
-If a pilot joins a boss fight already in progress and helps defeat the boss, should that contribution qualify them for personal loot even if they never joined the party?
+For example, if repairing a ship under fire brings a pilot into the boss fight, that pilot qualifies even without firing a shot. Fighting unrelated enemies elsewhere in the same sector gives no credit for the boss.
+
+In [Phase 2](planning-roadmap.md), consider tracking which encounters a character is fighting in separately from their record of participation. A character can leave combat before the encounter ends. In Phase 4, define what starts and ends combat in space and on foot, and when participation credit expires.
+
+## Current question — defeat during a group encounter
+
+If a player dies during a boss fight and the others win before that player returns, should the fallen player still receive personal loot and experience?
 
 ## Remaining scope
 
