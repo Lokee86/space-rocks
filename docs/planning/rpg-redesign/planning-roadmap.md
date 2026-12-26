@@ -34,6 +34,8 @@ Give exploration a dedicated design pass. Describe what motivates a player to le
 
 Define the lifetimes of a universe, room, location, match and mission. Evaluate multiple location simulations within one room. Cover generation, loading, suspension, travel, avatar control, docking, NPC activity, world time, late joins, disconnects and reconnects.
 
+Check [universe entry rules](phase-1-game-design.md#universe-entry-rules) on creation, first entry after a room closes and reconnection. Verify that the saved mode persists with zero occupants and that an incompatible character cannot change it by joining first. Test the same difficulty in both Softcore and Hardcore.
+
 Trace a pilot docking while a second pilot keeps flying. Account for the ship, the pilot, old input, the new scene and the last player leaving either location. Compare the proposed behavior with [session lifecycle](../domains/platform/multiplayer-session-and-lifecycle.md) and [participation rules](../domains/gameplay/participation-and-joining.md).
 
 For exploration, distinguish a location existing in the universe from a character learning about it. Decide how players reach unknown places and how the world handles a return visit.
@@ -54,9 +56,9 @@ Test [Softcore participation penalties](phase-1-game-design.md#softcore-particip
 
 Test the proposed [Hardcore retirement](phase-1-game-design.md#hardcore-retirement) transition with three characters. Retire one voluntarily, let another die in a campaign and let the third die in a one-shot mission. Check that the campaign remembers the death and that voluntary retirement creates no death record. A fallen player cannot rejoin the ongoing Hardcore mission as Softcore.
 
-After reconnecting, verify that all three characters can join Softcore Arcade matches, one-shot missions and a new Softcore campaign. Check that progression and personal items carry over exactly once, the Hardcore shared stash stays intact and the characters have access only to Softcore trading and shared storage. Verify that none can return to Hardcore.
+After reconnecting, verify that all three characters can join Softcore Arcade matches, one-shot missions and a new Softcore campaign. Check that progression and personal items carry over exactly once, the Hardcore shared stash stays intact and the characters have access only to Softcore trading and shared storage. Verify that none can return to a Hardcore universe, even one they created. If location storage is added, verify that its contents stay in the original universe through retirement.
 
-Check [campaign replay](phase-1-game-design.md#after-the-campaign) with one character and two universes. Resolve the conflict in the first, close the room and start a fresh campaign in the second. Return to the first and verify that it remains playable with its original resolution and consequences intact. Reopen the second and verify that its separate progress persists.
+Check [campaign replay](phase-1-game-design.md#after-the-campaign) with one character and two universes of the same mode. Resolve the conflict in the first, close the room and start a fresh campaign in the second. Return to the first and verify that it remains playable with its original resolution and consequences intact. Reopen the second and verify that its separate progress persists.
 
 Trace one event into the internal world journal and two characters' personal journals. Give both characters the same remark but let only one learn its relevance. Verify that both can find the remark and only the informed character sees the mission link. Check that reconnecting or switching universes reveals neither the world journal nor another character's private knowledge. Evaluate Reliquary or its individual libraries for storing and retrieving journal entries alongside the game's own records.
 

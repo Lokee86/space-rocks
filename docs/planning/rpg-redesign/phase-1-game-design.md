@@ -45,12 +45,12 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Every recipe is available from the start. | Players only need the required materials and a crafting station to make an item. |
 | Any contribution that brings a character into combat in an encounter qualifies them for personal loot and experience from that encounter. | Players can help another crew without joining its party or meeting a minimum damage quota. |
 | Death preserves encounter credit. | A participant still gets their personal loot roll and experience if the group wins before they return. |
-| The universe remembers Hardcore character deaths. | Those deaths remain part of its history across mode changes. Softcore deaths generally leave no lasting narrative record. |
+| A Hardcore universe remembers character deaths. | Those deaths remain part of its history across sessions. Softcore deaths generally leave no lasting narrative record. |
 | Death penalties have multiple tiers. | The default carries moderate to severe consequences. Hardcore is optional. |
 | Each universe has a difficulty tier such as Easy, Normal or Hard. | Encounters scale dynamically with player power on every tier. Difficulty is independent of character modes such as Softcore and Hardcore. |
 | Higher difficulties improve drop rates. A small selection of gear drops only on Hard. | Characters in the same mode can trade freely. Difficulty places no restrictions on trading or equipping gear. |
-| Players choose a mode at character creation. | Only characters of the same mode can occupy a universe together. All modes share its history across visits. |
-| Player storage is separate for each mode. | A Hardcore character cannot retrieve equipment stored in Softcore, even in the same universe. |
+| Players choose a character mode at creation. Each universe also has a permanent mode. | Characters can enter only universes matching their current mode, even when a universe is empty. |
+| Player storage is separate for each mode. | Any future storage tied to a location inherits its universe's mode. |
 | Each character has private storage and access to a shared stash for their account and mode. | Players can pass gear between their own characters in the same mode without arranging trades. |
 | The narrative should give both settings comparable weight. | Give pilots and characters on foot opportunities to shape major events while leaving the choice of activities to the player. |
 | Jump gates connect sectors. | A sector is a space map where players pilot their ships. Gates let pilots cross long distances without crowding destinations together or requiring long stretches of empty travel. |
@@ -181,17 +181,17 @@ The exact reset point remains open. Keep narrative memory separate from the rule
 
 ## Universe entry rules
 
-An empty universe has no active mode. The first character to enter sets the active mode for the whole universe, across all sectors and interiors. Every subsequent arrival must match that mode. The rule holds even if the first character leaves while others remain. When the last character leaves, the universe keeps its state and any mode can enter next.
+Set the universe's mode when it is created. Every sector and interior uses that mode for the lifetime of the universe. Closing the room or changing hosts leaves the mode intact. A Hardcore universe can have Easy, Normal or Hard difficulty, just as a Softcore universe can.
 
-For example, a Softcore character creates a universe, defeats the pirate captain and leaves. A Hardcore character enters the empty universe, finds the captain still dead and helps rebuild the shipyard. The Softcore creator cannot rejoin while any Hardcore character remains. Once the universe empties, the creator can return to the rebuilt shipyard.
+For example, a Hardcore pilot dies defending a shipyard. The universe retains the death and the outcome of the battle. After conversion to Softcore, that pilot can visit Softcore universes only. Another eligible Hardcore character can continue the shipyard's story.
 
 ## Player storage and dropped items
 
 Give players generous storage from the start and let them unlock more space. A pilot can keep a spare loadout in private storage and put a cannon in the shared stash for another character on the same account and mode. The starting capacity, size of each expansion and unlock method remain open.
 
-Stored items persist in their original mode when the universe empties. Changing the active mode leaves those items in storage for a later visit in the original mode.
+Stored items persist when the universe empties. If players can leave equipment in a station locker in the future, the locker and its contents stay in that universe. A character retiring to Softcore takes their personal inventory with them and leaves any such deposits behind.
 
-The preferred rule is to remove any remaining items dropped by players when the last player leaves the entire universe. If a pilot drops a cannon and logs out while another player is still in a station elsewhere, that departure alone does not trigger cleanup. The rule would apply even if the next session uses the same mode. Uncollected encounter rewards and naturally occurring resources are separate questions.
+The preferred rule is to remove any remaining items dropped by players when the last player leaves the entire universe. If a pilot drops a cannon and logs out while another player is still in a station elsewhere, that departure alone does not trigger cleanup. Uncollected encounter rewards and naturally occurring resources are separate questions.
 
 ## Classless character builds
 
@@ -257,7 +257,7 @@ The personal journal follows the character's knowledge in each universe. Players
 
 Show an entry under a mission only when the character has learned why it matters to that mission. Until then, keep it available in the journal without a mission link or a clue label. If the character learns the connection later, link the earlier entry then. Preserve who said what so players can weigh the evidence themselves.
 
-The world journal is an internal record of significant events across sessions and changes of mode. A future news feed could draw on selected events to produce in-world reports while keeping the journal itself private.
+The world journal is an internal record of significant events across sessions in that universe. A future news feed could draw on selected events to produce in-world reports while keeping the journal itself private.
 
 For example, the dockmaster mentions a tug pilot who worked the night shift. The conversation stays searchable. Later, the investigator identifies that tug as the only vessel with a view of the first shot. The earlier remark now appears under the convoy investigation. The player still has to find out what the pilot actually saw.
 
@@ -277,7 +277,7 @@ For example, suppose the conflict ends when civilian ships can once again travel
 
 The resolution belongs to the universe. A later visitor arrives in a world where the conflict has already ended. Players can keep exploring and revisiting repeatable encounters while the universe retains its history. The usual rules for pausing and resuming still apply.
 
-To play the campaign again, create a new universe with a fresh campaign. An existing character can enter that universe and later return to the original one without resetting either campaign.
+To play the campaign again, create a new universe with a fresh campaign. An existing character can move between two universes that match their current mode without resetting either campaign.
 
 ## Universe difficulty and dynamic scaling
 
@@ -321,11 +321,11 @@ Players can retire a living Hardcore character at any time, including before the
 
 The preferred design converts the character to Softcore once, permanently, whether they retire voluntarily or die. Retirement is a transition between the two existing modes. The character keeps their progression and personal inventory. The Hardcore shared stash stays in Hardcore.
 
-After the transition, ordinary Softcore rules cover matchmaking, penalties, trading and shared storage. The character can join Softcore players in Arcade, one-shot missions and narrative play. The universe where a Hardcore death occurred retains that history. Returning to that particular universe remains an open question.
+After the transition, ordinary Softcore rules cover matchmaking, penalties, trading and shared storage. The character can join Softcore players in Arcade, one-shot missions and narrative play. Whether they died or retired voluntarily, their new mode prevents them from returning to any Hardcore universe, including one they created.
 
-## Current question — returning after a Hardcore death
+## Current question — universe ownership
 
-Should a character who died in a narrative universe be permanently barred from that universe while remaining free to enter other universes as a Softcore character?
+Should the account own its universes so the player can reopen a Hardcore universe with another Hardcore character after the original creator dies or retires?
 
 ## Remaining scope
 
