@@ -82,10 +82,12 @@ Review each candidate against the Phase 1 gameplay loop. Identify how the select
 | --- | --- |
 | Character | Attributes, skills, equipment, health, death, advancement, faction standing and on-foot combat |
 | Spacecraft | Ship classes, modules, loadouts, damage, repair, carried inventory, wreck recovery, docking, boarding and space combat |
-| Universe | Systems, locations, factions, markets, NPC populations, encounter generation and environment simulation |
-| Activities | Mining, salvage, trading, exploration, missions, contracts, crafting, manufacturing, piracy and bounty hunting |
+| Universe | Systems, locations, factions, merchants, NPC populations, encounter generation and environment simulation |
+| Activities | Exploration, missions, contracts, gathering during ordinary play, trading, simple crafting, piracy and bounty hunting |
 
 For exploration, trace one discovery from the first clue through investigation to its payoff. Use that example to evaluate navigation, search tools, hazards and rewards.
+
+Check [mining and salvage](phase-1-game-design.md#gathering-materials) with an ordinary combat loadout. Follow minerals from a broken asteroid and parts from a wreck through collection and crafting. Keep dedicated mining, salvage and merchant professions out of scope.
 
 During playtesting, compare the [Softcore recovery options](phase-1-game-design.md#softcore-recovery-in-space) after the same ship loss. Measure time to repair and rejoin the group. Check whether dying creates a travel shortcut and whether a solo pilot can still recover if the intended station is unavailable.
 

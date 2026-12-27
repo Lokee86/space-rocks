@@ -18,6 +18,8 @@ Space Rocks already has a playable multiplayer arcade game. Describe the full in
 
 Space Rocks is a multiplayer action RPG with simple arcade combat in space and on foot. Its purpose is to demonstrate how an adaptive narrative engine can support one authored campaign built around a central conflict. Players bring established characters into a shared universe where earlier decisions shape later encounters.
 
+Keep the action RPG systems simple. Focus the project's ambition on how the adaptive narrative responds to what players do.
+
 ## Agreed direction
 
 | Decision | Consequence for play |
@@ -46,6 +48,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Some optional encounters can require a group. | Solo players can reach endgame without completing those encounters. |
 | Multiplayer encounters award personal loot. | Each eligible participant rolls independently. Balance drops so players have a reason to trade with one another. |
 | Players can sell unwanted gear to NPC merchants or dismantle it for crafting materials. | Simple recipes give players a use for spare equipment even when they have no trading partner. |
+| Mining and salvage are part of ordinary play. | Players can gather materials with their normal loadout. Mining, salvage and trade have no separate profession progression. |
 | Crafting uses materials and a crafting station. | Recipes require no blueprints or training. A minimum character level for some recipes remains an option. |
 | Any contribution that brings a character into combat in an encounter qualifies them for personal loot and experience from that encounter. | Players can help another crew without joining its party or meeting a minimum damage quota. |
 | Death preserves encounter credit. | A participant still gets their personal loot roll and experience if the group wins before they return. |
@@ -88,7 +91,7 @@ For example, a returning pilot takes a previously discovered shortcut to investi
 
 Consider a pilot who hunts hostile ships and another player who explores stations on foot. Both fly through the campaign overworld. They might pursue different objectives when they arrive or work together on the same rescue.
 
-Players can trade their finds freely within the same mode, sell them to merchants for currency or dismantle them for materials. The need for a broader economy remains open.
+Players can trade their finds freely within the same mode, sell them to merchants for Orebits or dismantle them for materials.
 
 ## Exploration and travel
 
@@ -367,6 +370,12 @@ Keep most ship and on-foot equipment obtainable on Easy, Normal and Hard. A play
 
 For example, a Softcore pilot finds a cannon that drops only on Hard. In a Normal universe that pilot can trade it to another Softcore pilot who has never played on Hard. The recipient can equip it on Normal. The cannon stays within Softcore under the same trading and storage rules as any other item.
 
+## Gathering materials
+
+Use the combat, exploration and loot mechanics players already know. A pilot clearing asteroids on the way to a distress signal might collect minerals. Searching the wreck could yield spare parts and a flight recorder. The parts could go into a new cooling module, while the recording could later become evidence in an investigation.
+
+Keep gathering accessible without specialized equipment or training. Players can deliberately seek out resources, but mining and salvage require no separate career system. The same applies to buying, selling and trading.
+
 ## Crafting and equipment changes
 
 The baseline gives players every recipe from the start. A player could dismantle a spare cannon and take the recovered parts and some alloy to a crafting station to build a cooling module.
@@ -405,9 +414,9 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — gathering materials
+## Current question — merchant equipment
 
-Should players be able to gather crafting materials directly by breaking up asteroids and salvaging wrecks, or should materials come from ordinary loot and dismantling equipment alone?
+The [existing shop plan](../domains/gameplay/shop-commerce-and-economy.md#shop-offers) supports predefined offers with purchase requirements. Should NPC merchants mainly supply everyday equipment, or should players also be able to buy select high-end gear with Orebits?
 
 ## Remaining scope
 
@@ -415,7 +424,7 @@ Use the following checks to finish the high-level design. Specific examples are 
 
 | Area | Decision still needed |
 | --- | --- |
-| Activities and economy | Decide how players obtain materials, what currency buys and whether gathering or trade warrants a dedicated activity beyond ordinary loot, merchants and crafting. |
+| Economy | Decide what players can buy from NPC merchants and how those purchases fit alongside loot, crafting and direct trades. |
 | Shared campaign choices | Define what one player can do to another or decide for the group, including hostile actions, conflicting faction loyalties and irreversible changes to shared objectives. |
 
 Use these answers to check a solo session and a mixed group from entry through a return visit. Leave simulation details, balance values and narrative implementation to the relevant later phases.
