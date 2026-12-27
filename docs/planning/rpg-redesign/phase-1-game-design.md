@@ -211,6 +211,12 @@ One option is to return the pilot and damaged ship to a station with repairs. Du
 
 The player must still be able to reach repairs if a station has been destroyed or become hostile. The recovery method remains open.
 
+## Softcore recovery on foot
+
+For a death on foot, try respawning the character at the current map's entry point. For example, a character who falls inside an outpost could return at the entrance and make their way back to the group. Keep station recovery as a candidate for ship losses in space. Both proposals need playtesting.
+
+Respawn location is separate from [encounter reset rules](#death-and-narrative-memory). Returning to the entrance does not reset a fight while teammates remain engaged.
+
 ## Death and narrative memory
 
 A Softcore encounter continues as long as at least one player remains engaged, regardless of party membership. If the group wins, preserve the encounter's outcome and have NPCs remember fallen characters as incapacitated. Those characters retain their personal loot rolls and experience.
@@ -391,7 +397,7 @@ Use the following checks to finish the high-level design. Specific examples are 
 
 | Area | Decision still needed |
 | --- | --- |
-| Death and recovery | Decide what happens to cargo and describe recovery after falling in an interior. Leave the station choice for playtesting. |
+| Death and recovery | Decide what happens to cargo. Compare respawn locations for ship losses and on-foot deaths during playtesting. |
 | Activities and economy | Decide how players obtain materials, what currency buys and whether gathering or trade warrants a dedicated activity beyond ordinary loot, merchants and crafting. |
 | Shared campaign choices | Define what one player can do to another or decide for the group, including hostile actions, conflicting faction loyalties and irreversible changes to shared objectives. |
 
