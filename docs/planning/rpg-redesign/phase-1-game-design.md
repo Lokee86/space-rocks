@@ -37,6 +37,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Mission objectives generally describe the outcome players need to achieve. | Players can change tactics or discover an unexpected solution and still satisfy the same objective. |
 | Earlier discoveries count toward later objectives. | Players can use evidence they already have. They still need to perform any action the outcome requires, such as handing evidence to an investigator. |
 | Character progression is classless. | Equipment determines combat abilities in the current design. Players can change their build by swapping gear. |
+| Character level is purely for bragging rights. | Two characters with identical equipment and builds have equal combat power at any level. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
 | Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
 | Some optional encounters can require a group. | Solo players can reach endgame without completing those encounters. |
@@ -199,6 +200,8 @@ The preferred rule is to remove any remaining items dropped by players when the 
 
 ## Classless character builds
 
+Keep the [existing progression plan](../domains/gameplay/progression-and-rewards.md#progression-state) for XP, character level, rank and insignia. These show how much experience a character has earned. Character level grants no stat bonuses or abilities and places no restrictions on equipment. Faction rank and standing remain separate.
+
 Use the [ship loadout plan](../domains/gameplay/player-build-and-loadouts.md) as a starting point for on-foot equipment. The ship plan uses active modules to provide actions and passive modules to modify the build. Applying the same distinction on foot would give players one set of rules to learn.
 
 For example, a jump pack could grant a powered leap and a passive upgrade could shorten its cooldown. Two characters with the same equipment would have the same combat abilities. Keep the arcade controls easy to learn and leave separate combat skill trees and proficiency ranks out of the initial design.
@@ -285,7 +288,7 @@ To play the campaign again, create a new universe with a fresh campaign. An exis
 
 ## Universe difficulty and dynamic scaling
 
-The universe tier sets the intended challenge. Dynamic scaling applies from the opening encounters through endgame, including when an established character starts a fresh campaign.
+The universe tier sets the intended challenge. Dynamic scaling applies from the opening encounters through endgame, including when an established character starts a fresh campaign. Exclude character level from the measure of combat power.
 
 In a difficult shared encounter, both players should be able to influence the outcome even when one has starter gear and the other has endgame gear. Better equipment should let the veteran shoulder more of the fight and recover from a teammate's mistakes. The newcomer's participation should still make a noticeable difference to the group's chances.
 
@@ -331,9 +334,9 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — character levels and combat power
+## Current question — reaching endgame
 
-The [existing progression plan](../domains/gameplay/progression-and-rewards.md#progression-state) derives level, rank and insignia from XP. Equipment determines combat abilities. With identical equipment and the same build, should a higher-level character have an inherent combat advantage?
+Should players ease into endgame as they start hunting specific gear and tackling the toughest encounters, or should a particular achievement unlock a distinct set of endgame activities?
 
 ## Remaining scope
 
@@ -341,7 +344,7 @@ Use the following checks to finish the high-level design. Specific examples are 
 
 | Area | Decision still needed |
 | --- | --- |
-| Progression and endgame | Establish what XP changes, how players recognize endgame and what they pursue there independently of campaign completion. |
+| Endgame | Establish how players recognize endgame and what they pursue there independently of campaign completion. |
 | Starting out and travel | Walk through a new character's first session. Explain how a player who prefers interiors reaches another station without mandatory space combat. |
 | Combat and recovery | Describe how fighting on foot feels and how players return to action after losing a ship or falling in an interior. |
 | Activities and economy | Decide how players obtain materials, what currency buys and whether gathering or trade warrants a dedicated activity beyond ordinary loot, merchants and crafting. |

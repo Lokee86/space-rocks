@@ -81,6 +81,8 @@ For exploration, trace one discovery from the first clue through investigation t
 
 Test [dynamic scaling](phase-1-game-design.md#universe-difficulty-and-dynamic-scaling) on each difficulty tier in space and on foot. Compare the same encounter with a starter build, an endgame build and both together. Check whether the newcomer survives ordinary hits and can influence the outcome, whether upgrades still help, and whether the tiers remain distinct. Repeat with the veteran joining or leaving mid-fight and check for sudden changes in boss health or incoming damage.
 
+Repeat the encounter with [identical builds](phase-1-game-design.md#classless-character-builds) at different character levels. Verify that changing only the level leaves equipment eligibility, combat stats, abilities and encounter scaling unchanged.
+
 In a difficult two-player fight, have the newcomer miss a key attack. Repeat with better gear on the other player and check whether the upgrade helps the pair recover. Then keep both loadouts fixed and compare runs where the newcomer contributes throughout with runs where they stand aside. Look for a clear benefit from both the upgrade and the newcomer's participation.
 
 Check [difficulty and loot](phase-1-game-design.md#difficulty-and-loot) for ships and on-foot characters. Compare the odds of finding the same item across tiers and the expected time to earn it once longer fights are taken into account. Verify that most equipment can drop on every tier and that Hard has exclusive drops.
