@@ -79,6 +79,8 @@ Review each candidate against the Phase 1 gameplay loop. Identify how the select
 
 For exploration, trace one discovery from the first clue through investigation to its payoff. Use that example to evaluate navigation, search tools, hazards and rewards.
 
+Check [shared combat mechanics](phase-1-game-design.md#shared-combat-mechanics) by moving, turning, targeting and firing in a sector and an interior. Compare how the same inputs work in open space and on clear ground. Then add a terrain obstacle and check how it affects movement and projectiles.
+
 Trace [natural progression into endgame](phase-1-game-design.md#natural-progression-into-endgame) for a solo pilot and a campaign player who flies between sites and prefers fighting on foot. If locations or recipes have progression requirements, verify that a character can use a traded item before qualifying to visit its source or craft it.
 
 Separately, check [progression without piloting](phase-1-game-design.md#shared-progression). Identify which on-foot Arcade activities and standalone missions can take a Softcore character from starter gear to endgame. Check the same path using one-shot missions alone for active Hardcore. Flag gaps in activity or reward coverage, including any assumption that players must visit a campaign location to obtain an essential upgrade.

@@ -39,6 +39,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Character progression is classless. | Equipment determines combat abilities in the current design. Players can change their build by swapping gear. |
 | Character level primarily signals experience. | Two characters with identical builds have equal combat power at any level. Level never restricts item use. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
+| On-foot combat uses the same mechanics as space combat. | Slight changes to movement physics, different maps and the presence of terrain distinguish fights on foot. |
 | Space is the campaign overworld. Each sector is a zone. | Campaign travel assumes players fly between destinations, even when they prefer to fight on foot. |
 | Characters can reach endgame without piloting a ship. | Players who never fly advance through on-foot Arcade activities and standalone missions, subject to the usual character mode rules. |
 | Endgame develops naturally through play. | Players can pursue rare gear, refine their builds and take on tougher encounters without a separate endgame unlock. |
@@ -104,6 +105,12 @@ Detours in sectors and interiors can lead to hidden bosses, optional dungeons, a
 Exploration should stay rewarding after players have mapped the universe. One option is to keep known routes useful and introduce fresh discoveries in familiar places. Some encounters could return periodically. Others could arise from events in the universe. Which discoveries recur, what to generate and how often to refresh them remain open.
 
 For example, a player discovers a hidden gate into a mining sector. Later, a convoy loses a freighter there. The gate still provides a shortcut, but now a distress signal leads to a wreck. Players might find survivors inside or catch the raiders returning for the cargo. The wreck gives players a new reason to use the route they discovered.
+
+## Shared combat mechanics
+
+Players move, turn, target and fire on foot using the same rules they learned in a ship. Use the existing [input and targeting](../../services/client/input-and-targeting.md) and [weapon mechanics](../../systems-design/combat/weapons.md) in both settings.
+
+For example, a character might come to a stop sooner than a ship when the player releases the movement control. A corridor wall can block a shot that would have a clear path in open space. The exact physics values and terrain interactions remain open.
 
 ## Interior boundaries
 
@@ -356,9 +363,9 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — on-foot combat
+## Current question — ship destruction
 
-Should on-foot combat use independent movement and aiming, so players can run in one direction while firing in another?
+In campaign play and one-shot missions, does the destruction of a piloted ship count as the character's death, or can the pilot survive losing the ship?
 
 ## Remaining scope
 
@@ -366,7 +373,7 @@ Use the following checks to finish the high-level design. Specific examples are 
 
 | Area | Decision still needed |
 | --- | --- |
-| Combat and recovery | Describe how fighting on foot feels and how players return to action after losing a ship or falling in an interior. |
+| Death and recovery | Describe how players return to action after losing a ship or falling in an interior. |
 | Activities and economy | Decide how players obtain materials, what currency buys and whether gathering or trade warrants a dedicated activity beyond ordinary loot, merchants and crafting. |
 | Shared campaign choices | Define what one player can do to another or decide for the group, including hostile actions, conflicting faction loyalties and irreversible changes to shared objectives. |
 
