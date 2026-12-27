@@ -18,7 +18,7 @@ Define what players will do in Space Rocks, then determine what the game needs t
 
 **Phase 1 complete — [Game design and scope](phase-1-game-design.md).** The [session examples](phase-1-game-design.md#session-design) illustrate the core loop. The [deferrals](phase-1-game-design.md#phase-1-outcome-and-deferrals) identify work for later phases.
 
-**Next — [Phase 2. World and simulation architecture](#phase-2--world-and-simulation-architecture).** Continue one question at a time. Keep examples provisional until selected.
+**Current phase — [2. World and simulation architecture](#phase-2--world-and-simulation-architecture).** Continue one question at a time. Keep examples provisional until selected.
 
 The phases below describe the order of design decisions. Phase 7 turns those decisions into an implementation sequence. Revisit an earlier decision if a later constraint changes its cost or its effect on play.
 
@@ -34,9 +34,24 @@ Give exploration a dedicated design pass. Describe what motivates a player to le
 
 ## Phase 2 — World and simulation architecture
 
-**First question.** If the universe owner leaves while guests are still playing, should the current session stay open until the last player leaves or save and close for everyone?
+### Universe session lifetime
 
-The [room lifecycle plan](../domains/platform/multiplayer-session-and-lifecycle.md#owner-behavior) transfers room control when the owner leaves. A saved universe stays with its owner's account. Distinguish continuing an active session from opening a closed save. Account for temporary disconnects separately.
+Phase 1 separates [opening a saved universe](phase-1-game-design.md#guest-access-at-launch) from [playing in an active session](phase-1-game-design.md#shared-campaign-decisions). At launch, only the owning account can reopen a closed save. Any active player can make lasting campaign decisions. Independent access to closed saves for selected friends remains a possible future feature.
+
+Support both outcomes when the universe owner deliberately leaves. The same server manages the room and saves the universe in either case.
+
+| Owner action | Effect on the session |
+| --- | --- |
+| Leave and let guests continue | If players remain, transfer room control under the [room lifecycle plan](../domains/platform/multiplayer-session-and-lifecycle.md#owner-behavior). Guests can keep playing and advancing the campaign. Save and close when the last player leaves. |
+| End session for everyone | Save the shared progress up to closure and close the room for everyone. |
+
+In both cases the original account keeps the universe. Room control gives no right to reopen a closed save. A temporary connection loss is a separate event. Decide how reconnects and timeouts work without treating a dropped connection as a request to end the session.
+
+Check both outcomes using the [cooperative session](phase-1-game-design.md#cooperative-session). If the owner leaves the room open, the guest can hand over the recorder and the owner should see the result on reopening. If the owner ends the session first, the saved investigation should reflect only actions completed before closure.
+
+**Current question.** Should the owner choose between the two actions when leaving, or set the departure rule when opening the session?
+
+### Remaining architecture work
 
 Define the lifetimes of a universe, room, location, match and mission. Evaluate multiple location simulations within one room. Cover generation, loading, suspension, travel, avatar control, docking, NPC activity, world time, late joins, disconnects and reconnects.
 
