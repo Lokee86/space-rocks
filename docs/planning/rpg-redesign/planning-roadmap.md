@@ -101,6 +101,8 @@ Check that crafting requires the ingredients and a crafting station. Under the b
 
 Test two routes through the same campaign conflict. Check that later encounters reflect what happened along each route and what each NPC could reasonably know, including when players found an unplanned solution.
 
+Check the [fleet objective](phase-1-game-design.md#shared-missions) against the actual outcome. If players destroy the fleet using station defenses, credit the destruction even if they never launch a ship. If they win a skirmish but the rest of the fleet escapes intact, the objective remains open.
+
 Test [campaign resolution](phase-1-game-design.md#campaign-resolution) in both directions. An unforeseen solution that satisfies the authored conditions should end the conflict. Playing through a suggested finale while the conflict remains unresolved should leave it open. Check that the narrator describes the events that occurred and treats the author's suggested scenes as optional.
 
 Define which authoritative events the narrative system may observe, which changes it may propose and how the game validates them. Cover NPC memory and cognition, faction behavior, dynamic missions, continuity across sessions, local inference budgets and play when inference is unavailable.

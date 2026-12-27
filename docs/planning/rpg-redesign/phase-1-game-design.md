@@ -83,7 +83,7 @@ The recurring loop is to choose a goal, prepare a loadout, pursue the goal in sp
 
 For example, a returning pilot takes a previously discovered shortcut to investigate a distress signal. The pilot drives off raiders while a friend searches the wreck on foot. The friend recovers a flight recorder. Back at the station, the pilot dismantles a spare gun and the friend keeps the recording. Next session, an investigator asks for evidence of the attack. The friend can hand it over immediately.
 
-Consider a pilot who hunts hostile ships and another player who explores stations on foot. Both fly through the campaign overworld. They might pursue different objectives when they arrive or work together on the same rescue. Whether the campaign ever requires them to win a space battle remains open.
+Consider a pilot who hunts hostile ships and another player who explores stations on foot. Both fly through the campaign overworld. They might pursue different objectives when they arrive or work together on the same rescue.
 
 Players can trade their finds freely within the same mode, sell them to merchants for currency or dismantle them for materials. The need for a broader economy remains open.
 
@@ -134,7 +134,9 @@ One possibility is a raid on an orbital shipyard. Pilots could disable a reinfor
 
 ## Shared missions
 
-Offer both a ship-based and an on-foot route to a major objective when each makes sense. When the objective naturally belongs to one setting, separate missions can advance the same story. An on-foot solution can still require flying to the site. Individual missions can stay specialized.
+Let the objective, the situation and the tools players have determine where they go and whether they fight. Require a particular method only when the objective itself depends on it. Offer both ship and on-foot routes where they make sense. Individual missions can stay specialized.
+
+For “Retrieve the facility’s research,” the only copy might be on an isolated terminal inside. Someone has to reach the terminal, but getting past the guards could involve fighting, sneaking or talking. For “Destroy the enemy fleet,” a rifle is little use against warships. If players can take control of a station’s defenses and destroy the fleet from there, the objective is just as complete as if they had flown the attack themselves.
 
 For example, players could disable a jammer by shooting out its antenna from space or shutting down the transmitter inside a station. In a rescue operation, players on foot could free the trapped crew while pilots could break the blockade. Either mission could advance the evacuation independently.
 
@@ -354,9 +356,9 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — space combat in the campaign
+## Current question — on-foot combat
 
-Can a campaign objective require players to win a space battle, or should there always be a way to advance without winning one?
+Should on-foot combat use independent movement and aiming, so players can run in one direction while firing in another?
 
 ## Remaining scope
 
@@ -364,7 +366,6 @@ Use the following checks to finish the high-level design. Specific examples are 
 
 | Area | Decision still needed |
 | --- | --- |
-| Campaign combat | Establish whether players who prefer fighting on foot can avoid mandatory space battles while flying between objectives. |
 | Combat and recovery | Describe how fighting on foot feels and how players return to action after losing a ship or falling in an interior. |
 | Activities and economy | Decide how players obtain materials, what currency buys and whether gathering or trade warrants a dedicated activity beyond ordinary loot, merchants and crafting. |
 | Shared campaign choices | Define what one player can do to another or decide for the group, including hostile actions, conflicting faction loyalties and irreversible changes to shared objectives. |
