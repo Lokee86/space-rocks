@@ -79,6 +79,8 @@ Review each candidate against the Phase 1 gameplay loop. Identify how the select
 
 For exploration, trace one discovery from the first clue through investigation to its payoff. Use that example to evaluate navigation, search tools, hazards and rewards.
 
+Trace [natural progression into endgame](phase-1-game-design.md#natural-progression-into-endgame) for a solo pilot and a solo character on foot. If locations or recipes have progression requirements, check that both paths remain viable and that a character can use a traded item before qualifying to visit its source or craft it.
+
 Test [dynamic scaling](phase-1-game-design.md#universe-difficulty-and-dynamic-scaling) on each difficulty tier in space and on foot. Compare the same encounter with a starter build, an endgame build and both together. Check whether the newcomer survives ordinary hits and can influence the outcome, whether upgrades still help, and whether the tiers remain distinct. Repeat with the veteran joining or leaving mid-fight and check for sudden changes in boss health or incoming damage.
 
 Repeat the encounter with [identical builds](phase-1-game-design.md#classless-character-builds) at different character levels. Verify that changing only the level leaves equipment eligibility, combat stats, abilities and encounter scaling unchanged.
@@ -89,7 +91,7 @@ Check [difficulty and loot](phase-1-game-design.md#difficulty-and-loot) for ship
 
 Trace two uses of the same unwanted item in separate runs. Sell it to a merchant in one run. In the other, dismantle it and use the [stackable materials](../domains/gameplay/inventory-and-hangar.md) in a [simple recipe](phase-1-game-design.md#crafting-and-equipment-changes). Check that each transaction consumes its inputs and grants its output once. Evaluate whether the same recipe system could support optional gear upgrades and modifications.
 
-Check that crafting requires the ingredients and a crafting station. Under the baseline rules, a new character with both can make any item with a recipe. If some recipes require a minimum level, verify that a character below that level can still use the finished item immediately when another player trades it to them.
+Check that crafting requires the ingredients and a crafting station. Under the baseline rules, a new character with both can make any item with a recipe. If a recipe has a progression requirement, check crafting before and after meeting it.
 
 **Output.** Focused system plans linked to the [gameplay planning index](../domains/gameplay/!INDEX.md). For each selected activity, define inputs, consequences, failure cases and a way to verify it in play.
 

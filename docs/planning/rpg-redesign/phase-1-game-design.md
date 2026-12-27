@@ -40,6 +40,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Character level primarily signals experience. | Two characters with identical builds have equal combat power at any level. Level never restricts item use. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
 | Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
+| Endgame develops naturally through play. | Players can pursue rare gear, refine their builds and take on tougher encounters without a separate endgame unlock. |
 | Some optional encounters can require a group. | Solo players can reach endgame without completing those encounters. |
 | Multiplayer encounters award personal loot. | Each eligible participant rolls independently. Balance drops so players have a reason to trade with one another. |
 | Players can sell unwanted gear to NPC merchants or dismantle it for crafting materials. | Simple recipes give players a use for spare equipment even when they have no trading partner. |
@@ -286,6 +287,12 @@ The resolution belongs to the universe. A later visitor arrives in a world where
 
 To play the campaign again, create a new universe with a fresh campaign. An existing character can move between two universes that match their current mode without resetting either campaign.
 
+## Natural progression into endgame
+
+For now, players set their own endgame goals as they progress. A pilot might hunt a particular engine at a recovering shipyard while a player on foot seeks a tougher dungeon. Resolving the campaign changes the universe. It does not mark a required transition into endgame.
+
+Some locations and gear recipes could require a character level or another form of progress. Which requirements to use, if any, remains open. For example, a pilot could equip a traded engine before qualifying to enter the shipyard where it drops or to craft it personally.
+
 ## Universe difficulty and dynamic scaling
 
 The universe tier sets the intended challenge. Dynamic scaling applies from the opening encounters through endgame, including when an established character starts a fresh campaign. Exclude character level from the measure of combat power.
@@ -304,7 +311,7 @@ For example, a Softcore pilot finds a cannon that drops only on Hard. In a Norma
 
 The baseline gives players every recipe from the start. A player could dismantle a spare cannon and take the recovered parts and some alloy to a crafting station to build a cooling module.
 
-Some recipes could require a minimum character level. This option remains open and would apply only to crafting. A character below the level needed to make the cooling module could still equip and use one acquired through trade or loot.
+If the cooling module recipe has a [progression requirement](#natural-progression-into-endgame), it applies only to crafting the module. Anyone who obtains one through trade or loot can equip and use it regardless of level.
 
 One option is to reuse recipes for upgrades and modifications by including an existing item as an ingredient. An upgrade might improve a cannon's cooling. A modification might trade sustained fire for a stronger burst. Both uses remain open.
 
@@ -336,9 +343,9 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — reaching endgame
+## Current question — starting location and equipment
 
-Should players ease into endgame as they start hunting specific gear and tackling the toughest encounters, or should a particular achievement unlock a distinct set of endgame activities?
+The [starter inventory plan](../domains/gameplay/inventory-and-hangar.md#starter-inventory) already provides a basic ship and primary weapon. Should a new character start at a station with basic on-foot gear and that ship docked, free to explore the station or launch immediately?
 
 ## Remaining scope
 
@@ -346,7 +353,6 @@ Use the following checks to finish the high-level design. Specific examples are 
 
 | Area | Decision still needed |
 | --- | --- |
-| Endgame | Establish how players recognize endgame and what they pursue there independently of campaign completion. |
 | Starting out and travel | Walk through a new character's first session. Explain how a player who prefers interiors reaches another station without mandatory space combat. |
 | Combat and recovery | Describe how fighting on foot feels and how players return to action after losing a ship or falling in an interior. |
 | Activities and economy | Decide how players obtain materials, what currency buys and whether gathering or trade warrants a dedicated activity beyond ordinary loot, merchants and crafting. |
