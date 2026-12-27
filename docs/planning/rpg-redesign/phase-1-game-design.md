@@ -4,7 +4,7 @@ created: "2026-12-25"
 document_id: 0bb2ff22-dcae-4db3-a5c5-338a931f7a95
 document_type: general
 policy_exempt: false
-summary: Design direction and open decisions for the first phase of the Space Rocks RPG.
+summary: Agreed player experience, gameplay loop, campaign rules and deferred decisions for the Space Rocks RPG.
 ---
 # Phase 1 — Game design and scope
 
@@ -70,6 +70,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | Universe generation combines authored story nodes with procedural variation. | The narrative can rely on key places or connections when a universe begins. Other details can vary between universes. |
 | Each account owns its characters and universes independently. | Players select a character and a compatible universe separately. A character's death or retirement leaves the account's universes intact. |
 | The universe is the shared instance. | Every location has one history within that universe. Players and parties never get private copies of a location. |
+| Every active player can make lasting campaign decisions. | A guest can resolve a shared objective or the central conflict without the owner's approval. |
 | Each character keeps a separate map for each universe. | Discovered locations persist between visits. Players can choose to share discoveries with other characters in that universe. |
 | Keep an automatic personal journal and an internal world journal. | The personal journal links information to a mission once the character knows how it relates. Players cannot browse the world journal. |
 | A character retains faction membership, rank and standing. | A character who earned a faction's trust keeps that standing when visiting another universe. |
@@ -89,7 +90,17 @@ The [existing player experience plan](../domains/gameplay/player-experience-syst
 
 The recurring loop is to choose a goal, prepare a loadout, pursue the goal in space or on foot, then use what happened to decide what to do next. A new piece of gear can change how a character fights. A discovery or a change in the universe can give that character a new destination even when their equipment stays the same.
 
-For example, a returning pilot takes a previously discovered shortcut to investigate a distress signal. The pilot drives off raiders while a friend searches the wreck on foot. The friend recovers a flight recorder. Back at the station, the pilot dismantles a spare gun and the friend keeps the recording. Next session, an investigator asks for evidence of the attack. The friend can hand it over immediately.
+### Solo session
+
+A player creates a Softcore character and opens a new Softcore universe. At the starting station, a dockworker mentions a missing freighter. The pilot launches, follows a distress signal through a jump gate and drives off the raiders. Searching the wreck on foot turns up a flight recorder and spare parts. Back at the station, the pilot crafts a cooling module and keeps the recorder.
+
+On the next visit, an investigator asks for proof of who fired first. The character now knows why the recording matters. The journal links the earlier find to the investigation. Handing over the recorder satisfies the objective and lets the pilot move on to finding out who hired the raiders.
+
+### Cooperative session
+
+In another universe, a Mediumcore friend joins the owner's Softcore game. The owner holds off the raiders in space while the guest boards the wreck and recovers the recorder. The owner stays in the sector to search for survivors. The guest returns to the station and hands over the evidence. The investigator now has proof, and neither player needs to repeat the handoff.
+
+After both leave, the owner reopens the universe alone. The investigator can explain what the guest did. The owner learns the news through play and can follow the next lead without access to the guest's private journal.
 
 Consider a pilot who hunts hostile ships and another player who explores stations on foot. Both fly through the campaign overworld. They might pursue different objectives when they arrive or work together on the same rescue.
 
@@ -440,13 +451,20 @@ Choose one setting when creating a campaign universe or a match that supports op
 
 Cooperation is the usual course of play. Different loyalties may occasionally put players at odds. If that happens, let the existing objective rules and narrator respond to what the players actually do. Keep the universe's PvP setting in force. There is no need for a system that assigns opposing missions to players.
 
-## Current question — shared campaign decisions
+## Shared campaign decisions
 
-If a guest hands the flight recorder to the investigator while the owner is in another sector, should that action settle the investigation for the whole universe without the owner's approval?
+Once admitted to an active game, any player can take actions that permanently change the universe. The same game rules and objective conditions apply to the owner and guests. No vote, owner confirmation or proximity to the owner is required. A guest can even resolve the central conflict if their actions satisfy its conditions.
 
-## Remaining scope
+The outcome belongs to the universe. Characters and NPCs still learn about it according to what they witnessed or were told. Participating in the campaign grants neither ownership of the save nor permission to reopen it independently.
 
-Settle who can make irreversible campaign decisions, then check a solo session and a mixed group from entry through a return visit. Leave simulation details, balance values and narrative implementation to the relevant later phases.
+## Phase 1 outcome and deferrals
+
+The high-level game design is complete. The sessions above illustrate the intended experience. The campaign premise remains open.
+
+- **World and persistence.** Resolve room lifetimes, travel between simulations, off-screen events, save boundaries and recovery in Phases 2 and 3.
+- **Gameplay and playtesting.** Refine world generation, encounter scaling, loot, respawn locations, Mediumcore drops and merchant rotations. Compare these choices against the solo and cooperative sessions.
+- **Narrative and platform.** Define the narrative framework, its integration with the simulation and any menu changes in Phases 5 and 6.
+- **Possible later features.** Revisit guest access to closed universes, escape pods, robotic companions and additional Arcade modes separately.
 
 ## Related docs
 
@@ -457,4 +475,4 @@ Settle who can make irreversible campaign decisions, then check a solo session a
 
 ## Notes
 
-Record one answer at a time. Phase 1 should leave a concrete example of play, the core loop, the intended scope of the whole game and a list of features to revisit later.
+Continue with [Phase 2 — World and simulation architecture](planning-roadmap.md#phase-2--world-and-simulation-architecture). Development milestones belong in Phase 7.

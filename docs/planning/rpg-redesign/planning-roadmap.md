@@ -16,7 +16,9 @@ Define what players will do in Space Rocks, then determine what the game needs t
 
 ## Overview
 
-**Current phase — [1. Game design and scope](phase-1-game-design.md).** Resolve one design question at a time. Record agreed decisions, their consequences and any assumptions still open. Keep examples provisional until selected.
+**Phase 1 complete — [Game design and scope](phase-1-game-design.md).** The [session examples](phase-1-game-design.md#session-design) illustrate the core loop. The [deferrals](phase-1-game-design.md#phase-1-outcome-and-deferrals) identify work for later phases.
+
+**Next — [Phase 2. World and simulation architecture](#phase-2--world-and-simulation-architecture).** Continue one question at a time. Keep examples provisional until selected.
 
 The phases below describe the order of design decisions. Phase 7 turns those decisions into an implementation sequence. Revisit an earlier decision if a later constraint changes its cost or its effect on play.
 
@@ -32,6 +34,10 @@ Give exploration a dedicated design pass. Describe what motivates a player to le
 
 ## Phase 2 — World and simulation architecture
 
+**First question.** If the universe owner leaves while guests are still playing, should the current session stay open until the last player leaves or save and close for everyone?
+
+The [room lifecycle plan](../domains/platform/multiplayer-session-and-lifecycle.md#owner-behavior) transfers room control when the owner leaves. A saved universe stays with its owner's account. Distinguish continuing an active session from opening a closed save. Account for temporary disconnects separately.
+
 Define the lifetimes of a universe, room, location, match and mission. Evaluate multiple location simulations within one room. Cover generation, loading, suspension, travel, avatar control, docking, NPC activity, world time, late joins, disconnects and reconnects.
 
 Check [universe entry rules](phase-1-game-design.md#universe-entry-rules) on creation, first entry after a room closes and reconnection. Verify that the saved mode persists with zero occupants and that an incompatible character cannot change it by joining first. Test the same difficulty in both Softcore and Hardcore.
@@ -43,6 +49,8 @@ For exploration, distinguish a location existing in the universe from a characte
 **Output.** A server and client architecture plan showing who owns each transition, how a failed transfer recovers and which assumptions need a prototype.
 
 ## Phase 3 — Persistence and data ownership
+
+Verify [shared campaign decisions](phase-1-game-design.md#shared-campaign-decisions) with the [cooperative session](phase-1-game-design.md#cooperative-session). Have the guest deliver the recorder while the owner is elsewhere. Reopen as the owner and check that the investigator has the evidence, the objective resolved once and the guest's private journal remains private.
 
 Map account, character, universe and shared definition data to their owners. Trace a Softcore pilot taking a [cannon that drops only on Hard](phase-1-game-design.md#difficulty-and-loot) into a Normal universe. Verify that a Softcore recipient who has never played on Hard can trade for it and equip it, and that neither trading nor storage can move it into Hardcore. Decide how to handle concurrent use, interrupted saves, restored timelines and duplicate grants.
 

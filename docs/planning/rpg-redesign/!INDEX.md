@@ -12,7 +12,7 @@ Parent index: [Planning](../!INDEX.md)
 
 ## Ownership
 
-This folder holds the seven-phase planning process for the RPG and the design decisions reached in each phase. Start with [game design and scope](phase-1-game-design.md) for the current discussion.
+This folder holds the seven-phase planning process for the RPG and the design decisions reached in each phase. Phase 1 is complete. Continue with [Phase 2 — World and simulation architecture](planning-roadmap.md#phase-2--world-and-simulation-architecture).
 
 ## Does Not Belong
 
@@ -22,7 +22,7 @@ This folder holds the seven-phase planning process for the RPG and the design de
 ## Direct Files
 <!-- doc-ledger:files:start -->
 
-- [phase-1-game-design.md](phase-1-game-design.md) - Player experience, agreed direction and the current design question.
+- [phase-1-game-design.md](phase-1-game-design.md) - Agreed game design, solo and cooperative sessions, and deferred decisions.
 - [planning-roadmap.md](planning-roadmap.md) - Seven planning phases, dependencies and expected outputs.
 <!-- doc-ledger:files:end -->
 ## Direct Folders
