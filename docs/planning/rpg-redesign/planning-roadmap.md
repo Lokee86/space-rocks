@@ -47,11 +47,21 @@ The universe owner selects a departure rule when opening each multiplayer sessio
 
 In both cases the original account keeps the universe. Room control gives no right to reopen a closed save. The default setting remains open.
 
-An explicit departure triggers the selected rule immediately. For an interrupted connection, distinguish [temporary transport loss](../domains/platform/multiplayer-session-and-lifecycle.md#gameplay-transport-loss-and-bounded-renegotiation) from the owner leaving the room. Apply the same setting once the server considers the owner gone.
+**Leave** applies the selected rule immediately. **End session for everyone** is a separate action the universe owner retains under either setting. It saves the universe and closes the room even when Keep playing is selected.
 
-Check both settings using the [cooperative session](phase-1-game-design.md#cooperative-session). With Keep playing, the guest can hand over the recorder after the owner leaves and the owner should see the result on reopening. With Close with owner, only actions completed before closure should persist. Repeat each case with an unexpected disconnect and no exit prompt.
+On an unexpected disconnect, give the owner the [same reconnect timeout](../domains/platform/multiplayer-session-and-lifecycle.md#later-active-reconnect-upgrade) as every other player. A successful reconnect cancels the pending departure. If the timeout expires, apply the session's departure rule once. Tune the common duration during playtesting. Keep [temporary gameplay transport loss](../domains/platform/multiplayer-session-and-lifecycle.md#gameplay-transport-loss-and-bounded-renegotiation) separate from leaving the room.
 
-**Current question.** With Close with owner selected, should an unexpected disconnect give the owner a short [reconnect window](../domains/platform/multiplayer-session-and-lifecycle.md#later-active-reconnect-upgrade) before the server saves and closes the room?
+Check both settings using the [cooperative session](phase-1-game-design.md#cooperative-session). Test a deliberate exit, a reconnect before expiry and a disconnect that times out. With Keep playing, verify that a guest can complete the handoff after the owner leaves. Repeat with the owner explicitly ending the session first. Reopen the save and verify that only actions completed before closure persist.
+
+### Public access and local moderation
+
+Decide here who can join a running universe and who can remove a participant during play. One proposal lets the owner list an open session in the [room browser](../domains/platform/matchmaking-and-room-discovery.md#room-browser) or keep it private and share a [join code](../domains/platform/matchmaking-and-room-discovery.md#join-by-code). Both paths must respect admission rules. A public listing would grant no rights to reopen the owner's save.
+
+For private games, consider granting local moderators the power to kick or ban a player during play. The [existing room plan](../domains/platform/multiplayer-session-and-lifecycle.md#kick-and-ban) allows rejoining after a kick and blocks rejoining after a ban for the lifetime of that room. It does not normally allow either action against active players. A campaign needs an explicit rule for handling griefing while the game is in progress.
+
+Any such action applies only to that game. Decide who has these powers, including when the owner leaves under Keep playing, and whether a ban lasts for the current session or follows the saved universe across sessions. Other universes and the player's account remain unaffected.
+
+**Current question.** Should a public universe be an ordinary player-owned save listed while its session is open, or a separately hosted world that players can enter without its owner opening a session?
 
 ### Remaining architecture work
 
@@ -66,6 +76,8 @@ For exploration, distinguish a location existing in the universe from a characte
 **Output.** A server and client architecture plan showing who owns each transition, how a failed transfer recovers and which assumptions need a prototype.
 
 ## Phase 3 — Persistence and data ownership
+
+If [local bans](#public-access-and-local-moderation) persist across sessions, verify that a banned account cannot bypass the restriction by switching characters or using a code. Confirm that the same account can still enter an unrelated universe.
 
 Verify [shared campaign decisions](phase-1-game-design.md#shared-campaign-decisions) with the [cooperative session](phase-1-game-design.md#cooperative-session). Have the guest deliver the recorder while the owner is elsewhere. Reopen as the owner and check that the investigator has the evidence, the objective resolved once and the guest's private journal remains private.
 
@@ -165,6 +177,8 @@ Evaluate a Rust component alongside the Go simulation. Identify which capabiliti
 **Output.** Narrative framework specification and integration contracts, including fallback behavior and the limits of narrative authority.
 
 ## Phase 6 — Technical and platform realignment
+
+Review how [public access and local moderation](#public-access-and-local-moderation) appear in the room browser, join flow and in-game controls. Verify that only authorized players can use the controls and that access to one game grants no platform-wide privileges.
 
 Review the existing menus against the [station start](phase-1-game-design.md#starting-at-a-station). Walk through selecting a character, creating or joining a compatible universe, arriving on foot and launching the starter ship. Identify any changes needed to pregame and docked access to inventory, hangar and shop functions. Check that players can still enter Arcade directly.
 
