@@ -28,7 +28,7 @@ Describe a typical session from the player's perspective. Establish the core act
 
 Give exploration a dedicated design pass. Describe what motivates a player to leave a known route, what they might discover in space or on foot and why the discovery matters. Check the loop against players who prefer to spend most of their time in either setting.
 
-**Output.** A high-level game design document with an example session, a repeatable gameplay loop, a first playable scope and explicit deferrals. Use the [player experience plan](../domains/gameplay/player-experience-systems.md) to identify what changes.
+**Output.** A high-level game design document with an example session, a repeatable gameplay loop, the scope of the first RPG milestone and explicit deferrals. Use the [player experience plan](../domains/gameplay/player-experience-systems.md) to identify what changes.
 
 ## Phase 2 — World and simulation architecture
 
@@ -68,7 +68,7 @@ Trace one event into the internal world journal and two characters' personal jou
 
 ## Phase 4 — Gameplay systems
 
-Review each candidate against the Phase 1 gameplay loop. Mark the features that belong in the first playable version and identify the rules they share.
+Review each candidate against the Phase 1 gameplay loop. Mark the features that belong in the first RPG milestone and identify the rules they share.
 
 | Area | Subjects to evaluate |
 | --- | --- |

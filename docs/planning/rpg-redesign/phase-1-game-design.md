@@ -12,7 +12,7 @@ Parent index: [RPG Redesign](!INDEX.md)
 
 ## Purpose
 
-Describe the experience a player returns to, then use that experience to decide which systems belong in the first playable version.
+Space Rocks already has a playable multiplayer arcade game. Describe what the RPG adds to that experience and decide which additions to test in the first RPG milestone.
 
 ## Overview
 
@@ -265,7 +265,7 @@ For example, the dockmaster mentions a tug pilot who worked the night shift. The
 
 Author the situations, people, locations and discoveries that matter to the central conflict. Give players room to change how those nodes connect through their decisions. Unexpected developments can emerge from play without requiring a system for generating independent storylines.
 
-One way to test the first playable version is to play through the same conflict twice. In the convoy example, one crew brings the captain to the hearing. Another submits the flight recording and keeps the captain's identity secret. At the next node, check whether the pirates know who testified and whether their response fits what they could have learned. The convoy remains an example, with the actual campaign premise still open.
+One way to test the adaptive narrative is to play through the same conflict twice. In the convoy example, one crew brings the captain to the hearing. Another submits the flight recording and keeps the captain's identity secret. At the next node, check whether the pirates know who testified and whether their response fits what they could have learned. The convoy remains an example, with the actual campaign premise still open.
 
 ## Campaign resolution
 
@@ -327,9 +327,9 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — first playable scope
+## Current question — first RPG milestone
 
-Would one short conflict be enough for the first playable build if players can solve it in an unexpected way, close the universe and return to see a lasting consequence?
+Should the first RPG milestone test adaptive narrative through one short mission in the existing game, where players can find an unexpected solution and see its consequences when they reopen the universe?
 
 ## Remaining scope
 
@@ -346,4 +346,4 @@ Keep proposed activities, faction-wide consequences, other NPC memory rules and 
 
 ## Notes
 
-Record one answer at a time. Phase 1 should leave a concrete example of play, the core loop, the first playable scope and a list of features to revisit later.
+Record one answer at a time. Phase 1 should leave a concrete example of play, the core loop, the scope of the first RPG milestone and a list of features to revisit later.
