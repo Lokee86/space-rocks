@@ -39,7 +39,8 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Character progression is classless. | Equipment determines combat abilities in the current design. Players can change their build by swapping gear. |
 | Character level primarily signals experience. | Two characters with identical builds have equal combat power at any level. Level never restricts item use. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
-| Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
+| Space is the campaign overworld. Each sector is a zone. | Campaign travel assumes players fly between destinations, even when they prefer to fight on foot. |
+| Characters can reach endgame without piloting a ship. | Players who never fly advance through on-foot Arcade activities and standalone missions, subject to the usual character mode rules. |
 | Endgame develops naturally through play. | Players can pursue rare gear, refine their builds and take on tougher encounters without a separate endgame unlock. |
 | Some optional encounters can require a group. | Solo players can reach endgame without completing those encounters. |
 | Multiplayer encounters award personal loot. | Each eligible participant rolls independently. Balance drops so players have a reason to trade with one another. |
@@ -82,11 +83,13 @@ The recurring loop is to choose a goal, prepare a loadout, pursue the goal in sp
 
 For example, a returning pilot takes a previously discovered shortcut to investigate a distress signal. The pilot drives off raiders while a friend searches the wreck on foot. The friend recovers a flight recorder. Back at the station, the pilot dismantles a spare gun and the friend keeps the recording. Next session, an investigator asks for evidence of the attack. The friend can hand it over immediately.
 
-Consider a pilot who hunts hostile ships and another player who explores stations on foot. Trace each player's path from starting equipment to endgame. A mandatory boarding fight would block the pilot. A compulsory fleet battle would block the player on foot. A mixed group should also be able to progress together.
+Consider a pilot who hunts hostile ships and another player who explores stations on foot. Both fly through the campaign overworld. They might pursue different objectives when they arrive or work together on the same rescue. Whether the campaign ever requires them to win a space battle remains open.
 
 Players can trade their finds freely within the same mode, sell them to merchants for currency or dismantle them for materials. The need for a broader economy remains open.
 
 ## Exploration and travel
+
+Players fly across a sector to reach stations, outposts and other sites. Jump gates connect these zones. For example, a player following a lead from one station to another might launch, cross a gate and dock at the destination to interview a witness. The campaign can rely on that journey even when the entire investigation takes place on foot. Passenger shuttles remain optional as a design idea.
 
 The current preference is to keep exploration in support of the action RPG. A dedicated exploration career would expand the scope. A limited set of maps could give the narrative a defined geography while leaving room for discoveries within each map.
 
@@ -131,7 +134,7 @@ One possibility is a raid on an orbital shipyard. Pilots could disable a reinfor
 
 ## Shared missions
 
-Offer both a ship-based and an on-foot route to a major objective when each makes sense. When the objective naturally belongs to one setting, separate missions can advance the same story. Check the full progression path for each playstyle. Individual missions can stay specialized.
+Offer both a ship-based and an on-foot route to a major objective when each makes sense. When the objective naturally belongs to one setting, separate missions can advance the same story. An on-foot solution can still require flying to the site. Individual missions can stay specialized.
 
 For example, players could disable a jammer by shooting out its antenna from space or shutting down the transmitter inside a station. In a rescue operation, players on foot could free the trapped crew while pilots could break the blockade. Either mission could advance the evacuation independently.
 
@@ -327,6 +330,8 @@ Keep all four modes playable as the RPG develops. The [original development road
 
 ## Shared progression
 
+Players who want to reach endgame entirely on foot can choose standalone activities that start them at the action. Softcore characters can use Arcade and one-shot missions. Active Hardcore characters rely on one-shot missions for this route because Arcade is unavailable to them. Progress earned this way leaves the campaign in each universe where its players left it.
+
 All four arcade modes, one-shot missions and campaign play contribute to the same progression. A Softcore pilot could earn currency in Score Attack, spend it on a ship module in the RPG and take that module into an arcade match.
 
 Keep campaign events and objectives with their universe. An arcade victory can advance the pilot without changing the outcome of a conflict in a saved universe. Compare reward rates across activities when tuning difficulty and match rules.
@@ -349,9 +354,9 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — travel between stations
+## Current question — space combat in the campaign
 
-Should players be able to take a passenger shuttle between stations, or should they pilot their own ship between destinations with a way to avoid combat?
+Can a campaign objective require players to win a space battle, or should there always be a way to advance without winning one?
 
 ## Remaining scope
 
@@ -359,7 +364,7 @@ Use the following checks to finish the high-level design. Specific examples are 
 
 | Area | Decision still needed |
 | --- | --- |
-| Travel | Explain how a player who prefers interiors reaches another station without mandatory space combat. |
+| Campaign combat | Establish whether players who prefer fighting on foot can avoid mandatory space battles while flying between objectives. |
 | Combat and recovery | Describe how fighting on foot feels and how players return to action after losing a ship or falling in an interior. |
 | Activities and economy | Decide how players obtain materials, what currency buys and whether gathering or trade warrants a dedicated activity beyond ordinary loot, merchants and crafting. |
 | Shared campaign choices | Define what one player can do to another or decide for the group, including hostile actions, conflicting faction loyalties and irreversible changes to shared objectives. |
