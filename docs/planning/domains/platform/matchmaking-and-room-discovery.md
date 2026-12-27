@@ -207,6 +207,12 @@ Room browser and matchmaking should not expose internal room state directly.
 
 RoomDiscoverySummary should be mostly a searchable projection of `roomConfig` plus current join metadata.
 
+### RPG room access
+
+Keep [universe type and room access](../../rpg-redesign/planning-roadmap.md#universe-type-and-room-access) separate in discovery and admission. Private and Public identify the active universe type. Open allows public admission. Closed requires a password or invitation. Only the owner of a private universe can hold owner permissions, regardless of admission settings.
+
+An eligible player can join a Private, Open room through the browser. A Public, Closed room still requires credentials. Apply the same admission checks when joining by code. Keep passwords and invitation tokens out of discovery summaries. The lifecycle state [Closed](multiplayer-session-and-lifecycle.md#closed) always prevents joining.
+
 ## Entry surfaces
 
 ### Direct room creation

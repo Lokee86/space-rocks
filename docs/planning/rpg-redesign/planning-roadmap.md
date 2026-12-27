@@ -36,16 +36,16 @@ Give exploration a dedicated design pass. Describe what motivates a player to le
 
 ### Universe session lifetime
 
-Phase 1 separates [opening a saved universe](phase-1-game-design.md#guest-access-at-launch) from [playing in an active session](phase-1-game-design.md#shared-campaign-decisions). At launch, only the owning account can reopen a closed save. Any active player can make lasting campaign decisions. Independent access to closed saves for selected friends remains a possible future feature.
+Phase 1 separates [starting a private universe session](phase-1-game-design.md#guest-access-at-launch) from [playing in an active session](phase-1-game-design.md#shared-campaign-decisions). At launch, only the owning account can restart a private universe after the session ends. Any active player can make lasting campaign decisions. Independent access to an inactive private universe for selected friends remains a possible future feature.
 
-The universe owner selects a departure rule when opening each multiplayer session. The server keeps the selection with the active room so it can apply the rule even if the owner's client disconnects without sending a leave request. The selection can differ the next time the owner opens the same universe.
+The owner of a private universe selects a departure rule when starting each multiplayer session. The server keeps the selection with the active room so it can apply the rule even if the owner's client disconnects without sending a leave request. The selection can differ between sessions. Public rooms have no player owner to trigger a departure rule.
 
 | Session setting | Effect when the universe owner leaves |
 | --- | --- |
-| Keep playing | If players remain, transfer room control under the [room lifecycle plan](../domains/platform/multiplayer-session-and-lifecycle.md#owner-behavior). Guests can keep playing and advancing the campaign. Save and close when the last player leaves. |
+| Keep playing | Guests can continue advancing the campaign. Leave the room owner role vacant until the universe owner returns. Save and end the session when the last player leaves. |
 | Close with owner | Save the shared progress and close the room for everyone. |
 
-In both cases the original account keeps the universe. Room control gives no right to reopen a closed save. The default setting remains open.
+The original account keeps the universe in both cases. The default departure setting remains undecided.
 
 **Leave** applies the selected rule immediately. **End session for everyone** is a separate action the universe owner retains under either setting. It saves the universe and closes the room even when Keep playing is selected.
 
@@ -53,15 +53,24 @@ On an unexpected disconnect, give the owner the [same reconnect timeout](../doma
 
 Check both settings using the [cooperative session](phase-1-game-design.md#cooperative-session). Test a deliberate exit, a reconnect before expiry and a disconnect that times out. With Keep playing, verify that a guest can complete the handoff after the owner leaves. Repeat with the owner explicitly ending the session first. Reopen the save and verify that only actions completed before closure persist.
 
-### Public access and local moderation
+### Universe type and room access
 
-Decide here who can join a running universe and who can remove a participant during play. One proposal lets the owner list an open session in the [room browser](../domains/platform/matchmaking-and-room-discovery.md#room-browser) or keep it private and share a [join code](../domains/platform/matchmaking-and-room-discovery.md#join-by-code). Both paths must respect admission rules. A public listing would grant no rights to reopen the owner's save.
+A room takes its **Private** or **Public** designation from the universe running in it. **Open** and **Closed** describe admission independently. All joins still follow the normal capacity, compatibility and ban checks.
 
-For private games, consider granting local moderators the power to kick or ban a player during play. The [existing room plan](../domains/platform/multiplayer-session-and-lifecycle.md#kick-and-ban) allows rejoining after a kick and blocks rejoining after a ban for the lifetime of that room. It does not normally allow either action against active players. A campaign needs an explicit rule for handling griefing while the game is in progress.
+| Room type | Open access | Closed access | Player with owner permissions |
+| --- | --- | --- | --- |
+| Private | Anyone eligible can join the private universe. | A password or invitation is required. | Only the universe owner while present. |
+| Public | Anyone eligible can join the public universe. | A password or invitation is required. | Nobody, including the first player to join. |
 
-Any such action applies only to that game. Decide who has these powers, including when the owner leaves under Keep playing, and whether a ban lasts for the current session or follows the saved universe across sessions. Other universes and the player's account remain unaffected.
+For example, a player can start a Private, Open room for strangers to join. If the owner leaves under Keep playing, the remaining guests can finish a mission. Nobody inherits the power to shut down the session, kick players or issue bans. The server restores those permissions only when the owning account returns. A Public room never assigns them to a player.
 
-**Current question.** Should a public universe be an ordinary player-owned save listed while its session is open, or a separately hosted world that players can enter without its owner opening a session?
+### Local moderation
+
+In an active private room, the universe owner can [kick or ban](../domains/platform/multiplayer-session-and-lifecycle.md#kick-and-ban) a player under either access setting. A kick allows rejoining through normal admission. A ban blocks that account for the lifetime of the room. Neither action affects other games or imposes a platform penalty.
+
+Test all four combinations through [room discovery](../domains/platform/matchmaking-and-room-discovery.md#rpg-room-access). Check that changing who joins first, disconnecting and reconnecting never promote a guest. Closed access still allows authorized joins while the room is running. The lifecycle state `Closed` means the session has ended.
+
+**Current question.** When the last player leaves a public universe, should it save and go dormant until the next eligible player joins?
 
 ### Remaining architecture work
 
@@ -77,7 +86,7 @@ For exploration, distinguish a location existing in the universe from a characte
 
 ## Phase 3 — Persistence and data ownership
 
-If [local bans](#public-access-and-local-moderation) persist across sessions, verify that a banned account cannot bypass the restriction by switching characters or using a code. Confirm that the same account can still enter an unrelated universe.
+Verify that a [room ban](#local-moderation) cannot be bypassed by switching characters or using a code while that room exists. Confirm that the same account can still enter an unrelated universe.
 
 Verify [shared campaign decisions](phase-1-game-design.md#shared-campaign-decisions) with the [cooperative session](phase-1-game-design.md#cooperative-session). Have the guest deliver the recorder while the owner is elsewhere. Reopen as the owner and check that the investigator has the evidence, the objective resolved once and the guest's private journal remains private.
 
@@ -178,13 +187,13 @@ Evaluate a Rust component alongside the Go simulation. Identify which capabiliti
 
 ## Phase 6 — Technical and platform realignment
 
-Review how [public access and local moderation](#public-access-and-local-moderation) appear in the room browser, join flow and in-game controls. Verify that only authorized players can use the controls and that access to one game grants no platform-wide privileges.
+Show [universe type and room access](#universe-type-and-room-access) separately in the room browser and join flow. Verify that [local moderation](#local-moderation) is available only to the private universe owner and that access to one game grants no platform-wide privileges.
 
 Review the existing menus against the [station start](phase-1-game-design.md#starting-at-a-station). Walk through selecting a character, creating or joining a compatible universe, arriving on foot and launching the starter ship. Identify any changes needed to pregame and docked access to inventory, hangar and shop functions. Check that players can still enter Arcade directly.
 
 Review networking, generated packet schemas, simulation budgets, Godot scene transitions, development tools, content creation, modding, authentication, hosting, packaging, deployment and verification. Compare a player-operated session with hosted infrastructure before fixing the distribution model.
 
-Check that [guests can join an open universe](phase-1-game-design.md#guest-access-at-launch) at launch without requiring a social system, Discord integration or permission to reopen the save independently.
+Check that [guests can join an active private universe](phase-1-game-design.md#guest-access-at-launch) at launch without requiring a social system, Discord integration or permission to restart the universe independently.
 
 **Output.** Revised technical plans and measurable checks for the selected release scope. Start with the [realtime protocol](../protocol/realtime-protocol-architecture.md), [runtime budgets](../domains/technical/runtime-performance-and-scale-budget.md) and [quality gates](../domains/technical/verification-and-quality-gates.md).
 

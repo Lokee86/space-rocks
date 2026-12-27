@@ -435,7 +435,7 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 ## Guest access at launch
 
-At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
+At launch, the owner starts a saved private universe and other players can join the active session. A private universe can welcome the public through an Open room or require a password or invitation through a Closed room. See [universe type and room access](planning-roadmap.md#universe-type-and-room-access). Letting selected friends restart an inactive private universe while the owner is offline remains a possible future feature.
 
 ## Optional PvP
 
@@ -464,7 +464,7 @@ The high-level game design is complete. The sessions above illustrate the intend
 - **World and persistence.** Resolve room lifetimes, travel between simulations, off-screen events, save boundaries and recovery in Phases 2 and 3.
 - **Gameplay and playtesting.** Refine world generation, encounter scaling, loot, respawn locations, Mediumcore drops and merchant rotations. Compare these choices against the solo and cooperative sessions.
 - **Narrative and platform.** Define the narrative framework, its integration with the simulation and any menu changes in Phases 5 and 6.
-- **Possible later features.** Revisit guest access to closed universes, escape pods, robotic companions and additional Arcade modes separately.
+- **Possible later features.** Revisit guest access to inactive private universes, escape pods, robotic companions and additional Arcade modes separately.
 
 ## Related docs
 

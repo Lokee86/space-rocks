@@ -323,7 +323,7 @@ diagnostics
 snapshot ordering where needed
 ```
 
-Default owner transfer should use the connected, non-banned remaining member with the earliest join order.
+For rooms that transfer ownership, use the connected, non-banned remaining member with the earliest join order. RPG universe rooms skip this selection.
 
 If implementation temporarily uses lowest `PlayerID`, that is an implementation shortcut, not the intended ownership model.
 
@@ -407,6 +407,8 @@ Return-to-lobby is member-local in V2. One player returning does not force every
 GameOver players who do nothing may be removed by no-action timeout.
 
 ### Closed
+
+This lifecycle state means the session has ended. A running RPG room with Closed access can still admit eligible players by password or invitation.
 
 Closed rooms do not accept normal joins, reconnects, or queued join activation.
 
@@ -697,7 +699,7 @@ Loading confirmation timeout is automatic confirmation. No-action timeout is rem
 
 ## Owner behavior
 
-Room ownership transfers immediately when the owner drops or disconnects.
+For ordinary match rooms, ownership transfers immediately when the owner drops or disconnects.
 
 Reserved ownership can be scaffolded for a future policy, but it is not V2 behavior.
 
@@ -706,6 +708,12 @@ Default owner transfer should use join order.
 Room owners should have tools to remove players, especially for start-blocking reasons.
 
 Owner authority is room lifecycle authority, not abuse enforcement authority.
+
+### RPG universe rooms
+
+Use the [RPG ownership rules](../../rpg-redesign/planning-roadmap.md#universe-type-and-room-access) instead of join-order transfer. Only the owning account of a private universe can hold room owner permissions. During an absence, no guest acquires them. If the session continues, restore the role when the owner returns. A public universe never assigns the role to a player. Open and Closed access have no bearing on these permissions.
+
+Apply the [owner departure rule](../../rpg-redesign/planning-roadmap.md#universe-session-lifetime) after the normal reconnect timeout or an intentional departure. An explicit owner shutdown ends the session under either setting.
 
 ## Kick and ban
 
@@ -751,6 +759,8 @@ GameOver
 ```
 
 Mode-specific or admin-specific removal behavior belongs to the relevant mode, integrity, or admin systems.
+
+In a private RPG room the universe owner can kick or ban during active play. Apply the same room-lifetime limits described above. A player who joins an Open private room gains no moderation privileges.
 
 ## Capacity model
 
@@ -942,7 +952,7 @@ Later V2 lifecycle upgrade sequence:
 18. Add GameOver join/result-viewing behavior.
 19. Add multiplayer no-action timeout for non-queue, non-lobby lifecycle states.
 20. Split owner removal into kick and room-lifetime ban.
-21. Add immediate owner transfer on disconnect/drop using join order.
+21. Add immediate owner transfer on disconnect/drop using join order for modes that transfer ownership.
 22. Add lifecycle diagnostics/log events.
 23. Preserve result finalization and reporting during disconnect, reconnect, return, and cleanup.
 
@@ -1062,7 +1072,7 @@ All-active-player gameplay transport loss pauses authoritative simulation.
 
 Projection resumes only after successful transport recovery and realtime baseline/resync.
 
-Room ownership transfers immediately when the owner drops or disconnects.
+Ordinary match rooms transfer ownership on owner departure. RPG universe rooms never promote another player.
 
 Kick and ban are separate.
 
