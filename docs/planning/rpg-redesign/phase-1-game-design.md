@@ -201,7 +201,7 @@ The amount of durability damage remains open. Preserve credit for the encounter 
 
 ## Durability and repair credit
 
-In Softcore, ships, modules, weapons and personal equipment become unusable at zero durability. The character retains ownership. Repairing the same ship or item restores its use. Losing a ship in combat still counts as a death even when the hull can be repaired later.
+In Softcore, ships, modules, weapons and personal equipment become unusable at zero durability. The character retains ownership. Repairing the same ship or item restores its use. Ship destruction counts as a death, but the pilot keeps the ship even if they never return to the wreck.
 
 A solo player with a broken ship, no spare and no money must be able to get flying again. The preferred way to cover the cost is the [existing ship repair credit proposal](../domains/gameplay/shop-commerce-and-economy.md#stack-caps-and-repair-credit). A ship repair can take the Orebits balance below zero. Ordinary purchases still require sufficient funds, and future earnings pay down the debt automatically.
 
@@ -213,9 +213,16 @@ The player must still be able to reach repairs if a station has been destroyed o
 
 ## Wreck recovery
 
-After a Softcore ship loss, the pilot should be able to return to the wreck and recover cargo. For now, “cargo” describes items carried aboard. This rule can work with a single carried inventory and does not require a separate cargo hold.
+Any items dropped on ship destruction should be recoverable from the wreck. For now, “cargo” describes items carried aboard. This rule can work with a single carried inventory and does not require a separate cargo hold.
 
-The [inventory and hangar plan](../domains/gameplay/inventory-and-hangar.md#hangarinventory-model) tracks everything a player owns, including spare ships. Wreck recovery concerns what the character was carrying on that trip. Which carried items stay in the wreck remains open. Keep the durability rules for equipped gear and the existing storage rules intact.
+The [inventory and hangar plan](../domains/gameplay/inventory-and-hangar.md#hangarinventory-model) tracks everything a player owns, including spare ships. Wreck recovery concerns what the character was carrying on that trip. Keep the durability rules for equipped gear and the existing storage rules intact.
+
+Two approaches remain under consideration. Both preserve the ship.
+
+- **Partial drops in Softcore.** Leave a portion of the carried inventory at the wreck. The pilot keeps the rest.
+- **Optional Mediumcore.** Keep ordinary Softcore deaths limited to durability damage. Characters who opt into Mediumcore also risk dropping carried items. One way to preserve compatibility is to apply the penalty per character while sharing Softcore universes, trades and stash access. Hardcore stays separate.
+
+The eligible items and the amount dropped remain open under either approach.
 
 ## Softcore recovery on foot
 
@@ -393,9 +400,9 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — what stays in the wreck
+## Current question — Softcore and Mediumcore
 
-Should everything carried but unequipped stay in the wreck, including a spare cannon the pilot brought from storage, or only items picked up on that trip?
+Should inventory drops be an optional Mediumcore penalty for characters in Softcore universes, or should every Softcore pilot risk a partial drop?
 
 ## Remaining scope
 
@@ -403,7 +410,7 @@ Use the following checks to finish the high-level design. Specific examples are 
 
 | Area | Decision still needed |
 | --- | --- |
-| Death and recovery | Define which carried items remain in a wreck. Compare respawn locations for ship losses and on-foot deaths during playtesting. |
+| Death and recovery | Decide who risks dropping carried items. Compare respawn locations for ship losses and on-foot deaths during playtesting. |
 | Activities and economy | Decide how players obtain materials, what currency buys and whether gathering or trade warrants a dedicated activity beyond ordinary loot, merchants and crafting. |
 | Shared campaign choices | Define what one player can do to another or decide for the group, including hostile actions, conflicting faction loyalties and irreversible changes to shared objectives. |
 

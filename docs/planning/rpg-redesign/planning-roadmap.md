@@ -56,7 +56,9 @@ Test [Softcore participation penalties](phase-1-game-design.md#softcore-particip
 
 Test [piloted ship destruction](phase-1-game-design.md#death-penalties) in campaign play and one-shot missions. Verify that losing the ship and pilot together triggers one Softcore death penalty or one Hardcore retirement. If teammates finish the encounter, check that the pilot retains participation credit.
 
-Test [wreck recovery](phase-1-game-design.md#wreck-recovery) with an equipped weapon, a carried spare, freshly collected materials and an item left in storage. Verify that each item assigned to the wreck can be recovered exactly once and that stored items remain untouched. Decide how long a wreck persists when the last player leaves the universe.
+Test [wreck recovery](phase-1-game-design.md#wreck-recovery) with an equipped weapon, a carried spare, freshly collected materials and an item left in storage. Verify that each item assigned to the wreck can be recovered exactly once and that stored items remain untouched. Abandon the wreck and verify that the pilot can still repair and use the same ship. Decide how long a wreck persists when the last player leaves the universe.
+
+If optional Mediumcore is selected, test a Softcore pilot and a Mediumcore pilot in the same Softcore universe. Verify that each receives the intended death penalty regardless of who opened the universe and that neither can enter a Hardcore universe.
 
 Test [durability and repair credit](phase-1-game-design.md#durability-and-repair-credit) with a solo Softcore pilot away from a station, one ship at zero durability and no Orebits. Verify that the pilot can reach repairs without flying the broken ship, repair it on credit and resume play. Check that the balance persists across reconnects, ordinary purchases cannot add to the debt and earnings reduce it. Repeat while already in debt. For a broken weapon or module, verify that it stays owned and unusable until repaired.
 
