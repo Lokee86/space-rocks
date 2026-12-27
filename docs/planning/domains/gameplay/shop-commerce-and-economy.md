@@ -285,7 +285,13 @@ For an NPC sale, identify the merchant as well as the offer. Before charging Ore
 
 For example, if a quartermaster sells an engine to trusted pilots, a general supplier cannot sell it just because the same catalog contains the engine. A visiting pilot qualifies using their own standing. The purchase requirement leaves subsequent equipment use and permitted player trades unchanged.
 
-Keep rare stock selection separate from purchase eligibility. Decide whether one purchase exhausts a rare offer for other players before setting restock rules. The original V0 exclusions above describe the arcade baseline. The RPG supports direct player trading separately from NPC purchases.
+One buyer cannot exhaust a rare offer for other eligible characters. If a purchase limit applies, track it for that buyer. General merchants could reuse the same list of basic supplies. A shared list gives players consistent choices across stations without a common quantity that one buyer can deplete.
+
+Keep merchant inventories lightweight. Define items, prices and purchase requirements once in the central catalog. A merchant can reference a stock list and a few offer IDs for its specialties. Resolve the buyer's standing from character data. Where a limit applies, use the buyer's purchase records to determine what remains available. Avoid storing a full inventory for every merchant and character pair. If a merchant recalls a sale, draw on the recorded transaction and limit the memory to what that merchant could know.
+
+For optional real-world rotations, one approach is to select offers from a predefined pool using the merchant ID and current time period. Resolve the selection when the shop opens and validate it again at purchase. Reopening the shop during the same period should preserve the selection. This allows offline restocking without running a merchant simulation or editing the catalog.
+
+The original V0 exclusions above describe the arcade baseline. The RPG supports direct player trading separately from NPC purchases.
 
 ## Unlocks, Access, And Ownership
 

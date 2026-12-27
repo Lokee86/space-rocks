@@ -383,7 +383,9 @@ Give each merchant a selection of [shop offers](../domains/gameplay/shop-commerc
 
 Faction merchants offer distinctive gear at specific levels of faction standing. Check the buyer's standing with that faction. For example, a visiting pilot trusted by pirates could buy a special engine from their quartermaster even if the host lacks the required reputation. The usual trading and equipment rules apply after purchase.
 
-Leave the item lists, prices, reputation thresholds, odds and restock timing for later balancing.
+If two pilots qualify for the same rare offer, the first purchase leaves the second pilot's offer intact. Merchants generally carry different selections from the central catalog. General merchants could share a consistent list of basic supplies across stations.
+
+Restocks and stock rotations are candidates for [real-world time](#universe-time). A merchant could have a fresh selection when players return the next day while the rest of the universe stays paused. Leave the item lists, prices, reputation thresholds, odds and timing for later balancing.
 
 ## Crafting and equipment changes
 
@@ -423,9 +425,9 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — rare merchant stock
+## Current question — player combat in the campaign
 
-When a merchant stocks a rare item, should one player's purchase sell it out for everyone in that universe, or should each eligible player have a chance to buy it?
+Should players be able to attack each other in a campaign universe, or should player-versus-player combat stay in Arcade?
 
 ## Remaining scope
 
@@ -433,7 +435,6 @@ Use the following checks to finish the high-level design. Specific examples are 
 
 | Area | Decision still needed |
 | --- | --- |
-| Economy | Decide whether buying a rare item affects its availability to other players. |
 | Shared campaign choices | Define what one player can do to another or decide for the group, including hostile actions, conflicting faction loyalties and irreversible changes to shared objectives. |
 
 Use these answers to check a solo session and a mixed group from entry through a return visit. Leave simulation details, balance values and narrative implementation to the relevant later phases.
