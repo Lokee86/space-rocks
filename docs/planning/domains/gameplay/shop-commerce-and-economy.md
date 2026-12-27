@@ -277,6 +277,16 @@ platform entitlement
 
 Requirements should stay generic enough to avoid hardcoding shop behavior to only unlock checks.
 
+## RPG Merchants
+
+The [RPG design](../../rpg-redesign/phase-1-game-design.md#npc-merchants) extends the single-shop plan to multiple NPC merchants. Keep a common catalog of offer definitions. Each merchant draws from its own selection of those offers. Merchants can share a material offer while only one has a small chance of stocking an unusually expensive weapon.
+
+For an NPC sale, identify the merchant as well as the offer. Before charging Orebits, the server checks that the merchant currently offers the item and that the buying character meets any faction standing requirement. Reuse the wallet, receipt and inventory grant flow below.
+
+For example, if a quartermaster sells an engine to trusted pilots, a general supplier cannot sell it just because the same catalog contains the engine. A visiting pilot qualifies using their own standing. The purchase requirement leaves subsequent equipment use and permitted player trades unchanged.
+
+Keep rare stock selection separate from purchase eligibility. Decide whether one purchase exhausts a rare offer for other players before setting restock rules. The original V0 exclusions above describe the arcade baseline. The RPG supports direct player trading separately from NPC purchases.
+
 ## Unlocks, Access, And Ownership
 
 Unlocks do not equal ownership.

@@ -48,6 +48,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | Some optional encounters can require a group. | Solo players can reach endgame without completing those encounters. |
 | Multiplayer encounters award personal loot. | Each eligible participant rolls independently. Balance drops so players have a reason to trade with one another. |
 | Players can sell unwanted gear to NPC merchants or dismantle it for crafting materials. | Simple recipes give players a use for spare equipment even when they have no trading partner. |
+| NPC merchants carry different stock. | Players can buy some crafting materials, occasionally find expensive high-value gear and earn access to faction offers through reputation. |
 | Mining and salvage are part of ordinary play. | Players can gather materials with their normal loadout. Mining, salvage and trade have no separate profession progression. |
 | Crafting uses materials and a crafting station. | Recipes require no blueprints or training. A minimum character level for some recipes remains an option. |
 | Any contribution that brings a character into combat in an encounter qualifies them for personal loot and experience from that encounter. | Players can help another crew without joining its party or meeting a minimum damage quota. |
@@ -376,6 +377,14 @@ Use the combat, exploration and loot mechanics players already know. A pilot cle
 
 Keep gathering accessible without specialized equipment or training. Players can deliberately seek out resources, but mining and salvage require no separate career system. The same applies to buying, selling and trading.
 
+## NPC merchants
+
+Give each merchant a selection of [shop offers](../domains/gameplay/shop-commerce-and-economy.md#rpg-merchants). Alongside everyday equipment and supplies, merchants can sell some crafting materials. A few merchants have a small chance to stock a high-value item at an exceptionally high Orebits price.
+
+Faction merchants offer distinctive gear at specific levels of faction standing. Check the buyer's standing with that faction. For example, a visiting pilot trusted by pirates could buy a special engine from their quartermaster even if the host lacks the required reputation. The usual trading and equipment rules apply after purchase.
+
+Leave the item lists, prices, reputation thresholds, odds and restock timing for later balancing.
+
 ## Crafting and equipment changes
 
 The baseline gives players every recipe from the start. A player could dismantle a spare cannon and take the recovered parts and some alloy to a crafting station to build a cooling module.
@@ -414,9 +423,9 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — merchant equipment
+## Current question — rare merchant stock
 
-The [existing shop plan](../domains/gameplay/shop-commerce-and-economy.md#shop-offers) supports predefined offers with purchase requirements. Should NPC merchants mainly supply everyday equipment, or should players also be able to buy select high-end gear with Orebits?
+When a merchant stocks a rare item, should one player's purchase sell it out for everyone in that universe, or should each eligible player have a chance to buy it?
 
 ## Remaining scope
 
@@ -424,7 +433,7 @@ Use the following checks to finish the high-level design. Specific examples are 
 
 | Area | Decision still needed |
 | --- | --- |
-| Economy | Decide what players can buy from NPC merchants and how those purchases fit alongside loot, crafting and direct trades. |
+| Economy | Decide whether buying a rare item affects its availability to other players. |
 | Shared campaign choices | Define what one player can do to another or decide for the group, including hostile actions, conflicting faction loyalties and irreversible changes to shared objectives. |
 
 Use these answers to check a solo session and a mixed group from entry through a return visit. Leave simulation details, balance values and narrative implementation to the relevant later phases.

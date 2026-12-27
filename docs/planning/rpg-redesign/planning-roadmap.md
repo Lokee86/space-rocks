@@ -89,6 +89,8 @@ For exploration, trace one discovery from the first clue through investigation t
 
 Check [mining and salvage](phase-1-game-design.md#gathering-materials) with an ordinary combat loadout. Follow minerals from a broken asteroid and parts from a wreck through collection and crafting. Keep dedicated mining, salvage and merchant professions out of scope.
 
+Adapt the [shop plan](../domains/gameplay/shop-commerce-and-economy.md#rpg-merchants) for [multiple NPC merchants](phase-1-game-design.md#npc-merchants). Test two sellers with different stock, a rare offer and a faction purchase by a visitor whose standing differs from the host's. Check that merchant offers respect the agreed sources of Hard-exclusive gear.
+
 During playtesting, compare the [Softcore recovery options](phase-1-game-design.md#softcore-recovery-in-space) after the same ship loss. Measure time to repair and rejoin the group. Check whether dying creates a travel shortcut and whether a solo pilot can still recover if the intended station is unavailable.
 
 Tune the amount of carried inventory dropped by Mediumcore characters during playtesting. Compare the cost of returning to a wreck with the value of the items left behind. Include deaths on foot when evaluating how much players risk on a trip.
