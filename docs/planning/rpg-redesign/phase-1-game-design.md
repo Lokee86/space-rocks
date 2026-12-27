@@ -52,6 +52,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Destruction of a piloted ship counts as the pilot's death in campaign play and one-shot missions. | Apply the same character death rules as on foot, including retirement for Hardcore characters. |
 | A Hardcore universe remembers character deaths. | Those deaths remain part of its history across sessions. Softcore deaths generally leave no lasting narrative record. |
 | Death penalties have multiple tiers. | The default carries moderate to severe consequences. Hardcore is optional. |
+| Softcore death damages equipment durability. | At zero durability, the player keeps the ship or item and must repair it before using it again. |
 | Each universe has a difficulty tier such as Easy, Normal or Hard. | Encounters scale dynamically with player power on every tier. Difficulty is independent of character modes such as Softcore and Hardcore. |
 | Higher difficulties improve drop rates. A small selection of gear drops only on Hard. | Characters in the same mode can trade freely. Difficulty places no restrictions on trading or equipping gear. |
 | Players choose a character mode at creation. Each universe also has a permanent mode. | Characters can enter only universes matching their current mode, even when a universe is empty. |
@@ -196,7 +197,15 @@ When a ship is destroyed with its pilot aboard, resolve the pilot's death once. 
 
 An escape pod could become an optional ship module in the future. The current design has no escape step.
 
-The exact equipment losses and recovery options remain open. When defining each tier, consider what happens to a ship and its cargo in space and to a character's equipment on foot. Preserve credit for the encounter in either setting.
+The amount of durability damage and the fate of cargo remain open. Preserve credit for the encounter in either setting.
+
+## Durability and repair credit
+
+In Softcore, ships, modules, weapons and personal equipment become unusable at zero durability. The character retains ownership. Repairing the same ship or item restores its use. Losing a ship in combat still counts as a death even when the hull can be repaired later.
+
+A solo player with a broken ship, no spare and no money must be able to get flying again. The preferred way to cover the cost is the [existing ship repair credit proposal](../domains/gameplay/shop-commerce-and-economy.md#stack-caps-and-repair-credit). A ship repair can take the Orebits balance below zero. Ordinary purchases still require sufficient funds, and future earnings pay down the debt automatically.
+
+Credit covers the bill. The player also needs a way to reach repairs when the ship cannot fly. Recovery location and transport remain open.
 
 ## Death and narrative memory
 
@@ -368,9 +377,9 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — Softcore equipment loss
+## Current question — Softcore recovery in the campaign
 
-Should Softcore deaths in the campaign and one-shot missions cause repairable damage to the ship and equipped gear, or can players permanently lose them?
+After a Softcore pilot dies in space, should the pilot and ship return to the last station where they docked or to the nearest friendly station with repairs?
 
 ## Remaining scope
 
