@@ -414,6 +414,8 @@ Closed rooms do not accept normal joins, reconnects, or queued join activation.
 
 Closed rooms exist only for cleanup, diagnostics, or future admin/debug behavior.
 
+For a [dormant Public universe](../../rpg-redesign/planning-roadmap.md#public-universe-dormancy-and-expiry), the next eligible join before expiry starts a new room from the saved universe. The old room remains closed. Concurrent arrivals must resume the same universe in a single room.
+
 ## Ready, countdown, and start lifecycle
 
 The normal start flow is:

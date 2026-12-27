@@ -32,7 +32,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | Hardcore characters can retire voluntarily at any time. | Death or voluntary retirement permanently ends that character's Hardcore career. The preferred design moves the character directly to Softcore. |
 | The campaign uses authored nodes centred on one conflict. | Players can find different paths through the same story. Separate subplots are outside the scope of Space Rocks. |
 | The author defines what resolves the central conflict. | Players choose how to reach that outcome. The narrator tells the ending from what actually happened, using the author's intentions and ideas as optional guidance. |
-| Each universe remains playable indefinitely after the campaign ends. | Players can return to the consequences of their choices. Replaying the campaign starts in a new universe. |
+| Campaign completion leaves the universe playable. | Players can return to the consequences of their choices. Public universes can expire through inactivity. Replaying the campaign starts in a new universe. |
 | The narrative engine works in the background. | Players experience what feels like an endlessly branching story through the people they meet, the choices they make and occasional surprises. |
 | The narrator can establish new facts when needed, directly or through the game engine. | Established facts stand even if no player has discovered them. The narrator cannot rewrite them or invent a replacement. |
 | NPC conversations support suggested replies and freeform text. | Players can choose a response or put it in their own words as the conversation unfolds. |
@@ -360,6 +360,8 @@ For example, suppose the conflict ends when civilian ships can once again travel
 ## After the campaign
 
 The resolution belongs to the universe. A later visitor arrives in a world where the conflict has already ended. Players can keep exploring and revisiting repeatable encounters while the universe retains its history. The usual rules for pausing and resuming still apply.
+
+Finishing the story never starts a deletion timer. [Public universe expiry](planning-roadmap.md#public-universe-dormancy-and-expiry) depends on how long the universe sits unused, regardless of campaign progress. A private save remains available indefinitely under this policy.
 
 To play the campaign again, create a new universe with a fresh campaign. An existing character can move between two universes that match their current mode without resetting either campaign.
 

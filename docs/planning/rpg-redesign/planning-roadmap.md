@@ -70,7 +70,17 @@ In an active private room, the universe owner can [kick or ban](../domains/platf
 
 Test all four combinations through [room discovery](../domains/platform/matchmaking-and-room-discovery.md#rpg-room-access). Check that changing who joins first, disconnecting and reconnecting never promote a guest. Closed access still allows authorized joins while the room is running. The lifecycle state `Closed` means the session has ended.
 
-**Current question.** When the last player leaves a public universe, should it save and go dormant until the next eligible player joins?
+### Public universe dormancy and expiry
+
+When the last player leaves a Public universe, save its state, end the room and stop the live simulation. Keep the save available for a limited period of inactivity. This applies to both Open and Closed access. A Private universe stays outside this expiry rule even when its room is Open.
+
+Before expiry, the next eligible player can resume the same universe in a new room. Preserve the universe's history, admission rules and mode. The returning player receives no owner permissions. A successful return cancels the pending expiry. Start a fresh inactivity period when the universe next becomes empty.
+
+Measure inactivity in real time, independently of the paused universe clock. Browsing a listing or failing admission does not extend the deadline. When the deadline passes without a return, retire the listing and reclaim the expired universe's storage. Character progression and account storage remain independent of the save.
+
+Set a provisional retention period for live testing. Track how long players take to return, how many saves remain dormant and how much space those saves use. Use those observations to tune the period. Expiry limits the accumulation of abandoned saves but does not impose a fixed storage ceiling.
+
+**Current question.** Should any player be able to create a new Public universe, or should the server provide a pool of Public universes that grows with demand?
 
 ### Remaining architecture work
 
@@ -85,6 +95,8 @@ For exploration, distinguish a location existing in the universe from a characte
 **Output.** A server and client architecture plan showing who owns each transition, how a failed transfer recovers and which assumptions need a prototype.
 
 ## Phase 3 — Persistence and data ownership
+
+Test [public universe expiry](#public-universe-dormancy-and-expiry) against a returning player and an old cleanup request. Confirm that cleanup skips a reactivated universe and a newer period of inactivity. Verify that expiry reclaims world data without deleting characters, shared stashes or private saves.
 
 Verify that a [room ban](#local-moderation) cannot be bypassed by switching characters or using a code while that room exists. Confirm that the same account can still enter an unrelated universe.
 

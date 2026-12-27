@@ -213,6 +213,8 @@ Keep [universe type and room access](../../rpg-redesign/planning-roadmap.md#univ
 
 An eligible player can join a Private, Open room through the browser. A Public, Closed room still requires credentials. Apply the same admission checks when joining by code. Keep passwords and invitation tokens out of discovery summaries. The lifecycle state [Closed](multiplayer-session-and-lifecycle.md#closed) always prevents joining.
 
+Treat a [dormant Public universe](../../rpg-redesign/planning-roadmap.md#public-universe-dormancy-and-expiry) as a saved destination. Respect its access rules and check expiry before resuming it in a new room. A browser request alone must neither start a simulation nor renew the save. Remove expired destinations from discovery.
+
 ## Entry surfaces
 
 ### Direct room creation
