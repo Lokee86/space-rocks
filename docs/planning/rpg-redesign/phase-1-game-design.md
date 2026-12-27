@@ -37,13 +37,13 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Mission objectives generally describe the outcome players need to achieve. | Players can change tactics or discover an unexpected solution and still satisfy the same objective. |
 | Earlier discoveries count toward later objectives. | Players can use evidence they already have. They still need to perform any action the outcome requires, such as handing evidence to an investigator. |
 | Character progression is classless. | Equipment determines combat abilities in the current design. Players can change their build by swapping gear. |
-| Character level is purely for bragging rights. | Two characters with identical equipment and builds have equal combat power at any level. |
+| Character level primarily signals experience. | Two characters with identical builds have equal combat power at any level. Level never restricts item use. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
 | Space combat alone, on-foot play alone and a mix of both can each lead to endgame. | Check that required milestones and essential upgrades are reachable on each path. |
 | Some optional encounters can require a group. | Solo players can reach endgame without completing those encounters. |
 | Multiplayer encounters award personal loot. | Each eligible participant rolls independently. Balance drops so players have a reason to trade with one another. |
 | Players can sell unwanted gear to NPC merchants or dismantle it for crafting materials. | Simple recipes give players a use for spare equipment even when they have no trading partner. |
-| Every recipe is available from the start. | Players only need the required materials and a crafting station to make an item. |
+| Crafting uses materials and a crafting station. | Recipes require no blueprints or training. A minimum character level for some recipes remains an option. |
 | Any contribution that brings a character into combat in an encounter qualifies them for personal loot and experience from that encounter. | Players can help another crew without joining its party or meeting a minimum damage quota. |
 | Death preserves encounter credit. | A participant still gets their personal loot roll and experience if the group wins before they return. |
 | A Hardcore universe remembers character deaths. | Those deaths remain part of its history across sessions. Softcore deaths generally leave no lasting narrative record. |
@@ -302,7 +302,9 @@ For example, a Softcore pilot finds a cannon that drops only on Hard. In a Norma
 
 ## Crafting and equipment changes
 
-All recipes are available even before the player collects any ingredients. A player who brings the required materials to a crafting station can craft immediately, without learning a recipe or acquiring a blueprint. For example, a player could dismantle a spare cannon and take the recovered parts and some alloy to a crafting station to build a cooling module.
+The baseline gives players every recipe from the start. A player could dismantle a spare cannon and take the recovered parts and some alloy to a crafting station to build a cooling module.
+
+Some recipes could require a minimum character level. This option remains open and would apply only to crafting. A character below the level needed to make the cooling module could still equip and use one acquired through trade or loot.
 
 One option is to reuse recipes for upgrades and modifications by including an existing item as an ingredient. An upgrade might improve a cannon's cooling. A modification might trade sustained fire for a stronger burst. Both uses remain open.
 
