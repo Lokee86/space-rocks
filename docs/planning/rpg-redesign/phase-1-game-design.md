@@ -12,7 +12,7 @@ Parent index: [RPG Redesign](!INDEX.md)
 
 ## Purpose
 
-Space Rocks already has a playable multiplayer arcade game. Describe what the RPG adds to that experience and decide which additions to test in the first RPG milestone.
+Space Rocks already has a playable multiplayer arcade game. Describe the full intended game from the player's perspective, including how the RPG and Arcade fit together. [Phase 7](planning-roadmap.md#phase-7--development-roadmap) sets development milestones.
 
 ## Overview
 
@@ -69,6 +69,10 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 A pilot who has earned a pirate faction's trust joins a friend's game. That standing travels with the pilot. A contact could offer access to a job that the host could not obtain alone. Whether the crew takes it and how the local authorities respond are matters for play. The specific job remains illustrative.
 
 ## Session design
+
+The recurring loop is to choose a goal, prepare a loadout, pursue the goal in space or on foot, then use what happened to decide what to do next. A new piece of gear can change how a character fights. A discovery or a change in the universe can give that character a new destination even when their equipment stays the same.
+
+For example, a returning pilot takes a previously discovered shortcut to investigate a distress signal. The pilot drives off raiders while a friend searches the wreck on foot. The friend recovers a flight recorder. Back at the station, the pilot dismantles a spare gun and the friend keeps the recording. Next session, an investigator asks for evidence of the attack. The friend can hand it over immediately.
 
 Consider a pilot who hunts hostile ships and another player who explores stations on foot. Trace each player's path from starting equipment to endgame. A mandatory boarding fight would block the pilot. A compulsory fleet battle would block the player on foot. A mixed group should also be able to progress together.
 
@@ -327,15 +331,23 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — first RPG milestone
+## Current question — character levels and combat power
 
-Should the first RPG milestone test adaptive narrative through one short mission in the existing game, where players can find an unexpected solution and see its consequences when they reopen the universe?
+The [existing progression plan](../domains/gameplay/progression-and-rewards.md#progression-state) derives level, rank and insignia from XP. Equipment determines combat abilities. With identical equipment and the same build, should a higher-level character have an inherent combat advantage?
 
 ## Remaining scope
 
-Address remaining questions about solo and cooperative play, character progression, universe creation, player agency and adaptive narrative.
+Use the following checks to finish the high-level design. Specific examples are options for discussion.
 
-Keep proposed activities, faction-wide consequences, other NPC memory rules and hosting details open until their effects on the gameplay loop are clear.
+| Area | Decision still needed |
+| --- | --- |
+| Progression and endgame | Establish what XP changes, how players recognize endgame and what they pursue there independently of campaign completion. |
+| Starting out and travel | Walk through a new character's first session. Explain how a player who prefers interiors reaches another station without mandatory space combat. |
+| Combat and recovery | Describe how fighting on foot feels and how players return to action after losing a ship or falling in an interior. |
+| Activities and economy | Decide how players obtain materials, what currency buys and whether gathering or trade warrants a dedicated activity beyond ordinary loot, merchants and crafting. |
+| Shared campaign choices | Define what one player can do to another or decide for the group, including hostile actions, conflicting faction loyalties and irreversible changes to shared objectives. |
+
+Use these answers to check a solo session and a mixed group from entry through a return visit. Leave simulation details, balance values and narrative implementation to the relevant later phases.
 
 ## Related docs
 
@@ -346,4 +358,4 @@ Keep proposed activities, faction-wide consequences, other NPC memory rules and 
 
 ## Notes
 
-Record one answer at a time. Phase 1 should leave a concrete example of play, the core loop, the scope of the first RPG milestone and a list of features to revisit later.
+Record one answer at a time. Phase 1 should leave a concrete example of play, the core loop, the intended scope of the whole game and a list of features to revisit later.

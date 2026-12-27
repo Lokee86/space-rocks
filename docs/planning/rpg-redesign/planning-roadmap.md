@@ -28,7 +28,7 @@ Describe a typical session from the player's perspective. Establish the core act
 
 Give exploration a dedicated design pass. Describe what motivates a player to leave a known route, what they might discover in space or on foot and why the discovery matters. Check the loop against players who prefer to spend most of their time in either setting.
 
-**Output.** A high-level game design document with an example session, a repeatable gameplay loop, the scope of the first RPG milestone and explicit deferrals. Use the [player experience plan](../domains/gameplay/player-experience-systems.md) to identify what changes.
+**Output.** A high-level design for the whole game with an example session, a repeatable gameplay loop and explicit deferrals. Use the [player experience plan](../domains/gameplay/player-experience-systems.md) to identify what changes.
 
 ## Phase 2 — World and simulation architecture
 
@@ -68,7 +68,7 @@ Trace one event into the internal world journal and two characters' personal jou
 
 ## Phase 4 — Gameplay systems
 
-Review each candidate against the Phase 1 gameplay loop. Mark the features that belong in the first RPG milestone and identify the rules they share.
+Review each candidate against the Phase 1 gameplay loop. Identify how the selected systems interact and which rules they share.
 
 | Area | Subjects to evaluate |
 | --- | --- |
@@ -114,6 +114,10 @@ Check that [guests can join an open universe](phase-1-game-design.md#guest-acces
 **Output.** Revised technical plans and measurable checks for the selected release scope. Start with the [realtime protocol](../protocol/realtime-protocol-architecture.md), [runtime budgets](../domains/technical/runtime-performance-and-scale-budget.md) and [quality gates](../domains/technical/verification-and-quality-gates.md).
 
 ## Phase 7 — Development roadmap
+
+Set development milestones here once the full design and its dependencies are understood. The preferred sequence is to build a working RPG foundation, then integrate the adaptive narrative framework. Evaluate this order against the earlier design work before committing to a schedule.
+
+For example, the RPG could already support salvaging a recorder, handing it over and saving the outcome. The framework could then use those same events to shape what an investigator says and how other characters respond. Design both parts together so the game records the facts the narrative will need.
 
 Compare each existing system and plan with the agreed design. Review main, the modes and match rules branch, and preserved P4 work separately. Check implementation, tests and dependencies before assigning a disposition.
 
