@@ -26,6 +26,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | --- | --- |
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
 | Keep the four existing arcade modes alongside the RPG. | Players can start an Arcade Survival, Score Attack, Free-for-all Deathmatch or Team Deathmatch session without starting a campaign. |
+| PvP is optional in the campaign and in matches that support the choice. | The creator selects the rule when creating the universe or match. PvP is off by default. |
 | Arcade, one-shot missions and narrative play advance the same character progression. | Active Hardcore characters can enter narrative universes and one-shot missions. Retirement unlocks Arcade and preserves access to one-shot missions. |
 | Softcore Arcade participation carries a persistent equipment penalty once per round. | At round end, apply damage comparable to one narrative death regardless of the number of deaths in the round. |
 | Hardcore characters can retire voluntarily at any time. | Death or voluntary retirement permanently ends that character's Hardcore career. The preferred design moves the character directly to Softcore. |
@@ -425,9 +426,15 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — player combat in the campaign
+## Optional PvP
 
-Should players be able to attack each other in a campaign universe, or should player-versus-player combat stay in Arcade?
+With PvP off, players cannot damage one another, even if their characters serve rival factions. The setting applies where player combat is optional. Free-for-all Deathmatch and Team Deathmatch retain their competitive rules.
+
+One proposal combines the creation setting with individual flags. If the creator allows flagged PvP, both the attacker and the target must opt in. Two flagged rivals could fight while an unflagged pilot passes through safely. Flagging cannot override a universe or match with PvP off.
+
+## Current question — PvP options at creation
+
+Should creators also be able to select open PvP, where opposing players can fight without individual flags, or should optional PvP always require both players to opt in?
 
 ## Remaining scope
 
@@ -435,7 +442,7 @@ Use the following checks to finish the high-level design. Specific examples are 
 
 | Area | Decision still needed |
 | --- | --- |
-| Shared campaign choices | Define what one player can do to another or decide for the group, including hostile actions, conflicting faction loyalties and irreversible changes to shared objectives. |
+| Shared campaign choices | Settle the available PvP options, then address conflicting faction loyalties and irreversible changes to shared objectives. |
 
 Use these answers to check a solo session and a mixed group from entry through a return visit. Leave simulation details, balance values and narrative implementation to the relevant later phases.
 
