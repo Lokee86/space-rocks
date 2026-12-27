@@ -54,6 +54,8 @@ Test [shared progression](phase-1-game-design.md#shared-progression) against the
 
 Test [Softcore participation penalties](phase-1-game-design.md#softcore-participation-and-death-penalties) with zero, one and several deaths in separate Arcade rounds. Verify that each participant takes persistent damage once at round end, including when the server retries the result. Compare with narrative play and one-shot missions, where the penalty applies per death.
 
+Test [piloted ship destruction](phase-1-game-design.md#death-penalties) in campaign play and one-shot missions. Verify that losing the ship and pilot together triggers one Softcore death penalty or one Hardcore retirement. If teammates finish the encounter, check that the pilot retains participation credit.
+
 Test the proposed [Hardcore retirement](phase-1-game-design.md#hardcore-retirement) transition with three characters. Retire one voluntarily, let another die in a campaign and let the third die in a one-shot mission. Check that the campaign remembers the death and that voluntary retirement creates no death record. A fallen player cannot rejoin the ongoing Hardcore mission as Softcore.
 
 After reconnecting, verify that all three characters can join Softcore Arcade matches, one-shot missions and a new Softcore campaign. Check that progression and personal items carry over exactly once, the Hardcore shared stash stays intact and the characters have access only to Softcore trading and shared storage. Verify that none can return to a Hardcore universe, even one their account owns. If location storage is added, verify that its contents stay in the original universe through retirement.

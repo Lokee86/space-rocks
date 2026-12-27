@@ -49,6 +49,7 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Crafting uses materials and a crafting station. | Recipes require no blueprints or training. A minimum character level for some recipes remains an option. |
 | Any contribution that brings a character into combat in an encounter qualifies them for personal loot and experience from that encounter. | Players can help another crew without joining its party or meeting a minimum damage quota. |
 | Death preserves encounter credit. | A participant still gets their personal loot roll and experience if the group wins before they return. |
+| Destruction of a piloted ship counts as the pilot's death in campaign play and one-shot missions. | Apply the same character death rules as on foot, including retirement for Hardcore characters. |
 | A Hardcore universe remembers character deaths. | Those deaths remain part of its history across sessions. Softcore deaths generally leave no lasting narrative record. |
 | Death penalties have multiple tiers. | The default carries moderate to severe consequences. Hardcore is optional. |
 | Each universe has a difficulty tier such as Easy, Normal or Hard. | Encounters scale dynamically with player power on every tier. Difficulty is independent of character modes such as Softcore and Hardcore. |
@@ -190,6 +191,10 @@ For example, if repairing a ship under fire brings a pilot into the boss fight, 
 In [Phase 2](planning-roadmap.md), consider tracking which encounters a character is fighting in separately from their record of participation. A character can leave combat before the encounter ends. In Phase 4, define what counts as engagement and disengagement in space and on foot, how to handle disconnects and whether voluntary withdrawal affects reward eligibility.
 
 ## Death penalties
+
+When a ship is destroyed with its pilot aboard, resolve the pilot's death once. Softcore characters incur one death penalty. Hardcore characters retire even if the rest of the crew wins the encounter. Arcade keeps its own respawn rules and round-end penalty.
+
+An escape pod could become an optional ship module in the future. The current design has no escape step.
 
 The exact equipment losses and recovery options remain open. When defining each tier, consider what happens to a ship and its cargo in space and to a character's equipment on foot. Preserve credit for the encounter in either setting.
 
@@ -363,9 +368,9 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — ship destruction
+## Current question — Softcore equipment loss
 
-In campaign play and one-shot missions, does the destruction of a piloted ship count as the character's death, or can the pilot survive losing the ship?
+Should Softcore deaths in the campaign and one-shot missions cause repairable damage to the ship and equipped gear, or can players permanently lose them?
 
 ## Remaining scope
 
