@@ -54,11 +54,11 @@ Test [shared progression](phase-1-game-design.md#shared-progression) against the
 
 Test [Softcore participation penalties](phase-1-game-design.md#softcore-participation-and-death-penalties) with zero, one and several deaths in separate Arcade rounds. Verify that each participant takes persistent damage once at round end, including when the server retries the result. Compare with narrative play and one-shot missions, where the penalty applies per death.
 
-Test [piloted ship destruction](phase-1-game-design.md#death-penalties) in campaign play and one-shot missions. Verify that losing the ship and pilot together triggers one Softcore death penalty or one Hardcore retirement. If teammates finish the encounter, check that the pilot retains participation credit.
+Test [piloted ship destruction](phase-1-game-design.md#death-penalties) in campaign play and one-shot missions. Verify that losing the ship and pilot together triggers the pilot's penalty once. If teammates finish the encounter, check that the pilot retains participation credit.
 
-Test [wreck recovery](phase-1-game-design.md#wreck-recovery) with an equipped weapon, a carried spare, freshly collected materials and an item left in storage. Verify that each item assigned to the wreck can be recovered exactly once and that stored items remain untouched. Abandon the wreck and verify that the pilot can still repair and use the same ship. Decide how long a wreck persists when the last player leaves the universe.
+Test [wreck recovery](phase-1-game-design.md#wreck-recovery) with a Mediumcore pilot carrying a spare weapon and freshly collected materials. Verify that each item assigned to the wreck can be recovered exactly once, equipped gear takes durability damage and stored items remain untouched. Abandon the wreck and verify that the pilot can still repair and use the same ship. Decide how long a wreck persists when the last player leaves the universe.
 
-If optional Mediumcore is selected, test a Softcore pilot and a Mediumcore pilot in the same Softcore universe. Verify that each receives the intended death penalty regardless of who opened the universe and that neither can enter a Hardcore universe.
+Test a Softcore pilot and a Mediumcore pilot in the same Softcore universe. Both take durability damage and only the Mediumcore pilot drops carried items, regardless of who opened the universe. Verify direct trading, shared stash access for characters on the same account and exclusion from Hardcore universes and storage.
 
 Test [durability and repair credit](phase-1-game-design.md#durability-and-repair-credit) with a solo Softcore pilot away from a station, one ship at zero durability and no Orebits. Verify that the pilot can reach repairs without flying the broken ship, repair it on credit and resume play. Check that the balance persists across reconnects, ordinary purchases cannot add to the debt and earnings reduce it. Repeat while already in debt. For a broken weapon or module, verify that it stays owned and unusable until repaired.
 
@@ -88,6 +88,8 @@ Review each candidate against the Phase 1 gameplay loop. Identify how the select
 For exploration, trace one discovery from the first clue through investigation to its payoff. Use that example to evaluate navigation, search tools, hazards and rewards.
 
 During playtesting, compare the [Softcore recovery options](phase-1-game-design.md#softcore-recovery-in-space) after the same ship loss. Measure time to repair and rejoin the group. Check whether dying creates a travel shortcut and whether a solo pilot can still recover if the intended station is unavailable.
+
+Tune the amount of carried inventory dropped by Mediumcore characters during playtesting. Compare the cost of returning to a wreck with the value of the items left behind. Include deaths on foot when evaluating how much players risk on a trip.
 
 Test [on-foot recovery](phase-1-game-design.md#softcore-recovery-on-foot) at the map entry point in both a small station and a large outpost. Check the return trip to the encounter and verify that a teammate still fighting sees no reset when another player respawns.
 

@@ -51,11 +51,11 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 | Death preserves encounter credit. | A participant still gets their personal loot roll and experience if the group wins before they return. |
 | Destruction of a piloted ship counts as the pilot's death in campaign play and one-shot missions. | Apply the same character death rules as on foot, including retirement for Hardcore characters. |
 | A Hardcore universe remembers character deaths. | Those deaths remain part of its history across sessions. Softcore deaths generally leave no lasting narrative record. |
-| Death penalties have multiple tiers. | The default carries moderate to severe consequences. Hardcore is optional. |
-| Softcore death damages equipment durability. | At zero durability, the player keeps the ship or item and must repair it before using it again. |
+| Characters have three death penalty tiers. | Softcore takes durability damage, Mediumcore adds recoverable inventory drops and Hardcore retires to Softcore. |
+| Softcore and Mediumcore characters keep their ships and equipped gear. | At zero durability, the player must repair the ship or item before using it again. |
 | Each universe has a difficulty tier such as Easy, Normal or Hard. | Encounters scale dynamically with player power on every tier. Difficulty is independent of character modes such as Softcore and Hardcore. |
 | Higher difficulties improve drop rates. A small selection of gear drops only on Hard. | Characters in the same mode can trade freely. Difficulty places no restrictions on trading or equipping gear. |
-| Players choose a character mode at creation. Each universe also has a permanent mode. | Characters can enter only universes matching their current mode, even when a universe is empty. |
+| Players choose a death penalty tier at character creation. Universes have two permanent modes. | Softcore and Mediumcore characters share Softcore universes. Only active Hardcore characters can enter Hardcore universes, even when empty. |
 | Player storage is separate for each mode. | Any future storage tied to a location inherits its universe's mode. |
 | Each character has private storage and access to a shared stash for their account and mode. | Players can pass gear between their own characters in the same mode without arranging trades. |
 | The narrative should give both settings comparable weight. | Give pilots and characters on foot opportunities to shape major events while leaving the choice of activities to the player. |
@@ -193,7 +193,15 @@ In [Phase 2](planning-roadmap.md), consider tracking which encounters a characte
 
 ## Death penalties
 
-When a ship is destroyed with its pilot aboard, resolve the pilot's death once. Softcore characters incur one death penalty. Hardcore characters retire even if the rest of the crew wins the encounter. Arcade keeps its own respawn rules and round-end penalty.
+Apply the character's chosen penalty once per death in campaign play and one-shot missions. Destruction of a piloted ship counts as one death. Arcade keeps its own respawn rules and round-end penalty.
+
+| Character tier | Universe mode | Death penalty |
+| --- | --- | --- |
+| Softcore | Softcore | Equipment takes durability damage. The character keeps carried items. |
+| Mediumcore | Softcore | Equipment takes the same durability damage. The character also drops recoverable items from carried inventory. |
+| Hardcore | Hardcore | Death permanently retires the character to ordinary Softcore, even if teammates win the encounter. |
+
+Mediumcore shares Softcore recovery, trading, storage and narrative rules. Only the inventory drop differs. The host's choice of character never changes another player's penalty.
 
 An escape pod could become an optional ship module in the future. The current design has no escape step.
 
@@ -213,16 +221,11 @@ The player must still be able to reach repairs if a station has been destroyed o
 
 ## Wreck recovery
 
-Any items dropped on ship destruction should be recoverable from the wreck. For now, “cargo” describes items carried aboard. This rule can work with a single carried inventory and does not require a separate cargo hold.
+Only Mediumcore characters drop inventory on death. After ship destruction, the pilot can recover the dropped items from the wreck. For now, “cargo” describes items carried aboard. This rule can work with a single carried inventory and does not require a separate cargo hold.
 
 The [inventory and hangar plan](../domains/gameplay/inventory-and-hangar.md#hangarinventory-model) tracks everything a player owns, including spare ships. Wreck recovery concerns what the character was carrying on that trip. Keep the durability rules for equipped gear and the existing storage rules intact.
 
-Two approaches remain under consideration. Both preserve the ship.
-
-- **Partial drops in Softcore.** Leave a portion of the carried inventory at the wreck. The pilot keeps the rest.
-- **Optional Mediumcore.** Keep ordinary Softcore deaths limited to durability damage. Characters who opt into Mediumcore also risk dropping carried items. One way to preserve compatibility is to apply the penalty per character while sharing Softcore universes, trades and stash access. Hardcore stays separate.
-
-The eligible items and the amount dropped remain open under either approach.
+Decide during playtesting which carried items are eligible and how much inventory drops. In every case the pilot keeps the ship, even if the wreck is abandoned.
 
 ## Softcore recovery on foot
 
@@ -241,6 +244,8 @@ For example, a wounded guard who already knows the pilot still recognizes them o
 The exact reset point remains open. Keep narrative memory separate from the rules for death penalties and contribution credit.
 
 ## Universe entry rules
+
+Softcore and Mediumcore characters can play together, trade directly and use the same Softcore stash on their own account. Hardcore retains separate universes, trading and storage. These two universe modes determine compatibility throughout the game.
 
 Set the universe's mode when it is created. Every sector and interior uses that mode for the lifetime of the universe. Closing the room or changing hosts leaves the mode intact. A Hardcore universe can have Easy, Normal or Hard difficulty, just as a Softcore universe can.
 
@@ -376,7 +381,7 @@ Keep all four modes playable as the RPG develops. The [original development road
 
 ## Shared progression
 
-Players who want to reach endgame entirely on foot can choose standalone activities that start them at the action. Softcore characters can use Arcade and one-shot missions. Active Hardcore characters rely on one-shot missions for this route because Arcade is unavailable to them. Progress earned this way leaves the campaign in each universe where its players left it.
+Players who want to reach endgame entirely on foot can choose standalone activities that start them at the action. Softcore and Mediumcore characters can use Arcade and one-shot missions. Active Hardcore characters rely on one-shot missions for this route because Arcade is unavailable to them. Progress earned this way leaves the campaign in each universe where its players left it.
 
 All four arcade modes, one-shot missions and campaign play contribute to the same progression. A Softcore pilot could earn currency in Score Attack, spend it on a ship module in the RPG and take that module into an arcade match.
 
@@ -384,7 +389,7 @@ Keep campaign events and objectives with their universe. An arcade victory can a
 
 ## Softcore participation and death penalties
 
-In narrative play and one-shot missions, Softcore death penalties apply per death. In Arcade, endurance and repeated respawns are part of play. Apply persistent equipment damage once when the round ends. A pilot who survives the round and a pilot who dies five times each take roughly one death's worth of damage. This keeps farming costly without multiplying the penalty for repeated deaths.
+In narrative play and one-shot missions, Softcore and Mediumcore penalties apply per death. In Arcade, endurance and repeated respawns are part of play. Apply persistent equipment damage once when the round ends. A pilot who survives the round and a pilot who dies five times each take roughly one death's worth of damage. This keeps farming costly without multiplying the penalty for repeated deaths.
 
 ## Hardcore retirement
 
@@ -392,7 +397,7 @@ Hardcore characters can play in narrative universes and standalone one-shot miss
 
 Players can retire a living Hardcore character at any time, including before the first campaign objective. They never need to finish a campaign or deliberately die to unlock retirement. The universe remembers a death as a death. Voluntary retirement leaves the character alive in the story.
 
-The preferred design converts the character to Softcore once, permanently, whether they retire voluntarily or die. Retirement is a transition between the two existing modes. The character keeps their progression and personal inventory. The Hardcore shared stash stays in Hardcore.
+Voluntary retirement and death both move a Hardcore character permanently to ordinary Softcore. The character keeps their progression and personal inventory. The Hardcore shared stash stays in Hardcore.
 
 After the transition, ordinary Softcore rules cover matchmaking, penalties, trading and shared storage. The character can join Softcore players in Arcade, one-shot missions and narrative play. Whether they died or retired voluntarily, their new mode prevents them from returning to any Hardcore universe, including those their account owns.
 
@@ -400,9 +405,9 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — Softcore and Mediumcore
+## Current question — gathering materials
 
-Should inventory drops be an optional Mediumcore penalty for characters in Softcore universes, or should every Softcore pilot risk a partial drop?
+Should players be able to gather crafting materials directly by breaking up asteroids and salvaging wrecks, or should materials come from ordinary loot and dismantling equipment alone?
 
 ## Remaining scope
 
@@ -410,7 +415,6 @@ Use the following checks to finish the high-level design. Specific examples are 
 
 | Area | Decision still needed |
 | --- | --- |
-| Death and recovery | Decide who risks dropping carried items. Compare respawn locations for ship losses and on-foot deaths during playtesting. |
 | Activities and economy | Decide how players obtain materials, what currency buys and whether gathering or trade warrants a dedicated activity beyond ordinary loot, merchants and crafting. |
 | Shared campaign choices | Define what one player can do to another or decide for the group, including hostile actions, conflicting faction loyalties and irreversible changes to shared objectives. |
 
