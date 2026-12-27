@@ -436,19 +436,17 @@ Choose one setting when creating a campaign universe or a match that supports op
 | Flagged | Only when the players are opponents and both have opted in. |
 | Open | Opposing players can damage each other regardless of their flags. |
 
-## Current question — conflicting faction objectives
+## Conflicting faction objectives
 
-With PvP disabled, should rival factions still be able to give players mutually exclusive objectives, such as delivering the only copy of a flight recorder to different recipients?
+Cooperation is the usual course of play. Different loyalties may occasionally put players at odds. If that happens, let the existing objective rules and narrator respond to what the players actually do. Keep the universe's PvP setting in force. There is no need for a system that assigns opposing missions to players.
+
+## Current question — shared campaign decisions
+
+If a guest hands the flight recorder to the investigator while the owner is in another sector, should that action settle the investigation for the whole universe without the owner's approval?
 
 ## Remaining scope
 
-Use the following checks to finish the high-level design. Specific examples are options for discussion.
-
-| Area | Decision still needed |
-| --- | --- |
-| Shared campaign choices | Address conflicting faction loyalties and irreversible changes to shared objectives. |
-
-Use these answers to check a solo session and a mixed group from entry through a return visit. Leave simulation details, balance values and narrative implementation to the relevant later phases.
+Settle who can make irreversible campaign decisions, then check a solo session and a mixed group from entry through a return visit. Leave simulation details, balance values and narrative implementation to the relevant later phases.
 
 ## Related docs
 
