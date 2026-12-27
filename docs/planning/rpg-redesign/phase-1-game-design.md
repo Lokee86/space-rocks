@@ -197,7 +197,7 @@ When a ship is destroyed with its pilot aboard, resolve the pilot's death once. 
 
 An escape pod could become an optional ship module in the future. The current design has no escape step.
 
-The amount of durability damage and the fate of cargo remain open. Preserve credit for the encounter in either setting.
+The amount of durability damage remains open. Preserve credit for the encounter in either setting.
 
 ## Durability and repair credit
 
@@ -210,6 +210,12 @@ A solo player with a broken ship, no spare and no money must be able to get flyi
 One option is to return the pilot and damaged ship to a station with repairs. During playtesting, compare the last station where the pilot docked, the nearest friendly repair station and a home station. If a home station works best, test whether players should be able to choose it.
 
 The player must still be able to reach repairs if a station has been destroyed or become hostile. The recovery method remains open.
+
+## Wreck recovery
+
+After a Softcore ship loss, the pilot should be able to return to the wreck and recover cargo. For now, “cargo” describes items carried aboard. This rule can work with a single carried inventory and does not require a separate cargo hold.
+
+The [inventory and hangar plan](../domains/gameplay/inventory-and-hangar.md#hangarinventory-model) tracks everything a player owns, including spare ships. Wreck recovery concerns what the character was carrying on that trip. Which carried items stay in the wreck remains open. Keep the durability rules for equipped gear and the existing storage rules intact.
 
 ## Softcore recovery on foot
 
@@ -387,9 +393,9 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — cargo after a Softcore death
+## Current question — what stays in the wreck
 
-Should a Softcore pilot keep the cargo aboard a destroyed ship, or should carrying cargo put it at risk of loss?
+Should everything carried but unequipped stay in the wreck, including a spare cannon the pilot brought from storage, or only items picked up on that trip?
 
 ## Remaining scope
 
@@ -397,7 +403,7 @@ Use the following checks to finish the high-level design. Specific examples are 
 
 | Area | Decision still needed |
 | --- | --- |
-| Death and recovery | Decide what happens to cargo. Compare respawn locations for ship losses and on-foot deaths during playtesting. |
+| Death and recovery | Define which carried items remain in a wreck. Compare respawn locations for ship losses and on-foot deaths during playtesting. |
 | Activities and economy | Decide how players obtain materials, what currency buys and whether gathering or trade warrants a dedicated activity beyond ordinary loot, merchants and crafting. |
 | Shared campaign choices | Define what one player can do to another or decide for the group, including hostile actions, conflicting faction loyalties and irreversible changes to shared objectives. |
 

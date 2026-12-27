@@ -56,6 +56,8 @@ Test [Softcore participation penalties](phase-1-game-design.md#softcore-particip
 
 Test [piloted ship destruction](phase-1-game-design.md#death-penalties) in campaign play and one-shot missions. Verify that losing the ship and pilot together triggers one Softcore death penalty or one Hardcore retirement. If teammates finish the encounter, check that the pilot retains participation credit.
 
+Test [wreck recovery](phase-1-game-design.md#wreck-recovery) with an equipped weapon, a carried spare, freshly collected materials and an item left in storage. Verify that each item assigned to the wreck can be recovered exactly once and that stored items remain untouched. Decide how long a wreck persists when the last player leaves the universe.
+
 Test [durability and repair credit](phase-1-game-design.md#durability-and-repair-credit) with a solo Softcore pilot away from a station, one ship at zero durability and no Orebits. Verify that the pilot can reach repairs without flying the broken ship, repair it on credit and resume play. Check that the balance persists across reconnects, ordinary purchases cannot add to the debt and earnings reduce it. Repeat while already in debt. For a broken weapon or module, verify that it stays owned and unusable until repaired.
 
 Test the proposed [Hardcore retirement](phase-1-game-design.md#hardcore-retirement) transition with three characters. Retire one voluntarily, let another die in a campaign and let the third die in a one-shot mission. Check that the campaign remembers the death and that voluntary retirement creates no death record. A fallen player cannot rejoin the ongoing Hardcore mission as Softcore.
@@ -77,7 +79,7 @@ Review each candidate against the Phase 1 gameplay loop. Identify how the select
 | Area | Subjects to evaluate |
 | --- | --- |
 | Character | Attributes, skills, equipment, health, death, advancement, faction standing and on-foot combat |
-| Spacecraft | Ship classes, modules, loadouts, damage, repair, cargo, docking, boarding and space combat |
+| Spacecraft | Ship classes, modules, loadouts, damage, repair, carried inventory, wreck recovery, docking, boarding and space combat |
 | Universe | Systems, locations, factions, markets, NPC populations, encounter generation and environment simulation |
 | Activities | Mining, salvage, trading, exploration, missions, contracts, crafting, manufacturing, piracy and bounty hunting |
 
