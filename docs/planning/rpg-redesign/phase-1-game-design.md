@@ -205,7 +205,11 @@ In Softcore, ships, modules, weapons and personal equipment become unusable at z
 
 A solo player with a broken ship, no spare and no money must be able to get flying again. The preferred way to cover the cost is the [existing ship repair credit proposal](../domains/gameplay/shop-commerce-and-economy.md#stack-caps-and-repair-credit). A ship repair can take the Orebits balance below zero. Ordinary purchases still require sufficient funds, and future earnings pay down the debt automatically.
 
-Credit covers the bill. The player also needs a way to reach repairs when the ship cannot fly. Recovery location and transport remain open.
+## Softcore recovery in space
+
+One option is to return the pilot and damaged ship to a station with repairs. During playtesting, compare the last station where the pilot docked, the nearest friendly repair station and a home station. If a home station works best, test whether players should be able to choose it.
+
+The player must still be able to reach repairs if a station has been destroyed or become hostile. The recovery method remains open.
 
 ## Death and narrative memory
 
@@ -377,9 +381,9 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — Softcore recovery in the campaign
+## Current question — cargo after a Softcore death
 
-After a Softcore pilot dies in space, should the pilot and ship return to the last station where they docked or to the nearest friendly station with repairs?
+Should a Softcore pilot keep the cargo aboard a destroyed ship, or should carrying cargo put it at risk of loss?
 
 ## Remaining scope
 
@@ -387,7 +391,7 @@ Use the following checks to finish the high-level design. Specific examples are 
 
 | Area | Decision still needed |
 | --- | --- |
-| Death and recovery | Describe how players return to action after losing a ship or falling in an interior. |
+| Death and recovery | Decide what happens to cargo and describe recovery after falling in an interior. Leave the station choice for playtesting. |
 | Activities and economy | Decide how players obtain materials, what currency buys and whether gathering or trade warrants a dedicated activity beyond ordinary loot, merchants and crafting. |
 | Shared campaign choices | Define what one player can do to another or decide for the group, including hostile actions, conflicting faction loyalties and irreversible changes to shared objectives. |
 
