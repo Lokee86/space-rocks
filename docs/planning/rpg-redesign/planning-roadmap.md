@@ -38,18 +38,20 @@ Give exploration a dedicated design pass. Describe what motivates a player to le
 
 Phase 1 separates [opening a saved universe](phase-1-game-design.md#guest-access-at-launch) from [playing in an active session](phase-1-game-design.md#shared-campaign-decisions). At launch, only the owning account can reopen a closed save. Any active player can make lasting campaign decisions. Independent access to closed saves for selected friends remains a possible future feature.
 
-Support both outcomes when the universe owner deliberately leaves. The same server manages the room and saves the universe in either case.
+The universe owner selects a departure rule when opening each multiplayer session. The server keeps the selection with the active room so it can apply the rule even if the owner's client disconnects without sending a leave request. The selection can differ the next time the owner opens the same universe.
 
-| Owner action | Effect on the session |
+| Session setting | Effect when the universe owner leaves |
 | --- | --- |
-| Leave and let guests continue | If players remain, transfer room control under the [room lifecycle plan](../domains/platform/multiplayer-session-and-lifecycle.md#owner-behavior). Guests can keep playing and advancing the campaign. Save and close when the last player leaves. |
-| End session for everyone | Save the shared progress up to closure and close the room for everyone. |
+| Keep playing | If players remain, transfer room control under the [room lifecycle plan](../domains/platform/multiplayer-session-and-lifecycle.md#owner-behavior). Guests can keep playing and advancing the campaign. Save and close when the last player leaves. |
+| Close with owner | Save the shared progress and close the room for everyone. |
 
-In both cases the original account keeps the universe. Room control gives no right to reopen a closed save. A temporary connection loss is a separate event. Decide how reconnects and timeouts work without treating a dropped connection as a request to end the session.
+In both cases the original account keeps the universe. Room control gives no right to reopen a closed save. The default setting remains open.
 
-Check both outcomes using the [cooperative session](phase-1-game-design.md#cooperative-session). If the owner leaves the room open, the guest can hand over the recorder and the owner should see the result on reopening. If the owner ends the session first, the saved investigation should reflect only actions completed before closure.
+An explicit departure triggers the selected rule immediately. For an interrupted connection, distinguish [temporary transport loss](../domains/platform/multiplayer-session-and-lifecycle.md#gameplay-transport-loss-and-bounded-renegotiation) from the owner leaving the room. Apply the same setting once the server considers the owner gone.
 
-**Current question.** Should the owner choose between the two actions when leaving, or set the departure rule when opening the session?
+Check both settings using the [cooperative session](phase-1-game-design.md#cooperative-session). With Keep playing, the guest can hand over the recorder after the owner leaves and the owner should see the result on reopening. With Close with owner, only actions completed before closure should persist. Repeat each case with an unexpected disconnect and no exit prompt.
+
+**Current question.** With Close with owner selected, should an unexpected disconnect give the owner a short [reconnect window](../domains/platform/multiplayer-session-and-lifecycle.md#later-active-reconnect-upgrade) before the server saves and closes the room?
 
 ### Remaining architecture work
 
