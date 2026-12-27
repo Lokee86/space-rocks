@@ -70,6 +70,12 @@ Space Rocks is a multiplayer action RPG with simple arcade combat in space and o
 
 A pilot who has earned a pirate faction's trust joins a friend's game. That standing travels with the pilot. A contact could offer access to a job that the host could not obtain alone. Whether the crew takes it and how the local authorities respond are matters for play. The specific job remains illustrative.
 
+## Starting at a station
+
+A new character begins on foot at a station with basic personal equipment. The [starter ship and primary weapon](../domains/gameplay/inventory-and-hangar.md#starter-inventory) are ready at the dock. The player can explore the station, talk to NPCs or head straight to the ship and launch.
+
+The [existing player experience plan](../domains/gameplay/player-experience-systems.md) puts inventory, hangar and shop access in the pregame menu. Review which of those actions should also be available while docked. The menu layout remains open.
+
 ## Session design
 
 The recurring loop is to choose a goal, prepare a loadout, pursue the goal in space or on foot, then use what happened to decide what to do next. A new piece of gear can change how a character fights. A discovery or a change in the universe can give that character a new destination even when their equipment stays the same.
@@ -343,9 +349,9 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
 
-## Current question — starting location and equipment
+## Current question — travel between stations
 
-The [starter inventory plan](../domains/gameplay/inventory-and-hangar.md#starter-inventory) already provides a basic ship and primary weapon. Should a new character start at a station with basic on-foot gear and that ship docked, free to explore the station or launch immediately?
+Should players be able to take a passenger shuttle between stations, or should they pilot their own ship between destinations with a way to avoid combat?
 
 ## Remaining scope
 
@@ -353,7 +359,7 @@ Use the following checks to finish the high-level design. Specific examples are 
 
 | Area | Decision still needed |
 | --- | --- |
-| Starting out and travel | Walk through a new character's first session. Explain how a player who prefers interiors reaches another station without mandatory space combat. |
+| Travel | Explain how a player who prefers interiors reaches another station without mandatory space combat. |
 | Combat and recovery | Describe how fighting on foot feels and how players return to action after losing a ship or falling in an interior. |
 | Activities and economy | Decide how players obtain materials, what currency buys and whether gathering or trade warrants a dedicated activity beyond ordinary loot, merchants and crafting. |
 | Shared campaign choices | Define what one player can do to another or decide for the group, including hostile actions, conflicting faction loyalties and irreversible changes to shared objectives. |

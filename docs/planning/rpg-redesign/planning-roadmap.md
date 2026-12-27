@@ -111,6 +111,8 @@ Evaluate a Rust component alongside the Go simulation. Identify which capabiliti
 
 ## Phase 6 — Technical and platform realignment
 
+Review the existing menus against the [station start](phase-1-game-design.md#starting-at-a-station). Walk through selecting a character, creating or joining a compatible universe, arriving on foot and launching the starter ship. Identify any changes needed to pregame and docked access to inventory, hangar and shop functions. Check that players can still enter Arcade directly.
+
 Review networking, generated packet schemas, simulation budgets, Godot scene transitions, development tools, content creation, modding, authentication, hosting, packaging, deployment and verification. Compare a player-operated session with hosted infrastructure before fixing the distribution model.
 
 Check that [guests can join an open universe](phase-1-game-design.md#guest-access-at-launch) at launch without requiring a social system, Discord integration or permission to reopen the save independently.
