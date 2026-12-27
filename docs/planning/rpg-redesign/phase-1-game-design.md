@@ -323,9 +323,13 @@ The preferred design converts the character to Softcore once, permanently, wheth
 
 After the transition, ordinary Softcore rules cover matchmaking, penalties, trading and shared storage. The character can join Softcore players in Arcade, one-shot missions and narrative play. Whether they died or retired voluntarily, their new mode prevents them from returning to any Hardcore universe, including those their account owns.
 
-## Current question — guest access
+## Guest access at launch
 
-Should an owner be able to give selected friends permission to open and advance a universe while the owner is offline?
+At launch, the owner opens a saved universe and other players can join the active session. Giving selected friends permission to reopen and advance that universe while the owner is offline is a possible future feature. Managing those permissions could add substantial work on social features or external integrations.
+
+## Current question — first playable scope
+
+Would one short conflict be enough for the first playable build if players can solve it in an unexpected way, close the universe and return to see a lasting consequence?
 
 ## Remaining scope
 

@@ -109,6 +109,8 @@ Evaluate a Rust component alongside the Go simulation. Identify which capabiliti
 
 Review networking, generated packet schemas, simulation budgets, Godot scene transitions, development tools, content creation, modding, authentication, hosting, packaging, deployment and verification. Compare a player-operated session with hosted infrastructure before fixing the distribution model.
 
+Check that [guests can join an open universe](phase-1-game-design.md#guest-access-at-launch) at launch without requiring a social system, Discord integration or permission to reopen the save independently.
+
 **Output.** Revised technical plans and measurable checks for the selected release scope. Start with the [realtime protocol](../protocol/realtime-protocol-architecture.md), [runtime budgets](../domains/technical/runtime-performance-and-scale-budget.md) and [quality gates](../domains/technical/verification-and-quality-gates.md).
 
 ## Phase 7 — Development roadmap
