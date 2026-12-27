@@ -85,9 +85,9 @@ Review each candidate against the Phase 1 gameplay loop. Identify how the select
 | Universe | Systems, locations, factions, merchants, NPC populations, encounter generation and environment simulation |
 | Activities | Exploration, missions, contracts, gathering during ordinary play, trading, simple crafting, piracy and bounty hunting |
 
-Check [optional PvP](phase-1-game-design.md#optional-pvp) against [match rules](../domains/gameplay/modes-and-match-rules.md), [team relationships](../domains/gameplay/teams-and-team-rules.md#damage-relationships) and [damage eligibility](../domains/gameplay/damage-and-healing-rules.md). Verify that PvP starts off in a new campaign or configurable match. Preserve the rules of both Deathmatch modes.
+Check [optional PvP](phase-1-game-design.md#optional-pvp) against [match rules](../domains/gameplay/modes-and-match-rules.md), [team relationships](../domains/gameplay/teams-and-team-rules.md#damage-relationships) and [damage eligibility](../domains/gameplay/damage-and-healing-rules.md). Verify that new campaign universes and configurable matches default to Disabled and offer Flagged and Open. Preserve the rules of both Deathmatch modes.
 
-For the proposed flag system, test two opposing players with neither, either and both flagged. Only the last pair can damage one another, and only when the creator permits PvP. Check direct hits and area damage in space and on foot. The existing co-op rules put everyone on one team and block friendly fire. Decide how to represent consenting opponents in the campaign while preserving protection for teammates.
+Test two opponents with neither, one or both players flagged. Disabled must block all three combinations. Flagged permits damage only when both opt in. Open permits all three combinations. Check direct hits and area damage in space and on foot. The existing co-op rules put everyone on one team and block friendly fire. Define how the campaign identifies opponents while preserving protection for teammates.
 
 For exploration, trace one discovery from the first clue through investigation to its payoff. Use that example to evaluate navigation, search tools, hazards and rewards.
 
