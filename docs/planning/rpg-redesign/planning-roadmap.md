@@ -152,9 +152,11 @@ Repeat the solo test with **Leave** and a forced client exit. Verify that cancel
 
 Test **End session for everyone** with a Mediumcore guest under fire. Verify that the guest takes no further damage after shutdown and that reopening the save preserves earlier damage. Repeat with the guest already dead and their inventory still at the wreck.
 
-The proposed [cleanup rule](phase-1-game-design.md#player-storage-and-dropped-items) removes player drops when the universe empties. A guest who died just before shutdown could lose their chance to recover items. Only the owner can reopen a private universe at launch.
+### Session cleanup
 
-**Current question.** Should unrecovered Mediumcore items stay with the wreck or corpse when the session ends so the character can retrieve them on a later visit?
+Apply [cleanup](phase-1-game-design.md#player-storage-and-dropped-items) when the entire universe empties, including an owner shutdown. Despawn player corpses and wrecks from player deaths along with any unrecovered Mediumcore items. Verify that leaving one player in a distant interior prevents this cleanup. After everyone leaves, reopen the universe and check that the corpses, wrecks and lost items are all gone.
+
+**Current question.** When a character returns to a universe after leaving normally, should they resume at their last location in that universe or start at a station?
 
 ### Remaining architecture work
 
@@ -188,7 +190,7 @@ Test [Softcore participation penalties](phase-1-game-design.md#softcore-particip
 
 Test [piloted ship destruction](phase-1-game-design.md#death-penalties) in campaign play and one-shot missions. Verify that losing the ship and pilot together triggers the pilot's penalty once. If teammates finish the encounter, check that the pilot retains participation credit.
 
-Test [wreck recovery](phase-1-game-design.md#wreck-recovery) with a Mediumcore pilot carrying a spare weapon and freshly collected materials. Verify that each item assigned to the wreck can be recovered exactly once, equipped gear takes durability damage and stored items remain untouched. Abandon the wreck and verify that the pilot can still repair and use the same ship. Decide how long a wreck persists when the last player leaves the universe.
+Test [wreck recovery](phase-1-game-design.md#wreck-recovery) with a Mediumcore pilot carrying a spare weapon and freshly collected materials. Verify that each item assigned to the wreck can be recovered exactly once, equipped gear takes durability damage and stored items remain untouched. Recover one item and leave the rest. After [session cleanup](#session-cleanup), verify that the pilot keeps the recovered item, loses the rest of the drops and can still repair and use the same ship.
 
 Test a Softcore pilot and a Mediumcore pilot in the same Softcore universe. Both take durability damage and only the Mediumcore pilot drops carried items, regardless of who opened the universe. Verify direct trading, shared stash access for characters on the same account and exclusion from Hardcore universes and storage.
 
@@ -208,7 +210,7 @@ Trace one event into the internal world journal and two characters' personal jou
 
 ## Phase 4 — Gameplay systems
 
-Consider whether Softcore characters should have an optional reason to return to their corpse or wreck. The current [death penalty](phase-1-game-design.md#death-penalties) remains durability damage alone.
+Consider whether Softcore characters should have an optional reason to return to their corpse or wreck. If adopted, the player could recover what remains after [session cleanup](#session-cleanup) at their spawn point or directly in their inventory. An extra penalty for using that fallback is an open question. The current [death penalty](phase-1-game-design.md#death-penalties) remains durability damage alone.
 
 Review each candidate against the Phase 1 gameplay loop. Identify how the selected systems interact and which rules they share.
 

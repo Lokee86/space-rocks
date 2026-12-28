@@ -239,7 +239,7 @@ The player must still be able to reach repairs if a station has been destroyed o
 
 ## Wreck recovery
 
-Only Mediumcore characters drop inventory on death. After ship destruction, the pilot can recover the dropped items from the wreck. For now, “cargo” describes items carried aboard. This rule can work with a single carried inventory and does not require a separate cargo hold.
+Only Mediumcore characters drop inventory on death. Recover the dropped items from the ship's wreck in space or the character's corpse on foot. Any items still there when the [universe empties](#player-storage-and-dropped-items) are lost. For now, “cargo” describes items carried aboard. This rule can work with a single carried inventory and does not require a separate cargo hold.
 
 The [inventory and hangar plan](../domains/gameplay/inventory-and-hangar.md#hangarinventory-model) tracks everything a player owns, including spare ships. Wreck recovery concerns what the character was carrying on that trip. Keep the durability rules for equipped gear and the existing storage rules intact.
 
@@ -275,7 +275,9 @@ Give players generous storage from the start and let them unlock more space. A p
 
 Stored items persist when the universe empties. If players can leave equipment in a station locker in the future, the locker and its contents stay in that universe. A character retiring to Softcore takes their personal inventory with them and leaves any such deposits behind.
 
-The preferred rule is to remove any remaining items dropped by players when the last player leaves the entire universe. If a pilot drops a cannon and logs out while another player is still in a station elsewhere, that departure alone does not trigger cleanup. Uncollected encounter rewards and naturally occurring resources are separate questions.
+When the last player leaves the entire universe, remove remaining player drops, player corpses and wrecks from player deaths. This includes unrecovered Mediumcore inventory, even when the owner ends the session for everyone. Players keep their ships and equipped gear under the usual [death penalties](#death-penalties).
+
+If a pilot logs out while another player is still in a station elsewhere, that departure alone does not trigger cleanup. Uncollected encounter rewards, naturally occurring resources and wrecks created by world events are separate questions.
 
 ## Classless character builds
 
