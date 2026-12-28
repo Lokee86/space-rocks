@@ -117,6 +117,8 @@ Players can trade their finds freely within the same mode, sell them to merchant
 
 ## Exploration and travel
 
+Hyperlanes look like roads running through open space. They form part of the sector's terrain. Any pilot can see and follow a lane on first sight without discovering or unlocking it.
+
 Players fly across a sector to reach stations, outposts and other sites. Jump gates connect these zones. For example, a player following a lead from one station to another might launch, cross a gate and dock at the destination to interview a witness. The campaign can rely on that journey even when the entire investigation takes place on foot. Passenger shuttles remain optional as a design idea.
 
 The current preference is to keep exploration in support of the action RPG. A dedicated exploration career would expand the scope. A limited set of maps could give the narrative a defined geography while leaving room for discoveries within each map.

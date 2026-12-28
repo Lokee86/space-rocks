@@ -180,13 +180,15 @@ Test a pilot docked during a hostile takeover. Verify that the stored ship stays
 
 ### Sector discovery
 
-**Proposal under discussion.** Use hyperlanes as optional roads within a sector. Jump gates still connect sectors. A pilot following a lane gains speed and could get gentle steering assistance. The pilot can steer away at any point. Keep ships in the shared sector so a pilot can see traffic, investigate a signal or encounter a blockade.
+Hyperlanes are visible roads through space. Include them in the shared terrain when generating a sector. A pilot can follow a lane the first time they see it. No character needs a [discovery record](phase-1-game-design.md#discovery-records) for the lane or its segments. Jump gates still connect sectors.
 
-Separate directions from [map discovery](phase-1-game-design.md#discovery-records). For example, a beacon at the arrival gate points toward a refinery. Following the lane reveals the route as the pilot travels. The pilot sees freighters repeatedly veer off near a derelict beacon. Following one reveals a hidden depot beyond sensor range of the lane. Another pilot can still fly straight to the depot from open space.
+**Travel proposal.** A pilot following a lane gains speed and could get gentle steering assistance. The pilot can steer away at any point. Ships remain in the shared sector. For example, a pilot on the road to a refinery sees freighters repeatedly veer off near a derelict beacon. Following one reveals a hidden depot beyond sensor range of the lane.
+
+Check that two pilots with different map knowledge see the same lane when flying side by side. One can know about the depot while the other has yet to find it.
 
 Compare an ordinary sector with a larger one where the lane keeps the gate-to-refinery trip equally short. Check whether pilots have time to notice a clue, leave the lane and slow down to investigate. Test a lane crossing a [wrap boundary](../../systems-design/world/toroidal-wrap.md) and a direct shortcut across it. Compare [server tick cost](#simulation-and-client-loading) with traffic concentrated on one route and with pilots spread across the sector.
 
-**Current question.** On first entering a sector, should pilots see directions at nearby hyperlane entrances and uncover the routes as they fly, or see the entire public network on their map?
+**Current question.** Should the sector map show which stretches of space a character has explored, or just mark individual locations as the character discovers them?
 
 ### Remaining architecture work
 
