@@ -86,6 +86,8 @@ A pilot who has earned a pirate faction's trust joins a friend's game. That stan
 
 A new character begins on foot at a station with basic personal equipment. The [starter ship and primary weapon](../domains/gameplay/inventory-and-hangar.md#starter-inventory) are ready at the dock. The player can explore the station, talk to NPCs or head straight to the ship and launch.
 
+On a [return visit](planning-roadmap.md#returning-to-a-universe), the character starts at their own respawn point in that universe. A station serving as a character's respawn point can be called their home station. Recovery after a death in space or on foot remains a separate playtesting decision.
+
 The [existing player experience plan](../domains/gameplay/player-experience-systems.md) puts inventory, hangar and shop access in the pregame menu. Review which of those actions should also be available while docked. The menu layout remains open.
 
 ## Session design
