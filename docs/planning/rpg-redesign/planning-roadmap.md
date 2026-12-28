@@ -156,7 +156,13 @@ Test **End session for everyone** with a Mediumcore guest under fire. Verify tha
 
 Apply [cleanup](phase-1-game-design.md#player-storage-and-dropped-items) when the entire universe empties, including an owner shutdown. Despawn player corpses and wrecks from player deaths along with any unrecovered Mediumcore items. Verify that leaving one player in a distant interior prevents this cleanup. After everyone leaves, reopen the universe and check that the corpses, wrecks and lost items are all gone.
 
-**Current question.** When a character returns to a universe after leaving normally, should they resume at their last location in that universe or start at a station?
+### Returning to a universe
+
+After a normal departure, spawn the character again on their next visit. Choose a valid spawn from the current universe state. Do not save a logout position, sector or interior for each character in each universe. Re-entry carries no death penalty and preserves existing gear, damage, discoveries and journal entries.
+
+A reconnect to a character still active in the room resumes control of that character in place. Use the live simulation for this. Reconnecting cannot create a second ship, move a combatant to safety or undo a death.
+
+**Current question.** Should returning characters use the universe's starting station when available, or choose among accessible stations they have already discovered?
 
 ### Remaining architecture work
 
@@ -171,6 +177,8 @@ For exploration, distinguish a location existing in the universe from a characte
 **Output.** A server and client architecture plan showing who owns each transition, how a failed transfer recovers and which assumptions need a prototype.
 
 ## Phase 3 — Persistence and data ownership
+
+Check [return visits](#returning-to-a-universe) with a pilot who leaves one universe in flight and another on foot. Reopen both and verify that each visit uses a fresh spawn without storing a per-character logout location in either save. Keep the character's map and journal for each universe intact.
 
 Test [public universe expiry](#public-universe-dormancy-and-expiry) against a returning player and an old cleanup request. Confirm that cleanup skips a reactivated universe and a newer period of inactivity. Verify that expiry reclaims world data without deleting characters, shared stashes or private saves.
 
