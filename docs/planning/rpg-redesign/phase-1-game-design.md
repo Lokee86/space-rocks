@@ -57,6 +57,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | Destruction of a piloted ship counts as the pilot's death in campaign play and one-shot missions. | Apply the same character death rules as on foot, including retirement for Hardcore characters. |
 | [Docking](planning-roadmap.md#docking-and-station-destruction) stores the ship safely. | If the station is destroyed, characters still inside die and their stored ships survive. |
 | A station under attack sounds a station-wide alarm and displays its remaining health. | Players decide when to return to their ships and must launch in time to escape. |
+| A station that turns hostile while a pilot is inside still allows departure. | A pilot who reaches their ship can launch. Station defenses may open fire as soon as the ship is in space. |
 | A Hardcore universe remembers character deaths. | Those deaths remain part of its history across sessions. Softcore deaths generally leave no lasting narrative record. |
 | Characters have three death penalty tiers. | Softcore takes durability damage, Mediumcore adds recoverable inventory drops and Hardcore retires to Softcore. |
 | Softcore and Mediumcore characters keep their ships and equipped gear. | At zero durability, the player must repair the ship or item before using it again. |

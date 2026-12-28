@@ -114,6 +114,8 @@ Check an unvisited station before any player enters its sector. Apply an off-scr
 
 Once docking completes, store the ship at the station and remove it from active flight. Players still in the sector cannot target or damage the stored ship. The pilot now controls a character inside the station.
 
+If the station turns hostile while the pilot is inside, the pilot can still launch by reaching their ship before the station falls. Losing docking permission affects [respawning](#returning-to-a-universe) and future docking attempts. It cannot prevent departure. Once the ship enters space, station defenses and nearby enemies can attack immediately.
+
 When the station comes under attack, sound an alarm throughout the station and show everyone inside how much health it has left. Keep that indicator in sync with the station's actual health, including when no pilots are flying in the sector. Players who enter during the attack must receive the current warning and health reading.
 
 Players decide when to head back to their ships. To escape, they must reach the dock and launch before the station falls.
@@ -174,7 +176,11 @@ Test the loss of the last station with a pilot still flying. Verify that the pil
 
 Test two characters who share a home station. After a change of ownership, the station refuses docking to only one of them. Verify that only that character gets a new home, that restoring access leaves the new assignment intact and that neither character's home changes merely because they enter PvP.
 
-**Current question.** If a station turns hostile while a character is already inside, should they still be able to launch their ship if they reach the dock?
+Test a pilot docked during a hostile takeover. Verify that the stored ship stays safe until launch, the pilot can reach it and launch despite losing docking permission, and the ship becomes a valid target in space. A request to dock again must fail while the station denies access.
+
+### Sector discovery
+
+**Current question.** When a character first enters a sector, should their map already show public stations and ordinary jump gates, or should they have to locate those too?
 
 ### Remaining architecture work
 
