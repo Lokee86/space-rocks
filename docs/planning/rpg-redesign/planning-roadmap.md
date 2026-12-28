@@ -47,7 +47,7 @@ The owner of a private universe selects a departure rule when starting each mult
 
 The original account keeps the universe in both cases. The default departure setting remains undecided.
 
-**Leave** applies the selected rule immediately. **End session for everyone** is a separate action the universe owner retains under either setting. It saves the universe and closes the room even when Keep playing is selected.
+Outside combat, **Leave** applies the selected rule immediately. During combat, follow the [combat exit rules](#disconnects-during-combat) before closing a room because the owner or last player left. **End session for everyone** is a separate action the universe owner retains under either setting. It saves the universe and closes the room even when Keep playing is selected.
 
 On an unexpected disconnect, give the owner the [same reconnect timeout](../domains/platform/multiplayer-session-and-lifecycle.md#later-active-reconnect-upgrade) as every other player. A successful reconnect cancels the pending departure. If the timeout expires, apply the session's departure rule once. Tune the common duration during playtesting. Keep [temporary gameplay transport loss](../domains/platform/multiplayer-session-and-lifecycle.md#gameplay-transport-loss-and-bounded-renegotiation) separate from leaving the room.
 
@@ -138,13 +138,17 @@ Test each action with a pilot fighting both NPCs and another player. During PvP,
 
 Apply this rule only to activities that [active Hardcore characters can enter](phase-1-game-design.md#hardcore-retirement). It covers all characters in campaign play and one-shot missions. Arcade keeps its own disconnect rules.
 
-A disconnect during PvE, PvP or both leaves the player's ship or on-foot character in the fight and vulnerable. While the player is disconnected, keep that vulnerability until their last active engagement ends or the [shared reconnect timeout](#universe-session-lifetime) expires, whichever comes first. A disconnect alone does not count as disengagement.
+When a player chooses **Leave** during combat, warn them that their character can still take damage and die after they leave. Show the applicable death penalty, including retirement for Hardcore characters. Let the player cancel or leave immediately. Combat continues while the warning is open.
+
+Confirming **Leave**, force closing the game and losing the connection have the same combat consequences. During PvE, PvP or both, the ship or on-foot character stays vulnerable until their last active engagement ends or the [shared reconnect timeout](#universe-session-lifetime) expires, whichever comes first. Leaving alone does not count as disengagement.
 
 Keep the fight running even if the last connected player drops. A player who reconnects mid-fight resumes control with any damage sustained. If the character dies while disconnected, apply the usual [death penalty](phase-1-game-design.md#death-penalties) once, including [Hardcore retirement](phase-1-game-design.md#hardcore-retirement). Reconnecting cannot undo the death.
 
 Test a solo Hardcore pilot disconnecting under NPC fire and a character disconnecting on foot while fighting both NPCs and players. Verify that ending PvP alone leaves the character vulnerable to the remaining NPCs. Check a return before timeout, death before return and timeout during an ongoing fight.
 
-**Current question.** In campaign play and one-shot missions, should choosing Leave during combat keep the character vulnerable under the same rule as a disconnect?
+Repeat the solo test with **Leave** and a forced client exit. Verify that cancelling the warning keeps the player in control and that confirming it gives the same outcome as disconnecting at the same moment.
+
+**Current question.** If a private universe owner chooses **End session for everyone** during combat, should the server apply the same combat exit rule to everyone before saving and closing the room?
 
 ### Remaining architecture work
 
