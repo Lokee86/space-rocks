@@ -162,7 +162,9 @@ Each character's respawn point defaults to the starting station in that universe
 
 After a normal departure, return the character to their respawn point. Re-entry offers no choice of destination and carries no death penalty. Preserve existing gear, damage, discoveries and journal entries.
 
-Validate the destination against the current universe state. The starting station can be destroyed like any other station. If the intended destination is unavailable, only surviving eligible locations can serve as fallbacks. Do not save the character's logout position, sector or interior.
+Validate the destination against the current universe state. If the home station is destroyed, find the nearest surviving station that is friendly and accessible to that character. Measure from the destroyed station. Apply the same rule when the starting station was the character's default home. Do not save the character's logout position, sector or interior.
+
+Use the replacement for the next spawn and keep it as the character's new home in that universe. Rebuilding the original station does not reverse the change. The player can dock there and select **Set respawn point** again.
 
 If no valid spawn point remains, new arrivals, returning characters and characters awaiting respawn cannot spawn in that universe. Preserve the loss across saves. Do not create an emergency spawn or force a station to rebuild. Players still active can continue playing.
 
@@ -170,7 +172,7 @@ A reconnect to a character still active in the room resumes control of that char
 
 Test the loss of the last station with a pilot still flying. Verify that the pilot can keep flying and reconnect to the live ship. After a normal departure, reopen the save and verify that neither the returning pilot nor a new character can spawn there. A failed entry must leave the character available for another compatible universe.
 
-**Current question.** If a character's home station is destroyed but other eligible stations survive, which station should the character use on their next visit?
+**Current question.** If a home station survives but becomes hostile and denies docking, should the nearest accessible friendly station become the character's new home or serve as a temporary fallback?
 
 ### Remaining architecture work
 
@@ -186,7 +188,9 @@ For exploration, distinguish a location existing in the universe from a characte
 
 ## Phase 3 — Persistence and data ownership
 
-Check [return visits](#returning-to-a-universe) with a pilot who leaves one universe in flight and another on foot. Verify that each visit uses the pilot's respawn point in the correct universe. Repeat after one station is destroyed. Keep the character's map and journal for each universe intact.
+Check [return visits](#returning-to-a-universe) with a pilot who leaves one universe in flight and another on foot. Verify that each visit uses the pilot's respawn point in the correct universe. Keep the character's map and journal for each universe intact.
+
+Destroy the pilot's home in one universe. Place an inaccessible station closer than the nearest friendly station the pilot can use. Verify that the eligible station becomes home, survives a save and reload, and stays selected after the old station is rebuilt. Dock at the rebuilt station and explicitly set it as home again. Check that the other universe's selection never changes.
 
 When no override exists, check the starting station first under the [same eligibility rules](#returning-to-a-universe). A proposed storage option is a single optional station ID on the character's existing discovery record for that universe. Verify that docking elsewhere leaves the choice unchanged and that explicitly setting the starting station again clears the override. Leaving the game must never write a logout location.
 
