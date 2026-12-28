@@ -120,7 +120,7 @@ Players decide when to head back to their ships. To escape, they must reach the 
 
 If the station is destroyed, characters still inside die. Apply each character's [death penalty](phase-1-game-design.md#death-penalties) once. The stored ship survives. The pilot takes no additional penalty for ship loss.
 
-The preferred recovery option is to transfer the same ship to another accessible station. A retrieval fee is an option. If adopted, preserve a route back to flight for a player with no Orebits. Decide how to select a destination and handle a lack of friendly stations. A fallen Hardcore pilot [retires to Softcore](phase-1-game-design.md#hardcore-retirement) and must be able to recover the ship without re-entering the Hardcore universe.
+If another accessible station exists, the preferred recovery option is to transfer the same ship there. A retrieval fee is an option. If adopted, preserve a route back to flight for a player with no Orebits. If no destination remains, the character still owns the ship. A fallen Hardcore pilot [retires to Softcore](phase-1-game-design.md#hardcore-retirement) and must be able to recover the ship without re-entering the Hardcore universe.
 
 Check a station loss with one pilot docked and another still flying. Verify that the surviving sector simulation and the interior agree on who was inside when the station fell. Test a launch just before destruction and a repeated destruction notification. Account for each ship once and keep the destroyed interior unavailable as a respawn point.
 
@@ -162,11 +162,15 @@ Each character's respawn point defaults to the starting station in that universe
 
 After a normal departure, return the character to their respawn point. Re-entry offers no choice of destination and carries no death penalty. Preserve existing gear, damage, discoveries and journal entries.
 
-Check that the respawn point is still accessible. If it has been destroyed or is unavailable, use a valid fallback. The fallback selection rule remains open. Do not save the character's logout position, sector or interior.
+Validate the destination against the current universe state. The starting station can be destroyed like any other station. If the intended destination is unavailable, only surviving eligible locations can serve as fallbacks. Do not save the character's logout position, sector or interior.
+
+If no valid spawn point remains, new arrivals, returning characters and characters awaiting respawn cannot spawn in that universe. Preserve the loss across saves. Do not create an emergency spawn or force a station to rebuild. Players still active can continue playing.
 
 A reconnect to a character still active in the room resumes control of that character in place. Use the live simulation for this. Reconnecting cannot create a second ship, move a combatant to safety or undo a death.
 
-**Current question.** Should the starting station always be available as a fallback, or can it be destroyed like other stations?
+Test the loss of the last station with a pilot still flying. Verify that the pilot can keep flying and reconnect to the live ship. After a normal departure, reopen the save and verify that neither the returning pilot nor a new character can spawn there. A failed entry must leave the character available for another compatible universe.
+
+**Current question.** If a character's home station is destroyed but other eligible stations survive, which station should the character use on their next visit?
 
 ### Remaining architecture work
 
@@ -184,7 +188,7 @@ For exploration, distinguish a location existing in the universe from a characte
 
 Check [return visits](#returning-to-a-universe) with a pilot who leaves one universe in flight and another on foot. Verify that each visit uses the pilot's respawn point in the correct universe. Repeat after one station is destroyed. Keep the character's map and journal for each universe intact.
 
-Use the universe's starting station when no override exists. A proposed storage option is a single optional station ID on the character's existing discovery record for that universe. Verify that docking elsewhere leaves the choice unchanged and that explicitly setting the starting station again clears the override. Leaving the game must never write a logout location.
+When no override exists, check the starting station first under the [same eligibility rules](#returning-to-a-universe). A proposed storage option is a single optional station ID on the character's existing discovery record for that universe. Verify that docking elsewhere leaves the choice unchanged and that explicitly setting the starting station again clears the override. Leaving the game must never write a logout location.
 
 Test [public universe expiry](#public-universe-dormancy-and-expiry) against a returning player and an old cleanup request. Confirm that cleanup skips a reactivated universe and a newer period of inactivity. Verify that expiry reclaims world data without deleting characters, shared stashes or private saves.
 

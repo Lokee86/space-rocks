@@ -88,6 +88,8 @@ A new character begins on foot at a station with basic personal equipment. The [
 
 On a [return visit](planning-roadmap.md#returning-to-a-universe), the character appears at their personal respawn point. This defaults to the universe's starting station. While docked at an eligible station, the player can explicitly set it as their home station. Docking alone leaves the respawn point unchanged. Recovery after a death in space or on foot remains a separate playtesting decision.
 
+Every station can be destroyed, including the starting station. If a universe loses its last valid spawn point, surviving characters can keep playing. New arrivals and respawns require a valid destination. The game preserves the loss even if it makes the universe unplayable.
+
 The [existing player experience plan](../domains/gameplay/player-experience-systems.md) puts inventory, hangar and shop access in the pregame menu. Review which of those actions should also be available while docked. The menu layout remains open.
 
 ## Session design
@@ -231,13 +233,13 @@ The amount of durability damage remains open. Preserve credit for the encounter 
 
 In Softcore, ships, modules, weapons and personal equipment become unusable at zero durability. The character retains ownership. Repairing the same ship or item restores its use. Ship destruction counts as a death, but the pilot keeps the ship even if they never return to the wreck.
 
-A solo player with a broken ship, no spare and no money must be able to get flying again. The preferred way to cover the cost is the [existing ship repair credit proposal](../domains/gameplay/shop-commerce-and-economy.md#stack-caps-and-repair-credit). A ship repair can take the Orebits balance below zero. Ordinary purchases still require sufficient funds, and future earnings pay down the debt automatically.
+Where repairs are available, a solo player with a broken ship and no spare must be able to get flying again even without money. The preferred way to cover the cost is the [existing ship repair credit proposal](../domains/gameplay/shop-commerce-and-economy.md#stack-caps-and-repair-credit). A ship repair can take the Orebits balance below zero. Ordinary purchases still require sufficient funds, and future earnings pay down the debt automatically.
 
 ## Softcore recovery in space
 
 One option is to return the pilot and damaged ship to a station with repairs. During playtesting, compare the last station where the pilot docked, the nearest friendly repair station and the pilot's [home station](#starting-at-a-station).
 
-The player must still be able to reach repairs if a station has been destroyed or become hostile. The recovery method remains open.
+If the intended station has been destroyed or become hostile, use another eligible repair station if one exists. A universe can lose all its repair stations.
 
 ## Wreck recovery
 
@@ -249,7 +251,7 @@ Decide during playtesting which carried items are eligible and how much inventor
 
 ## Softcore recovery on foot
 
-For a death on foot, try respawning the character at the current map's entry point if that location still exists. For example, a character who falls inside an outpost could return at the entrance and make their way back to the group. If the station itself was destroyed, the character needs a surviving destination. One option to test is respawning at the station receiving the stored ship. Recovery locations need playtesting.
+For a death on foot, try respawning the character at the current map's entry point if that location still exists. For example, a character who falls inside an outpost could return at the entrance and make their way back to the group. If the station itself was destroyed, one option to test is respawning at the station receiving the stored ship. If no valid destination survives, the character cannot respawn there. Recovery locations need playtesting.
 
 Respawn location is separate from [encounter reset rules](#death-and-narrative-memory). Returning to the entrance does not reset a fight while teammates remain engaged.
 
