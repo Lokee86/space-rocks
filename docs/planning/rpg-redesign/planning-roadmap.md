@@ -162,9 +162,9 @@ Each character's respawn point defaults to the starting station in that universe
 
 After a normal departure, return the character to their respawn point. Re-entry offers no choice of destination and carries no death penalty. Preserve existing gear, damage, discoveries and journal entries.
 
-Validate the destination against the current universe state. If the home station is destroyed, find the nearest surviving station that is friendly and accessible to that character. Measure from the destroyed station. Apply the same rule when the starting station was the character's default home. Do not save the character's logout position, sector or interior.
+Check the station's current docking permission for the character before spawning them there. A change in faction standing or station ownership can cause a station to deny docking. The [temporary PvP restriction](#jumping-and-docking-during-combat) on a pilot's actions leaves their home assignment intact.
 
-Use the replacement for the next spawn and keep it as the character's new home in that universe. Rebuilding the original station does not reverse the change. The player can dock there and select **Set respawn point** again.
+If the home station is destroyed or refuses docking, find the nearest accessible friendly station to the former home. Apply the same rule to the default starting station. Use the replacement for the next spawn and keep it as the character's new home in that universe. If the old station is rebuilt or restores access, the player must dock there and select **Set respawn point** to switch back.
 
 If no valid spawn point remains, new arrivals, returning characters and characters awaiting respawn cannot spawn in that universe. Preserve the loss across saves. Do not create an emergency spawn or force a station to rebuild. Players still active can continue playing.
 
@@ -172,7 +172,9 @@ A reconnect to a character still active in the room resumes control of that char
 
 Test the loss of the last station with a pilot still flying. Verify that the pilot can keep flying and reconnect to the live ship. After a normal departure, reopen the save and verify that neither the returning pilot nor a new character can spawn there. A failed entry must leave the character available for another compatible universe.
 
-**Current question.** If a home station survives but becomes hostile and denies docking, should the nearest accessible friendly station become the character's new home or serve as a temporary fallback?
+Test two characters who share a home station. After a change of ownership, the station refuses docking to only one of them. Verify that only that character gets a new home, that restoring access leaves the new assignment intact and that neither character's home changes merely because they enter PvP.
+
+**Current question.** If a station turns hostile while a character is already inside, should they still be able to launch their ship if they reach the dock?
 
 ### Remaining architecture work
 

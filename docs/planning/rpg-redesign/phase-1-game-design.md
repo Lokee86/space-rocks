@@ -88,7 +88,7 @@ A new character begins on foot at a station with basic personal equipment. The [
 
 On a [return visit](planning-roadmap.md#returning-to-a-universe), the character appears at their personal respawn point. This defaults to the universe's starting station. While docked at an eligible station, the player can explicitly set it as their home station. Docking alone leaves the respawn point unchanged. Recovery after a death in space or on foot remains a separate playtesting decision.
 
-Every station can be destroyed, including the starting station. If a character loses their home station, the nearest accessible friendly station to the destroyed one becomes their new respawn point. If the original station is rebuilt, the player can dock there and set it as home again.
+Every station can be destroyed, including the starting station. A station that refuses a character permission to dock cannot serve as their respawn point. If the home station is destroyed or denies docking, the nearest accessible friendly station to the former home becomes the character's new respawn point. If the old station is rebuilt or restores access, the player can dock there and set it as home again.
 
 If a universe loses its last valid spawn point, surviving characters can keep playing. New arrivals and respawns require a valid destination. The game preserves the loss even if it makes the universe unplayable.
 
