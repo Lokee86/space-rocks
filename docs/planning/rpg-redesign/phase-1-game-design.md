@@ -67,7 +67,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | Jump gates connect sectors. | A sector is a space map where players pilot their ships. Gates let pilots cross long distances without crowding destinations together or requiring long stretches of empty travel. |
 | Players leave their ships to enter interiors. | An interior is an on-foot map, such as a station or a planetary outpost. |
 | Both map types use toroidal geometry. | Pilots can fly across a sector boundary and emerge on the opposite side. Interior layouts conceal the wrap so the space feels bounded. |
-| Universe generation combines authored story nodes with procedural variation. | The narrative can rely on key places or connections when a universe begins. Other details can vary between universes. |
+| [Generate the full starting universe](planning-roadmap.md#universe-generation) using authored story nodes and procedural variation. | Every initial map exists before the first visit. Players discover it through play, and later events can add new content. |
 | Each account owns its characters and universes independently. | Players select a character and a compatible universe separately. A character's death or retirement leaves the account's universes intact. |
 | The universe is the shared instance. | Every location has one history within that universe. Players and parties never get private copies of a location. |
 | Every active player can make lasting campaign decisions. | A guest can resolve a shared objective or the central conflict without the owner's approval. |

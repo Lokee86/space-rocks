@@ -88,9 +88,17 @@ Set a provisional retention period for live testing. Track how long players take
 
 ### Universe generation
 
-Phase 1 calls for [authored story locations and procedural variation](phase-1-game-design.md#exploration-and-travel). A location can exist in the story and change through off-screen events before anyone visits it.
+Generate the entire starting universe before play begins. Combine [authored story locations and procedural variation](phase-1-game-design.md#exploration-and-travel) to establish every initial sector, gate, interior, map layout, population and campaign fact required at the start. Save the result so the order in which players visit locations cannot change what was initially there.
 
-**Current question.** Should creation establish the sector network, jump gates, major locations and campaign facts up front, with local map details generated as needed, or should it generate every map in full from the start?
+Generate new content when events call for it. For example, a station and its surrounding asteroid field exist from creation. If a freighter is destroyed there later, create the wreck at that point. A pilot visiting for the first time finds the original field with the new wreck.
+
+### Simulation and client loading
+
+Run detailed simulation where needed. Elsewhere, [off-screen events](phase-1-game-design.md#a-changing-universe) can update the saved state without running every ship and projectile. Clients load and render the locations they need. Entering a sector reveals its current state to the player under the [discovery rules](phase-1-game-design.md#discovery-records).
+
+Check an unvisited station before any player enters its sector. Apply an off-screen change, save, reopen and visit. Verify that the original layout and the change both survive. Measure initial creation time and save size for representative universes.
+
+**Current question.** When a pilot docks and enters a station, should the station store the ship safely or should it remain a target in the sector?
 
 ### Remaining architecture work
 
