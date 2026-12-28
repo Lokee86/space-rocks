@@ -96,6 +96,10 @@ Generate new content when events call for it. For example, a station and its sur
 
 Run detailed simulation where needed. Elsewhere, [off-screen events](phase-1-game-design.md#a-changing-universe) can update the saved state without running every ship and projectile. Clients load and render the locations they need. Entering a sector reveals its current state to the player under the [discovery rules](phase-1-game-design.md#discovery-records).
 
+While at least one player is flying in a sector, default to one full simulation of its exterior, including distant battles. For typical sectors, deciding which encounters to simulate and switching them between live and abstract states could cost more than running the whole sector.
+
+Monitor [server tick duration and slow ticks](../domains/technical/runtime-performance-and-scale-budget.md) as sector size, active entity counts and the number of simultaneously occupied sectors grow. If large sectors become expensive, compare the same encounters under full and selective simulation. Include the cost of tracking what can affect each pilot and switching encounters between states. Use those measurements to decide whether selective simulation is worthwhile.
+
 An occupied interior runs independently of the surrounding sector. If nobody is flying there, keep the exterior abstract until an event can directly affect an occupied location. Then simulate only the parts of that event needed to resolve its effects. Unrelated activity stays abstract.
 
 For example, an attack on an occupied station might need live attackers, station defenses and incoming fire. Players inside receive the alarm and station health without loading the exterior. Run the attack once for everyone. Suspend any abstract resolution of that fight while live combat controls its outcome.
@@ -120,9 +124,9 @@ Check a station loss with one pilot docked and another still flying. Verify that
 
 Test an attack with all players inside. Verify that the alarm starts while players can still act and that they see the station losing health. Have one pilot launch to defend it. The battle must continue from the same state, with no reset or duplicate damage. The remaining players should see the effect of the defense on station health.
 
-Repeat that test with more ships elsewhere in the sector and players in other interiors. Measure server time spent on the attack and check that unrelated ships stay out of live combat simulation.
+Repeat that test with more ships elsewhere in the sector and players in other interiors. Before launch, check that unrelated ships stay out of live simulation. Verify that the first launch brings the whole exterior into live simulation and the last pilot docking returns it to partial simulation if the station is still under attack.
 
-**Current question.** When a pilot is flying in a sector, should a distant battle stay abstract until it can affect the pilot or the pilot can intervene?
+**Current question.** If a pilot flees through a jump gate, can hostile NPC ships follow them into the next sector?
 
 ### Remaining architecture work
 
