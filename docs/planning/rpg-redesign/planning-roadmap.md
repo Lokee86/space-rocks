@@ -126,15 +126,15 @@ Test an attack with all players inside. Verify that the alarm starts while playe
 
 Repeat that test with more ships elsewhere in the sector and players in other interiors. Before launch, check that unrelated ships stay out of live simulation. Verify that the first launch brings the whole exterior into live simulation and the last pilot docking returns it to partial simulation if the station is still under attack.
 
-### Jump gates and combat
+### Jumping and docking during combat
 
 NPC pursuit ends when the pilot jumps. Pursuers stay in the original sector. If another player is still fighting them there, that fight continues.
 
-The proposed rule is to block a jump while the pilot is actively fighting another player. Being [flagged for PvP](phase-1-game-design.md#optional-pvp) or fighting NPCs alone would leave the gate available. Check the pilot's [current engagement](phase-1-game-design.md#encounter-participation) when the server approves the jump. Phase 4 will define when that engagement starts and ends.
+Jumping and docking use the same combat check. When the server approves either action, check the pilot's [current engagement](phase-1-game-design.md#encounter-participation). Active combat with another player blocks both actions. Being [flagged for PvP](phase-1-game-design.md#optional-pvp) or fighting NPCs alone blocks neither. Phase 4 will define when engagement starts and ends.
 
-Test a pilot fighting both NPCs and another player. Under the proposal, reject the jump during PvP and allow it once the pilot disengages from the other player, even if NPCs are still firing. Verify that no pursuer transfers with the pilot.
+Test each action with a pilot fighting both NPCs and another player. During PvP, reject the request and keep the ship in flight and targetable. After the pilot disengages from PvP, allow the action even if NPCs are still firing. Verify that NPCs stay behind on a jump and that the ship becomes untargetable only once docking completes.
 
-**Current question.** Should active PvP also prevent docking, given that a docked ship immediately becomes untargetable?
+**Current question.** If a pilot disconnects during PvP in a campaign universe, should their ship remain vulnerable until combat ends or the reconnect timeout expires, whichever comes first?
 
 ### Remaining architecture work
 
