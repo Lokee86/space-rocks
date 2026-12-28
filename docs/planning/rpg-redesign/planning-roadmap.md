@@ -180,7 +180,13 @@ Test a pilot docked during a hostile takeover. Verify that the stored ship stays
 
 ### Sector discovery
 
-**Current question.** When a character first enters a sector, should their map already show public stations and ordinary jump gates, or should they have to locate those too?
+**Proposal under discussion.** Use hyperlanes as optional roads within a sector. Jump gates still connect sectors. A pilot following a lane gains speed and could get gentle steering assistance. The pilot can steer away at any point. Keep ships in the shared sector so a pilot can see traffic, investigate a signal or encounter a blockade.
+
+Separate directions from [map discovery](phase-1-game-design.md#discovery-records). For example, a beacon at the arrival gate points toward a refinery. Following the lane reveals the route as the pilot travels. The pilot sees freighters repeatedly veer off near a derelict beacon. Following one reveals a hidden depot beyond sensor range of the lane. Another pilot can still fly straight to the depot from open space.
+
+Compare an ordinary sector with a larger one where the lane keeps the gate-to-refinery trip equally short. Check whether pilots have time to notice a clue, leave the lane and slow down to investigate. Test a lane crossing a [wrap boundary](../../systems-design/world/toroidal-wrap.md) and a direct shortcut across it. Compare [server tick cost](#simulation-and-client-loading) with traffic concentrated on one route and with pilots spread across the sector.
+
+**Current question.** On first entering a sector, should pilots see directions at nearby hyperlane entrances and uncover the routes as they fly, or see the entire public network on their map?
 
 ### Remaining architecture work
 
