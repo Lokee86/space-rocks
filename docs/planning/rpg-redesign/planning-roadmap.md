@@ -70,6 +70,12 @@ In an active private room, the universe owner can [kick or ban](../domains/platf
 
 Test all four combinations through [room discovery](../domains/platform/matchmaking-and-room-discovery.md#rpg-room-access). Check that changing who joins first, disconnecting and reconnecting never promote a guest. Closed access still allows authorized joins while the room is running. The lifecycle state `Closed` means the session has ended.
 
+### Public universe creation
+
+Any player can create a fresh Public universe with Open or Closed access. The creator gets no owner permissions. Apply a cooldown between successful creations and tune its duration during live testing.
+
+The proposed scope is one cooldown per account across all characters. While it runs, the player can still join an active room or resume a dormant Public universe. Neither action creates a fresh universe or restarts the cooldown. A failed creation attempt should leave the timer unchanged.
+
 ### Public universe dormancy and expiry
 
 When the last player leaves a Public universe, save its state, end the room and stop the live simulation. Keep the save available for a limited period of inactivity. This applies to both Open and Closed access. A Private universe stays outside this expiry rule even when its room is Open.
@@ -80,7 +86,11 @@ Measure inactivity in real time, independently of the paused universe clock. Bro
 
 Set a provisional retention period for live testing. Track how long players take to return, how many saves remain dormant and how much space those saves use. Use those observations to tune the period. Expiry limits the accumulation of abandoned saves but does not impose a fixed storage ceiling.
 
-**Current question.** Should any player be able to create a new Public universe, or should the server provide a pool of Public universes that grows with demand?
+### Universe generation
+
+Phase 1 calls for [authored story locations and procedural variation](phase-1-game-design.md#exploration-and-travel). A location can exist in the story and change through off-screen events before anyone visits it.
+
+**Current question.** Should creation establish the sector network, jump gates, major locations and campaign facts up front, with local map details generated as needed, or should it generate every map in full from the start?
 
 ### Remaining architecture work
 

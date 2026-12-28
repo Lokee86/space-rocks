@@ -215,6 +215,8 @@ An eligible player can join a Private, Open room through the browser. A Public, 
 
 Treat a [dormant Public universe](../../rpg-redesign/planning-roadmap.md#public-universe-dormancy-and-expiry) as a saved destination. Respect its access rules and check expiry before resuming it in a new room. A browser request alone must neither start a simulation nor renew the save. Remove expired destinations from discovery.
 
+Distinguish [creating a fresh Public universe](../../rpg-redesign/planning-roadmap.md#public-universe-creation) from starting a room for an existing save. Apply the creation cooldown only to the former. Test that a player on cooldown can still resume an eligible dormant universe without receiving owner permissions or extending the cooldown.
+
 ## Entry surfaces
 
 ### Direct room creation
