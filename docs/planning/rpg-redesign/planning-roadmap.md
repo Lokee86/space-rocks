@@ -180,15 +180,17 @@ Test a pilot docked during a hostile takeover. Verify that the stored ship stays
 
 ### Sector discovery
 
+Track explored area on each character's sector map in that universe. Reveal terrain as the pilot travels and retain it between visits. Apply this visibility rule only to the map. The live flight view shows the surroundings normally even when the map is blank.
+
 Hyperlanes are visible roads through space. Include them in the shared terrain when generating a sector. A pilot can follow a lane the first time they see it. No character needs a [discovery record](phase-1-game-design.md#discovery-records) for the lane or its segments. Jump gates still connect sectors.
 
 **Travel proposal.** A pilot following a lane gains speed and could get gentle steering assistance. The pilot can steer away at any point. Ships remain in the shared sector. For example, a pilot on the road to a refinery sees freighters repeatedly veer off near a derelict beacon. Following one reveals a hidden depot beyond sensor range of the lane.
 
-Check that two pilots with different map knowledge see the same lane when flying side by side. One can know about the depot while the other has yet to find it.
+Have one pilot chart a stretch of empty space across the sector boundary and return to a second pilot. Check that the first pilot's map shows the explored area wrapping onto the opposite edge and the second pilot's map still leaves it blank. When they fly side by side, both see the same nearby terrain and hyperlanes. Save and reopen the universe to check that each map retains its own coverage.
 
 Compare an ordinary sector with a larger one where the lane keeps the gate-to-refinery trip equally short. Check whether pilots have time to notice a clue, leave the lane and slow down to investigate. Test a lane crossing a [wrap boundary](../../systems-design/world/toroidal-wrap.md) and a direct shortcut across it. Compare [server tick cost](#simulation-and-client-loading) with traffic concentrated on one route and with pilots spread across the sector.
 
-**Current question.** Should the sector map show which stretches of space a character has explored, or just mark individual locations as the character discovers them?
+**Current question.** Should players be able to share explored areas of their sector maps as well as individual locations?
 
 ### Remaining architecture work
 
