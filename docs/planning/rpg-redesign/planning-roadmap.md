@@ -102,13 +102,19 @@ Check an unvisited station before any player enters its sector. Apply an off-scr
 
 Once docking completes, store the ship at the station and remove it from active flight. Players still in the sector cannot target or damage the stored ship. The pilot now controls a character inside the station.
 
+When the station comes under attack, sound an alarm throughout the station and show everyone inside how much health it has left. Keep that indicator in sync with the station's actual health, including when no pilots are flying in the sector. Players who enter during the attack must receive the current warning and health reading.
+
+Players decide when to head back to their ships. To escape, they must reach the dock and launch before the station falls.
+
 If the station is destroyed, characters still inside die. Apply each character's [death penalty](phase-1-game-design.md#death-penalties) once. The stored ship survives. The pilot takes no additional penalty for ship loss.
 
 The preferred recovery option is to transfer the same ship to another accessible station. A retrieval fee is an option. If adopted, preserve a route back to flight for a player with no Orebits. Decide how to select a destination and handle a lack of friendly stations. A fallen Hardcore pilot [retires to Softcore](phase-1-game-design.md#hardcore-retirement) and must be able to recover the ship without re-entering the Hardcore universe.
 
 Check a station loss with one pilot docked and another still flying. Verify that the surviving sector simulation and the interior agree on who was inside when the station fell. Test a launch just before destruction and a repeated destruction notification. Account for each ship once and keep the destroyed interior unavailable as a respawn point.
 
-**Current question.** Should players inside a station under attack get a warning and a chance to launch before it is destroyed?
+Test an attack with all players inside. Verify that the alarm starts while players can still act and that they see the station losing health. Have one pilot launch to defend it. The battle must continue from the same state, with no reset or duplicate damage. The remaining players should see the effect of the defense on station health.
+
+**Current question.** When an occupied station comes under attack with no pilots outside, should the server run full combat in that sector immediately or track the attack abstractly until a pilot enters space?
 
 ### Remaining architecture work
 
