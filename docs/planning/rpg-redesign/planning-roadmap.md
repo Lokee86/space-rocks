@@ -134,7 +134,15 @@ Jumping and docking use the same combat check. When the server approves either a
 
 Test each action with a pilot fighting both NPCs and another player. During PvP, reject the request and keep the ship in flight and targetable. After the pilot disengages from PvP, allow the action even if NPCs are still firing. Verify that NPCs stay behind on a jump and that the ship becomes untargetable only once docking completes.
 
-**Current question.** If a pilot disconnects during PvP in a campaign universe, should their ship remain vulnerable until combat ends or the reconnect timeout expires, whichever comes first?
+### Disconnects during combat
+
+In campaign play and one-shot missions, a disconnect during PvE, PvP or both leaves the player's ship or on-foot character in the fight and vulnerable. While the player is disconnected, keep that vulnerability until their last active engagement ends or the [shared reconnect timeout](#universe-session-lifetime) expires, whichever comes first. A disconnect alone does not count as disengagement.
+
+Keep the fight running even if the last connected player drops. A player who reconnects mid-fight resumes control with any damage sustained. If the character dies while disconnected, apply the usual [death penalty](phase-1-game-design.md#death-penalties) once, including [Hardcore retirement](phase-1-game-design.md#hardcore-retirement). Reconnecting cannot undo the death.
+
+Test a solo Hardcore pilot disconnecting under NPC fire and a character disconnecting on foot while fighting both NPCs and players. Verify that ending PvP alone leaves the character vulnerable to the remaining NPCs. Check a return before timeout, death before return and timeout during an ongoing fight.
+
+**Current question.** Should choosing Leave during combat keep the character vulnerable under the same rule as a disconnect?
 
 ### Remaining architecture work
 
