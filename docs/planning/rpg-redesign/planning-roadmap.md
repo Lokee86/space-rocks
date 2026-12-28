@@ -98,7 +98,17 @@ Run detailed simulation where needed. Elsewhere, [off-screen events](phase-1-gam
 
 Check an unvisited station before any player enters its sector. Apply an off-screen change, save, reopen and visit. Verify that the original layout and the change both survive. Measure initial creation time and save size for representative universes.
 
-**Current question.** When a pilot docks and enters a station, should the station store the ship safely or should it remain a target in the sector?
+### Docking and station destruction
+
+Once docking completes, store the ship at the station and remove it from active flight. Players still in the sector cannot target or damage the stored ship. The pilot now controls a character inside the station.
+
+If the station is destroyed, characters still inside die. Apply each character's [death penalty](phase-1-game-design.md#death-penalties) once. The stored ship survives. The pilot takes no additional penalty for ship loss.
+
+The preferred recovery option is to transfer the same ship to another accessible station. A retrieval fee is an option. If adopted, preserve a route back to flight for a player with no Orebits. Decide how to select a destination and handle a lack of friendly stations. A fallen Hardcore pilot [retires to Softcore](phase-1-game-design.md#hardcore-retirement) and must be able to recover the ship without re-entering the Hardcore universe.
+
+Check a station loss with one pilot docked and another still flying. Verify that the surviving sector simulation and the interior agree on who was inside when the station fell. Test a launch just before destruction and a repeated destruction notification. Account for each ship once and keep the destroyed interior unavailable as a respawn point.
+
+**Current question.** Should players inside a station under attack get a warning and a chance to launch before it is destroyed?
 
 ### Remaining architecture work
 

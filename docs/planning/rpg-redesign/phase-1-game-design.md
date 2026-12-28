@@ -55,6 +55,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | Any contribution that brings a character into combat in an encounter qualifies them for personal loot and experience from that encounter. | Players can help another crew without joining its party or meeting a minimum damage quota. |
 | Death preserves encounter credit. | A participant still gets their personal loot roll and experience if the group wins before they return. |
 | Destruction of a piloted ship counts as the pilot's death in campaign play and one-shot missions. | Apply the same character death rules as on foot, including retirement for Hardcore characters. |
+| [Docking](planning-roadmap.md#docking-and-station-destruction) stores the ship safely. | If the station is destroyed, characters still inside die and their stored ships survive. |
 | A Hardcore universe remembers character deaths. | Those deaths remain part of its history across sessions. Softcore deaths generally leave no lasting narrative record. |
 | Characters have three death penalty tiers. | Softcore takes durability damage, Mediumcore adds recoverable inventory drops and Hardcore retires to Softcore. |
 | Softcore and Mediumcore characters keep their ships and equipped gear. | At zero durability, the player must repair the ship or item before using it again. |
@@ -245,7 +246,7 @@ Decide during playtesting which carried items are eligible and how much inventor
 
 ## Softcore recovery on foot
 
-For a death on foot, try respawning the character at the current map's entry point. For example, a character who falls inside an outpost could return at the entrance and make their way back to the group. Keep station recovery as a candidate for ship losses in space. Both proposals need playtesting.
+For a death on foot, try respawning the character at the current map's entry point if that location still exists. For example, a character who falls inside an outpost could return at the entrance and make their way back to the group. If the station itself was destroyed, the character needs a surviving destination. One option to test is respawning at the station receiving the stored ship. Recovery locations need playtesting.
 
 Respawn location is separate from [encounter reset rules](#death-and-narrative-memory). Returning to the entrance does not reset a fight while teammates remain engaged.
 
