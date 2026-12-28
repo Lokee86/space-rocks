@@ -47,7 +47,9 @@ The owner of a private universe selects a departure rule when starting each mult
 
 The original account keeps the universe in both cases. The default departure setting remains undecided.
 
-Outside combat, **Leave** applies the selected rule immediately. During combat, follow the [combat exit rules](#disconnects-during-combat) before closing a room because the owner or last player left. **End session for everyone** is a separate action the universe owner retains under either setting. It saves the universe and closes the room even when Keep playing is selected.
+Outside combat, **Leave** applies the selected rule immediately. During combat, follow the [combat exit rules](#disconnects-during-combat) before closing a room because the owner or last player left.
+
+**End session for everyone** is a separate action the private universe owner retains under either setting. Immediately stop combat, save the current state and disconnect everyone, including the owner. Skip the countdown and the usual period of vulnerability after a disconnect. Preserve damage and deaths that already occurred.
 
 On an unexpected disconnect, give the owner the [same reconnect timeout](../domains/platform/multiplayer-session-and-lifecycle.md#later-active-reconnect-upgrade) as every other player. A successful reconnect cancels the pending departure. If the timeout expires, apply the session's departure rule once. Tune the common duration during playtesting. Keep [temporary gameplay transport loss](../domains/platform/multiplayer-session-and-lifecycle.md#gameplay-transport-loss-and-bounded-renegotiation) separate from leaving the room.
 
@@ -148,7 +150,11 @@ Test a solo Hardcore pilot disconnecting under NPC fire and a character disconne
 
 Repeat the solo test with **Leave** and a forced client exit. Verify that cancelling the warning keeps the player in control and that confirming it gives the same outcome as disconnecting at the same moment.
 
-**Current question.** If a private universe owner chooses **End session for everyone** during combat, should the server apply the same combat exit rule to everyone before saving and closing the room?
+Test **End session for everyone** with a Mediumcore guest under fire. Verify that the guest takes no further damage after shutdown and that reopening the save preserves earlier damage. Repeat with the guest already dead and their inventory still at the wreck.
+
+The proposed [cleanup rule](phase-1-game-design.md#player-storage-and-dropped-items) removes player drops when the universe empties. A guest who died just before shutdown could lose their chance to recover items. Only the owner can reopen a private universe at launch.
+
+**Current question.** Should unrecovered Mediumcore items stay with the wreck or corpse when the session ends so the character can retrieve them on a later visit?
 
 ### Remaining architecture work
 
@@ -201,6 +207,8 @@ Trace one event into the internal world journal and two characters' personal jou
 **Output.** A data ownership specification covering identities, authoritative writes, save timing and recovery examples.
 
 ## Phase 4 — Gameplay systems
+
+Consider whether Softcore characters should have an optional reason to return to their corpse or wreck. The current [death penalty](phase-1-game-design.md#death-penalties) remains durability damage alone.
 
 Review each candidate against the Phase 1 gameplay loop. Identify how the selected systems interact and which rules they share.
 
