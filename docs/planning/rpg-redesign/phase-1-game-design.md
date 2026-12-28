@@ -86,7 +86,7 @@ A pilot who has earned a pirate faction's trust joins a friend's game. That stan
 
 A new character begins on foot at a station with basic personal equipment. The [starter ship and primary weapon](../domains/gameplay/inventory-and-hangar.md#starter-inventory) are ready at the dock. The player can explore the station, talk to NPCs or head straight to the ship and launch.
 
-On a [return visit](planning-roadmap.md#returning-to-a-universe), the character starts at their own respawn point in that universe. A station serving as a character's respawn point can be called their home station. Recovery after a death in space or on foot remains a separate playtesting decision.
+On a [return visit](planning-roadmap.md#returning-to-a-universe), the character appears at their personal respawn point. This defaults to the universe's starting station. While docked at an eligible station, the player can explicitly set it as their home station. Docking alone leaves the respawn point unchanged. Recovery after a death in space or on foot remains a separate playtesting decision.
 
 The [existing player experience plan](../domains/gameplay/player-experience-systems.md) puts inventory, hangar and shop access in the pregame menu. Review which of those actions should also be available while docked. The menu layout remains open.
 
@@ -235,7 +235,7 @@ A solo player with a broken ship, no spare and no money must be able to get flyi
 
 ## Softcore recovery in space
 
-One option is to return the pilot and damaged ship to a station with repairs. During playtesting, compare the last station where the pilot docked, the nearest friendly repair station and a home station. If a home station works best, test whether players should be able to choose it.
+One option is to return the pilot and damaged ship to a station with repairs. During playtesting, compare the last station where the pilot docked, the nearest friendly repair station and the pilot's [home station](#starting-at-a-station).
 
 The player must still be able to reach repairs if a station has been destroyed or become hostile. The recovery method remains open.
 

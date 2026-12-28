@@ -158,13 +158,15 @@ Apply [cleanup](phase-1-game-design.md#player-storage-and-dropped-items) when th
 
 ### Returning to a universe
 
-After a normal departure, return the character to their own respawn point in that universe. A home station can serve as that point. Re-entry offers no choice of destination and carries no death penalty. Preserve existing gear, damage, discoveries and journal entries.
+Each character's respawn point defaults to the starting station in that universe. While docked at an eligible station, the player can select **Set respawn point** to make it their home station. Visiting another station leaves that choice intact.
+
+After a normal departure, return the character to their respawn point. Re-entry offers no choice of destination and carries no death penalty. Preserve existing gear, damage, discoveries and journal entries.
 
 Check that the respawn point is still accessible. If it has been destroyed or is unavailable, use a valid fallback. The fallback selection rule remains open. Do not save the character's logout position, sector or interior.
 
 A reconnect to a character still active in the room resumes control of that character in place. Use the live simulation for this. Reconnecting cannot create a second ship, move a combatant to safety or undo a death.
 
-**Current question.** Should players explicitly set their respawn point while docked, or should docking at an eligible station update it automatically?
+**Current question.** Should the starting station always be available as a fallback, or can it be destroyed like other stations?
 
 ### Remaining architecture work
 
@@ -182,7 +184,7 @@ For exploration, distinguish a location existing in the universe from a characte
 
 Check [return visits](#returning-to-a-universe) with a pilot who leaves one universe in flight and another on foot. Verify that each visit uses the pilot's respawn point in the correct universe. Repeat after one station is destroyed. Keep the character's map and journal for each universe intact.
 
-If a character can change their respawn point, consider storing just the station ID with their existing discovery record for that universe. Test whether the default can be derived without storing a selection. Leaving the game must never write a logout location.
+Use the universe's starting station when no override exists. A proposed storage option is a single optional station ID on the character's existing discovery record for that universe. Verify that docking elsewhere leaves the choice unchanged and that explicitly setting the starting station again clears the override. Leaving the game must never write a logout location.
 
 Test [public universe expiry](#public-universe-dormancy-and-expiry) against a returning player and an old cleanup request. Confirm that cleanup skips a reactivated universe and a newer period of inactivity. Verify that expiry reclaims world data without deleting characters, shared stashes or private saves.
 
