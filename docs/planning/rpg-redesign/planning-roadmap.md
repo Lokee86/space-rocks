@@ -290,11 +290,15 @@ Test entry and launch with the destination preloaded, then repeat with a require
 
 ### Off-screen player indicators
 
-Apply the [same-map rule](phase-1-game-design.md#off-screen-player-indicators) on the server when selecting [player locator records](../../services/game-server/networking/network-interest.md) for each recipient. In a non-PvP universe, unflagged players see one another across their current map, even outside the detailed update range. Suppress locators during arrival invisibility. An indicator alone reveals no terrain or discoveries.
+Apply the [same-map rule](phase-1-game-design.md#off-screen-player-indicators) on the server when selecting [player locator records](../../services/game-server/networking/network-interest.md) for each recipient. In a non-PvP universe, unflagged players see one another across their current map, even outside the detailed update range. When either player flags for PvP, stop sharing their locations through this universal rule. Suppress locators during arrival invisibility. An indicator alone reveals no terrain or discoveries.
 
 Use unflagged players in a non-PvP universe. Test two ungrouped pilots far apart in one sector, a player inside each of two stations there and a pilot in another sector. Only the first two see each other's indicators. Have one dock and verify that the old indicator clears and the pilot appears only to players in the same interior once visible. Repeat with party members and check that preloading a destination never exposes its occupants.
 
-**Current question.** In a non-PvP universe, should players who flag for PvP see distant indicators only for party members on the same map?
+### Late entry into one-shot missions
+
+The existing [participation rules](../domains/gameplay/participation-and-joining.md) distinguish new arrivals from players reconnecting to an existing slot. Campaign guests can enter a running universe. Standalone one-shot missions have their own start and end.
+
+**Current question.** Once a standalone one-shot mission starts, can new players join the run, or is the roster locked until it ends?
 
 ### Remaining architecture work
 

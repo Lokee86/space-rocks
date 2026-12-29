@@ -498,7 +498,7 @@ Choose one setting when creating a campaign universe or a match that supports op
 
 ## Off-screen player indicators
 
-In a non-PvP universe, unflagged players see indicators for one another on the same map, regardless of distance or party membership. Pilots in space see other pilots in that sector. Players inside a station see only players in that same interior. Each other interior is a separate map, even within the same sector.
+Universal indicators apply only when both players are unflagged in a non-PvP universe and share the same map. Distance and party membership do not matter. Pilots in space see other pilots in that sector. Players inside a station see only players in that same interior. Each other interior is a separate map, even within the same sector.
 
 [Player indicators](planning-roadmap.md#off-screen-player-indicators) never cross map boundaries, even for party members. Arrival invisibility also hides the indicator.
 
