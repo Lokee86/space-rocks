@@ -234,7 +234,13 @@ Use the [sector simulation rules](#simulation-and-client-loading) for each leg. 
 
 Test a convoy crossing three sectors with pilots in the first and last. Have one pilot enter the middle sector during transit, then leave. Verify that the surviving ships reach the final sector once, with no duplicate convoy or rerolled destination. Repeat without a model and with a convoy destroyed before arrival.
 
-**Current question.** Should ordinary convoy crews recur across trips, or should the game keep individual NPCs between trips only when a player interaction or story event gives them a continuing role?
+### NPC continuity
+
+Preserve a character's [relationship with a named NPC](phase-1-game-design.md#adaptive-narrative) after they interact. If that NPC returns, use their shared history and respect the existing [encounter reset rules](phase-1-game-design.md#death-and-narrative-memory). Routine traffic can use unnamed crews that appear once. Keeping a relationship requires neither a scheduled reunion nor continuous simulation of the NPC.
+
+Test two pilots with the same faction standing. Only one has met a named captain. Save and reopen the universe, then encounter the captain on a different route. Verify that the captain recognizes the pilot they met and has no personal history with the other. A different captain flying the original route inherits no relationship.
+
+**Current question.** Can a named NPC die permanently even if they play a central role in the campaign?
 
 ### Remaining architecture work
 

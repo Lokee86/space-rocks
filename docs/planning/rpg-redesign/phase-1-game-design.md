@@ -316,7 +316,9 @@ For example, a jump pack could grant a powered leap and a passive upgrade could 
 
 Give NPCs enough context to respond according to what they know and what they want. Use narration when the player needs context that the scene and the characters cannot readily convey. A choice can matter even if nobody immediately acknowledges it.
 
-For example, a pilot saves a merchant convoy and docks at its home station. The visit might pass without comment. Weeks later, the pilot needs a witness to a pirate attack. The freighter captain survived because of the rescue and saw who fired first. Whether she will testify could depend on who else she saw there.
+Once a character interacts with a named NPC, preserve their relationship across encounters and sessions. A passing freighter captain can remain unnamed and appear only once. Even a named captain may never cross the pilot's path again.
+
+For example, a pilot rescues a merchant convoy and speaks with its captain. Weeks later, the pilot needs a witness to a pirate attack. If they meet again, the captain remembers the pilot who helped her. Whether she will testify could still depend on who else she saw there.
 
 The player should be able to look back and understand how an unexpected turn grew out of earlier events. The engine can leave the connection for the player to make.
 
