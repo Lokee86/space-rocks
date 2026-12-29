@@ -264,17 +264,19 @@ Show the travelling pilot a loading screen while the destination sector loads. A
 
 **Proposed handoff.** After the server approves the jump under the [combat rules](#jumping-and-docking-during-combat), remove the ship from the origin sector and keep it in transit. Neither sector can target it in transit. When the destination sector is ready, place the same ship just outside the [paired gate's](#jump-gate-network) activation range with its existing damage, inventory and [arrival protection](#jump-gate-arrival-protection) already active.
 
-Test a slow load with observers at both gates. Verify that a rejected jump leaves the pilot in control at the origin, an approved jump produces one arrival, and an interrupted load or reconnect cannot duplicate the ship or strand it in transit. Define timeout and recovery behaviour for a failed transfer.
+If the server rejects a jump before departure, the pilot stays in control at the origin and gains no arrival protection. If the server cannot place the ship at the destination after departure, return the same ship just outside the original gate's activation range. Preserve its damage and inventory and grant full arrival protection on the return tick.
+
+Test with observers at both gates. Force destination initialization to fail, then deliver a late success notification and reconnect the pilot. Verify that only one ship exists at the original gate and that the timer has not restarted. Repeat with a successful arrival and a slow client. Once the ship has arrived, a client delay alone cannot send it back. The server timeout for a stalled transfer remains open.
 
 ### Jump gate arrival protection
 
-Start the timer in the same simulation tick that the ship enters the destination sector, even if the client still shows the loading screen. For roughly 60 seconds, other players and NPCs cannot see or target the ship, and it takes no damage. Rendering the first frame and returning control to the pilot have no effect on the timer. End both protections on expiry or immediately before the pilot's first movement or attack, whichever comes first. Tune the duration during playtesting.
+Start the timer on the simulation tick when the ship appears at either gate after transit, even if the client still shows the loading screen. For roughly 60 seconds, other players and NPCs cannot see or target the ship, and it takes no damage. Rendering the first frame and returning control to the pilot have no effect on the timer. End both protections on expiry or immediately before the pilot's first movement or attack, whichever comes first. Tune the duration during playtesting.
 
 Test a guarded gate with incoming fire on the arrival tick. Delay the first visible frame and player control by ten seconds. With a 60-second timer, verify that the ship was protected throughout the delay and has 50 seconds left. Check that stale input from the origin sector cannot break protection. Test movement and firing separately. Stopping again or reconnecting to the same ship must never restart the timer. Keep [station launches](#docking-and-station-destruction) under their existing rules.
 
 Keep the gap small enough that a brief movement toward the gate brings the ship back into range. That movement ends protection before the return jump. Use the same [shortest wrapped distance](../../systems-design/world/toroidal-wrap.md) for placement and activation. Test a gate beside a sector boundary. Verify that a stationary arrival cannot jump back even after protection expires, and that a short approach allows a return jump under the usual combat rules.
 
-**Current question.** If the server cannot place the ship in the destination sector after departure, should it return the ship to the original gate with arrival protection?
+**Current question.** Should characters entering an interior on foot receive the same arrival protection while the new map loads?
 
 ### Remaining architecture work
 

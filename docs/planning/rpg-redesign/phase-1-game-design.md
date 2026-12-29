@@ -132,6 +132,8 @@ During a [jump](planning-roadmap.md#travel-between-locations), the pilot sees a 
 
 The moment the ship loads into the destination sector, it becomes invisible to other players and NPCs and immune to damage for about a minute. This protects the pilot while the loading screen clears and the client renders the first frames. Moving or attacking ends both effects immediately.
 
+If the server cannot place the ship at the destination after departure, the same ship returns just outside the original gate's activation range with full arrival protection. It keeps the damage and inventory it had when it left.
+
 Start with a small [gate network](planning-roadmap.md#jump-gate-network). Keep only the geography the story depends on consistent across universes. Generate the remaining connections and gate locations when creating each universe. Every pairing then stays fixed for that universe.
 
 Every sector in the initial design can be reached through ordinary gates. Hidden gates are optional and, if included, provide shortcuts. Later expansions could also use a hidden gate as the sole entrance to an optional sector.
