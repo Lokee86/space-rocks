@@ -204,7 +204,9 @@ Track map knowledge by both character and universe because procedural generation
 
 A pilot who knows the way can lead another pilot to the hidden gate. The second pilot charts the route as they fly and discovers the gate when they reach it. The rest of the guide's map stays private. Both pilots encounter the same physical gate.
 
-If a station falls while a pilot is elsewhere, their map retains the last known information until they learn of the loss. If the faction rebuilds, the pilot normally has to find the station again. Above a standing threshold, the faction tells the character where it rebuilt and updates the station marker. The starting station and central faction stations always get updated markers when rebuilt, regardless of standing.
+Faction standing travels with the character. A faction can tell trusted pilots about selected stations they have yet to discover, such as major hubs. Each character still has to discover ordinary stations separately in each universe.
+
+If a known station falls while a pilot is elsewhere, their map retains the last known information until they learn of the loss. If the faction rebuilds, the pilot normally has to find the station again. Above a standing threshold, the faction sends updated coordinates for stations the character already knew in that universe. The starting station and central faction stations always get updated markers when rebuilt, regardless of standing.
 
 A reported location leaves the surrounding terrain unexplored. Knowing a station's location grants no docking rights and does not change the character's home station.
 

@@ -194,11 +194,15 @@ Test a guided visit to the depot. Joining the first pilot leaves the second pilo
 
 ### Station rediscovery
 
-Keep the actual station in the universe state and its [last known location](phase-1-game-design.md#discovery-records) on each character's map. When a faction rebuilds an ordinary station, use the character's standing with that faction to determine who receives the new coordinates. Tune the threshold during playtesting. Rebuilt starting stations and central faction stations bypass the standing check. These rules apply only if the station is rebuilt.
+Keep the actual station in the universe state and its [last known location](phase-1-game-design.md#discovery-records) on each character's map. High faction standing can reveal selected sites such as hubs before a character visits them. Resolve their locations from the current universe. Ordinary stations require discovery by that character in that universe.
+
+When a faction rebuilds an ordinary station, send the new coordinates only to characters who already discovered it in this universe and meet the standing threshold. Tune the threshold during playtesting. Rebuilt starting stations and central faction stations bypass the standing check.
+
+Take a trusted pilot who mapped a refinery in one universe into a second universe. Verify that the faction can reveal a designated hub at its local coordinates while the refinery stays unknown, even if it is rebuilt before the pilot finds it. Returning to the first universe should restore the pilot's original map.
 
 Test two pilots who mapped the same refinery before its destruction. Rebuild it elsewhere while both are away. Only the pilot above the threshold receives its new location. Verify that the other pilot can find it in person, that both retain previously explored terrain and that a report reveals no extra terrain. Repeat with the starting station and a central faction station. Both pilots should receive the new coordinates in each case.
 
-**Current question.** Should a faction also tell trusted characters about newly built stations they have never discovered, or only send updates for stations they already knew?
+**Current question.** Should jump gates be destructible even if losing the last route cuts a sector off from the rest of the universe?
 
 ### Remaining architecture work
 
