@@ -497,6 +497,12 @@ Choose one setting when creating a campaign universe or a match that supports op
 | Flagged | Only when the players are opponents and both have opted in. |
 | Open | Opposing players can damage each other regardless of their flags. |
 
+## Off-screen player indicators
+
+In a universe with PvP disabled, unflagged players can see indicators for everyone on the same map, regardless of distance or party membership. Pilots in space see other pilots in that sector. Players inside a station see only players in that same interior. Each other interior is a separate map, even within the same sector.
+
+[Player indicators](planning-roadmap.md#off-screen-player-indicators) never cross map boundaries, even for party members. Arrival invisibility also hides the indicator.
+
 ## Conflicting faction objectives
 
 Cooperation is the usual course of play. Different loyalties may occasionally put players at odds. If that happens, let the existing objective rules and narrator respond to what the players actually do. Keep the universe's PvP setting in force. There is no need for a system that assigns opposing missions to players.

@@ -288,7 +288,13 @@ Apply the same test in both directions. If the transfer requires a loading scree
 
 Test entry and launch with the destination preloaded, then repeat with a required loading screen. With a seamless swap, verify that nearby enemies can see and target the arrival immediately. With a loading screen, delay the first visible frame and verify that protection is already counting down. Use the server's transfer state to grant protection. A client displaying a loading overlay cannot grant or extend it.
 
-**Current question.** When players are far apart in the same sector, whose location should remain visible through off-screen indicators?
+### Off-screen player indicators
+
+Apply the [same-map rule](phase-1-game-design.md#off-screen-player-indicators) on the server when selecting [player locator records](../../services/game-server/networking/network-interest.md) for each recipient. In a PvP-disabled universe, unflagged players receive indicators for everyone visible on their current map, including distant players outside the detailed update range. Suppress locators during arrival invisibility. An indicator alone reveals no terrain or discoveries.
+
+Test two ungrouped pilots far apart in one sector, a player inside each of two stations there and a pilot in another sector. Only the first two see each other's indicators. Have one dock and verify that the old indicator clears and the pilot appears only to players in the same interior once visible. Repeat with party members and check that preloading a destination never exposes its occupants.
+
+**Current question.** In a universe with Flagged PvP, should unflagged players still see one another across the same map, or should distant indicators be limited to party members?
 
 ### Remaining architecture work
 
