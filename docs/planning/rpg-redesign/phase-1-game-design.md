@@ -128,7 +128,7 @@ For each story node, identify what the narrative needs to be true when a univers
 
 Jump gates are ancient technology. Their origins can be developed later. Even if every station in a sector is destroyed, its gates remain operational. Pilots can still fly through a sector where nobody can dock or respawn.
 
-During a [jump](planning-roadmap.md#travel-between-locations), the pilot sees a loading screen while the destination sector loads. A hyperspace animation is one possible treatment. The pilot resumes flight at the paired gate.
+During a [jump](planning-roadmap.md#travel-between-locations), the pilot sees a loading screen while the destination sector loads. A hyperspace animation is one possible treatment. The ship arrives just outside the paired gate's activation range. A short move back toward the gate puts it in range for a return jump.
 
 The moment the ship loads into the destination sector, it becomes invisible to other players and NPCs and immune to damage for about a minute. This protects the pilot while the loading screen clears and the client renders the first frames. Moving or attacking ends both effects immediately.
 

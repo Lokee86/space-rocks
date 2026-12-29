@@ -262,7 +262,7 @@ Routine events can resolve through the simulation alone. When a response calls f
 
 Show the travelling pilot a loading screen while the destination sector loads. A hyperspace animation is optional. Other players in the room continue playing.
 
-**Proposed handoff.** After the server approves the jump under the [combat rules](#jumping-and-docking-during-combat), remove the ship from the origin sector and keep it in transit. Neither sector can target it in transit. When the destination sector is ready, place the same ship at the [paired gate](#jump-gate-network) with its existing damage, inventory and [arrival protection](#jump-gate-arrival-protection) already active.
+**Proposed handoff.** After the server approves the jump under the [combat rules](#jumping-and-docking-during-combat), remove the ship from the origin sector and keep it in transit. Neither sector can target it in transit. When the destination sector is ready, place the same ship just outside the [paired gate's](#jump-gate-network) activation range with its existing damage, inventory and [arrival protection](#jump-gate-arrival-protection) already active.
 
 Test a slow load with observers at both gates. Verify that a rejected jump leaves the pilot in control at the origin, an approved jump produces one arrival, and an interrupted load or reconnect cannot duplicate the ship or strand it in transit. Define timeout and recovery behaviour for a failed transfer.
 
@@ -272,7 +272,9 @@ Start the timer in the same simulation tick that the ship enters the destination
 
 Test a guarded gate with incoming fire on the arrival tick. Delay the first visible frame and player control by ten seconds. With a 60-second timer, verify that the ship was protected throughout the delay and has 50 seconds left. Check that stale input from the origin sector cannot break protection. Test movement and firing separately. Stopping again or reconnecting to the same ship must never restart the timer. Keep [station launches](#docking-and-station-destruction) under their existing rules.
 
-**Current question.** If the pilot spots an ambush while still protected, can they jump straight back through the gate, or must they move into position first?
+Keep the gap small enough that a brief movement toward the gate brings the ship back into range. That movement ends protection before the return jump. Use the same [shortest wrapped distance](../../systems-design/world/toroidal-wrap.md) for placement and activation. Test a gate beside a sector boundary. Verify that a stationary arrival cannot jump back even after protection expires, and that a short approach allows a return jump under the usual combat rules.
+
+**Current question.** If the server cannot place the ship in the destination sector after departure, should it return the ship to the original gate with arrival protection?
 
 ### Remaining architecture work
 
