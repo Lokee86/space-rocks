@@ -192,7 +192,13 @@ Compare an ordinary sector with a larger one where the lane keeps the gate-to-re
 
 Test a guided visit to the depot. Joining the first pilot leaves the second pilot's map unchanged. Following the guide reveals the route and depot through normal exploration. Confirm that an unrelated site known only to the guide stays off the second pilot's map.
 
-**Current question.** If a previously mapped station is destroyed while a character is elsewhere, should their map update immediately or keep showing the station until they learn what happened?
+### Station rediscovery
+
+Keep the actual station in the universe state and its [last known location](phase-1-game-design.md#discovery-records) on each character's map. When a faction rebuilds an ordinary station, use the character's standing with that faction to determine who receives the new coordinates. Tune the threshold during playtesting. Rebuilt starting stations and central faction stations bypass the standing check. These rules apply only if the station is rebuilt.
+
+Test two pilots who mapped the same refinery before its destruction. Rebuild it elsewhere while both are away. Only the pilot above the threshold receives its new location. Verify that the other pilot can find it in person, that both retain previously explored terrain and that a report reveals no extra terrain. Repeat with the starting station and a central faction station. Both pilots should receive the new coordinates in each case.
+
+**Current question.** Should a faction also tell trusted characters about newly built stations they have never discovered, or only send updates for stations they already knew?
 
 ### Remaining architecture work
 

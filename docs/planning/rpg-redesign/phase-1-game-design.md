@@ -74,7 +74,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | Each account owns its characters and universes independently. | Players select a character and a compatible universe separately. A character's death or retirement leaves the account's universes intact. |
 | The universe is the shared instance. | Every location has one history within that universe. Players and parties never get private copies of a location. |
 | Every active player can make lasting campaign decisions. | A guest can resolve a shared objective or the central conflict without the owner's approval. |
-| Each character keeps a separate map for each universe. | Explored areas and discovered locations persist between visits. Players can guide each other to sites, but cannot transfer map data or individual discoveries. |
+| Each character keeps a separate map for each universe. | Explored areas and last known locations persist between visits. Players can guide each other to sites, but cannot transfer map data or individual discoveries. |
 | Keep an automatic personal journal and an internal world journal. | The personal journal links information to a mission once the character knows how it relates. Players cannot browse the world journal. |
 | A character retains faction membership, rank and standing. | A character who earned a faction's trust keeps that standing when visiting another universe. |
 | Faction standing is progression. | The narrative must be able to account for a visitor whose existing relationships change local opportunities or disrupt events. |
@@ -203,6 +203,10 @@ As a pilot travels, the sector map fills in the surrounding area, including stre
 Track map knowledge by both character and universe because procedural generation can change the geography. A pilot who finds a hidden gate in one universe remembers it on returning there. The same pilot starts a separate map in another universe. A second character on the same account also has an independent map.
 
 A pilot who knows the way can lead another pilot to the hidden gate. The second pilot charts the route as they fly and discovers the gate when they reach it. The rest of the guide's map stays private. Both pilots encounter the same physical gate.
+
+If a station falls while a pilot is elsewhere, their map retains the last known information until they learn of the loss. If the faction rebuilds, the pilot normally has to find the station again. Above a standing threshold, the faction tells the character where it rebuilt and updates the station marker. The starting station and central faction stations always get updated markers when rebuilt, regardless of standing.
+
+A reported location leaves the surrounding terrain unexplored. Knowing a station's location grants no docking rights and does not change the character's home station.
 
 ## Optional multiplayer encounters
 
