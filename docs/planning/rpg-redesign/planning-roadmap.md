@@ -298,11 +298,11 @@ Use unflagged players in a non-PvP universe. Test two ungrouped pilots far apart
 
 Lock the [one-shot mission roster](phase-1-game-design.md#standalone-one-shot-missions) when the server starts the run. Reject [new participants](../domains/gameplay/participation-and-joining.md) for the rest of that run, even if the mission started below capacity or a player drops out. Campaign guests can still enter a running universe.
 
-Use the [reconnect flow](../domains/platform/multiplayer-session-and-lifecycle.md#later-active-reconnect-upgrade) to restore the original player's control of the same character during the shared reconnect window. Apply the [combat disconnect rules](#disconnects-during-combat) throughout. A reconnect preserves damage, deaths and mission progress.
+During the shared reconnect window, use the [reconnect flow](../domains/platform/multiplayer-session-and-lifecycle.md#later-active-reconnect-upgrade) to restore control of the same character. After the timeout, keep the original roster for the rest of the run. Allow the original player to return with that character while the mission is still running and the character remains eligible. Apply the [combat disconnect rules](#disconnects-during-combat) as usual. Returning preserves damage, deaths and mission progress.
 
-Start a mission with two players and a spare slot. Disconnect one player while the other advances the objective. Reject a newcomer and a replacement character from the disconnected player's account. Reconnect the original player and verify that they resume with the current objective state and a single character. After the reconnect timeout, verify that a newcomer still cannot fill the slot.
+Start a mission with two players and a spare slot. Disconnect one player while the other advances the objective. Test a return before the timeout and again after it. In both cases, reject a newcomer and a substitute character from the original account. Verify that the eligible character returns once with the current objective state. Reject a return after the mission ends or after [Hardcore retirement](phase-1-game-design.md#hardcore-retirement).
 
-**Current question.** If the reconnect timeout expires while teammates are still playing, can the original character return later in the same run?
+**Current question.** If everyone disconnects from a one-shot mission and nobody returns before the last reconnect window expires, should the server end the run?
 
 ### Remaining architecture work
 

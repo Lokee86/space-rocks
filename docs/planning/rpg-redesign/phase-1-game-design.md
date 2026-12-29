@@ -463,7 +463,7 @@ Keep all four modes playable as the RPG develops. The [original development road
 
 ## Standalone one-shot missions
 
-The [roster locks when the mission starts](planning-roadmap.md#late-entry-into-one-shot-missions). A disconnected player can reconnect with the same character. No new players or substitute characters can join that run, even if there are empty slots.
+The [roster locks when the mission starts](planning-roadmap.md#late-entry-into-one-shot-missions). A disconnected player can return with their original character even after the reconnect timeout, as long as the mission is still running and the character remains eligible. No new players or substitute characters can join that run, even if there are empty slots.
 
 ## Shared progression
 
