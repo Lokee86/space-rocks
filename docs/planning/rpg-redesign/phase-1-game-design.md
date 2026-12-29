@@ -57,7 +57,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | Destruction of a piloted ship counts as the pilot's death in campaign play and one-shot missions. | Apply the same character death rules as on foot, including retirement for Hardcore characters. |
 | [Docking](planning-roadmap.md#docking-and-station-destruction) stores the ship safely. | If the station is destroyed, characters still inside die and their stored ships survive. |
 | A station under attack sounds a station-wide alarm and displays its remaining health. | Players decide when to return to their ships and must launch in time to escape. |
-| A station that turns hostile while a pilot is inside still allows departure. | A pilot who reaches their ship can launch. Station defenses may open fire as soon as the ship is in space. |
+| A station that turns hostile while a pilot is inside still allows departure. | A pilot who reaches their ship can launch. A seamless launch exposes the ship to station defenses immediately. |
 | A Hardcore universe remembers character deaths. | Those deaths remain part of its history across sessions. Softcore deaths generally leave no lasting narrative record. |
 | Named NPCs can die permanently in any universe. | Even a central campaign character stays dead. Later events and conversations must respect that death. |
 | Characters have three death penalty tiers. | Softcore takes durability damage, Mediumcore adds recoverable inventory drops and Hardcore retires to Softcore. |
@@ -134,7 +134,9 @@ The moment the ship loads into the destination sector, it becomes invisible to o
 
 If the server cannot place the ship at the destination after departure, the same ship returns just outside the original gate's activation range with full arrival protection. It keeps the damage and inventory it had when it left.
 
-For [interior entry](planning-roadmap.md#interior-entry), grant the same protection only when loading the destination requires a loading screen. A seamless level swap grants no invisibility or invulnerability.
+Apply the same rule in both directions [between space and interiors](planning-roadmap.md#interior-entry-and-station-launch). Grant arrival protection only when the transition requires a loading screen. A seamless entry or launch grants no invisibility or invulnerability.
+
+[Preload nearby areas](planning-roadmap.md#simulation-and-client-loading) when loading on demand would interrupt play. For example, approaching a station can prepare its interior, and approaching the dock from inside can prepare nearby space. Preloading leaves undiscovered locations off the character's map.
 
 Start with a small [gate network](planning-roadmap.md#jump-gate-network). Keep only the geography the story depends on consistent across universes. Generate the remaining connections and gate locations when creating each universe. Every pairing then stays fixed for that universe.
 
@@ -166,7 +168,7 @@ Merchant convoys, patrols and invasion fleets can [travel between sectors](plann
 
 Factions should be able to change an unoccupied sector while the players are elsewhere. For example, a station might come under attack, fall and eventually be rebuilt. This should work without running ship movement, collisions and combat in every sector. Destruction and recovery are desirable, but the rules for permanent losses, protected story nodes and replacement remain open.
 
-One option for [Phase 2](planning-roadmap.md#simulation-and-client-loading) is to schedule events on a shared universe clock. An off-screen battle could track the forces on each side, station damage and the next decision time. If the fight threatens an occupied station, simulate the threat from that state even while everyone is inside. The rest of the sector can stay abstract. Test that the scheduled outcome cannot also resolve the same fight and that leaving and returning cannot reset the battle.
+An off-screen battle could track the forces on each side, station damage and the next decision time. When a pilot approaches or the fight threatens an occupied station, simulate the threat from that state. The rest of the sector can stay abstract. Test that the scheduled outcome cannot also resolve the same fight and that leaving and returning cannot reset the battle.
 
 ## Universe time
 

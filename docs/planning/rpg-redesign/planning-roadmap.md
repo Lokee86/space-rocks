@@ -98,9 +98,15 @@ Generate new content when events call for it. For example, a station and its sur
 
 Run detailed simulation where needed. Elsewhere, [off-screen events](phase-1-game-design.md#a-changing-universe) can update the saved state without running every ship and projectile. Clients load and render the locations they need. Entering a sector reveals its current state to the player under the [discovery rules](phase-1-game-design.md#discovery-records).
 
-While at least one player is flying in a sector, default to one full simulation of its exterior, including distant battles. For typical sectors, deciding which encounters to simulate and switching them between live and abstract states could cost more than running the whole sector.
+Use proximity to decide what the client prepares and what the server simulates in detail. Keep the [initial universe generation](#universe-generation) rule. Crossing a loading boundary never generates a replacement location.
 
-Monitor [server tick duration and slow ticks](../domains/technical/runtime-performance-and-scale-budget.md) as sector size, active entity counts and the number of simultaneously occupied sectors grow. If large sectors become expensive, compare the same encounters under full and selective simulation. Include the cost of tracking what can affect each pilot and switching encounters between states. Use those measurements to decide whether selective simulation is worthwhile.
+**Client loading.** Stream nearby terrain, objects and presentation assets in chunks around the player. Where on-demand loading would cause a visible delay, preload beyond the visible area and prepare likely destinations such as the station interior on approach or the exterior near a launch dock. Allow more lead distance at hyperlane speeds. Keep assets ready a little beyond the load boundary to avoid repeatedly unloading them when the player turns around. Preloading alone grants no discoveries, starts no encounters and never counts as occupancy.
+
+**Server simulation proposal.** Run detailed simulation near active characters in space and on foot. Combine overlapping areas so a shared entity advances once per tick. Use server positions and [wrapped distances](../../systems-design/world/toroidal-wrap.md) to select nearby cells. Allow for fast projectiles, incoming threats and events that can affect occupied locations beyond the nominal radius. Keep vulnerable disconnected characters active under the [combat exit rules](#disconnects-during-combat). When an area falls outside every player's range and no active effect needs it, preserve persistent state and continue scheduled events abstractly.
+
+Evaluate the [spatial query grid](../../services/game-server/simulation/world/spatial-query-index.md) for finding nearby entities. Keep [network interest](../../services/game-server/networking/network-interest.md), client loading and server simulation distances independently tunable. A client dropping an object from view must never delete its persistent world state.
+
+Compare [server tick duration and slow ticks](../domains/technical/runtime-performance-and-scale-budget.md) against full-sector simulation, including the overhead of switching areas. Retain whole-map updates for small maps if cheaper. Test players converging, separating and crossing the wrap boundary at speed. Verify that a projectile crossing between active areas hits once and an approaching convoy retains its losses. Measure client frame stalls and memory with and without preloading before choosing distances and chunk sizes.
 
 An occupied interior runs independently of the surrounding sector. If nobody is flying there, keep the exterior abstract until an event can directly affect an occupied location. Then simulate only the parts of that event needed to resolve its effects. Unrelated activity stays abstract.
 
@@ -114,7 +120,7 @@ Check an unvisited station before any player enters its sector. Apply an off-scr
 
 Once docking completes, store the ship at the station and remove it from active flight. Players still in the sector cannot target or damage the stored ship. The pilot now controls a character inside the station.
 
-If the station turns hostile while the pilot is inside, the pilot can still launch by reaching their ship before the station falls. Losing docking permission affects [respawning](#returning-to-a-universe) and future docking attempts. It cannot prevent departure. Once the ship enters space, station defenses and nearby enemies can attack immediately.
+If the station turns hostile while the pilot is inside, the pilot can still launch by reaching their ship before the station falls. Losing docking permission affects [respawning](#returning-to-a-universe) and future docking attempts. It cannot prevent departure. Station defenses can attack immediately on a seamless launch. A [launch with a loading screen](#interior-entry-and-station-launch) grants the usual arrival protection.
 
 When the station comes under attack, sound an alarm throughout the station and show everyone inside how much health it has left. Keep that indicator in sync with the station's actual health, including when no pilots are flying in the sector. Players who enter during the attack must receive the current warning and health reading.
 
@@ -128,7 +134,7 @@ Check a station loss with one pilot docked and another still flying. Verify that
 
 Test an attack with all players inside. Verify that the alarm starts while players can still act and that they see the station losing health. Have one pilot launch to defend it. The battle must continue from the same state, with no reset or duplicate damage. The remaining players should see the effect of the defense on station health.
 
-Repeat that test with more ships elsewhere in the sector and players in other interiors. Before launch, check that unrelated ships stay out of live simulation. Verify that the first launch brings the whole exterior into live simulation and the last pilot docking returns it to partial simulation if the station is still under attack.
+Repeat with unrelated ships far away and players in other interiors. Verify that launching activates the area around the ship without requiring distant encounters to run in detail. The last pilot docking must leave the attack on the occupied station running.
 
 ### Jumping and docking during combat
 
@@ -176,7 +182,7 @@ Test the loss of the last station with a pilot still flying. Verify that the pil
 
 Test two characters who share a home station. After a change of ownership, the station refuses docking to only one of them. Verify that only that character gets a new home, that restoring access leaves the new assignment intact and that neither character's home changes merely because they enter PvP.
 
-Test a pilot docked during a hostile takeover. Verify that the stored ship stays safe until launch, the pilot can reach it and launch despite losing docking permission, and the ship becomes a valid target in space. A request to dock again must fail while the station denies access.
+Test a pilot docked during a hostile takeover. Verify that the stored ship stays safe until launch, the pilot can reach it and launch despite losing docking permission, and the ship becomes a valid target once any arrival protection ends. A request to dock again must fail while the station denies access.
 
 ### Sector discovery
 
@@ -230,7 +236,7 @@ Test a cleared dungeon with everyone back in space. Have one crew return before 
 
 Schedule independent trips along predefined routes through the universe's [gate network](#jump-gate-network). Routine traffic can run without a model or a simulated economy. For example, a schedule can allow a freighter to depart within a time window and randomly select one of several valid routes. The narrative model can also choose among valid options when the story calls for it. A scheduled crossing never extends pursuit of a player through a gate.
 
-Use the [sector simulation rules](#simulation-and-client-loading) for each leg. Track progress abstractly in empty space and simulate the convoy in flight where players are flying. Carry the same trip forward when the simulation changes. Preserve the chosen route, damage and losses. Resolve arrival once and cancel any pending delivery if the entire convoy is destroyed.
+Use the [sector simulation rules](#simulation-and-client-loading) for each leg. Track distant progress abstractly and simulate the convoy in flight as it approaches players. Carry the same trip forward when the simulation changes. Preserve the chosen route, damage and losses. Resolve arrival once and cancel any pending delivery if the entire convoy is destroyed.
 
 Test a convoy crossing three sectors with pilots in the first and last. Have one pilot enter the middle sector during transit, then leave. Verify that the surviving ships reach the final sector once, with no duplicate convoy or rerolled destination. Repeat without a model and with a convoy destroyed before arrival.
 
@@ -276,13 +282,13 @@ Test a guarded gate with incoming fire on the arrival tick. Delay the first visi
 
 Keep the gap small enough that a brief movement toward the gate brings the ship back into range. That movement ends protection before the return jump. Use the same [shortest wrapped distance](../../systems-design/world/toroidal-wrap.md) for placement and activation. Test a gate beside a sector boundary. Verify that a stationary arrival cannot jump back even after protection expires, and that a short approach allows a return jump under the usual combat rules.
 
-### Interior entry
+### Interior entry and station launch
 
-When entering an interior requires a loading screen, apply the [jump gate protection rules](#jump-gate-arrival-protection) to the character from the tick they appear inside. Invisibility and invulnerability last roughly 60 seconds or until the first movement or attack, whichever comes first. A seamless phase change grants neither effect.
+Apply the same test in both directions. If the transfer requires a loading screen, grant [arrival protection](#jump-gate-arrival-protection) from the tick the character appears inside or the ship appears in space. Invisibility and invulnerability last roughly 60 seconds or until the first movement or attack, whichever comes first. A seamless phase change grants neither effect. Jump gates retain their own rule.
 
-Test both transitions into the same occupied interior. With a loading screen, delay the first visible frame and verify that protection is already active and counting down. With a seamless swap, verify that nearby enemies can see and target the character immediately. Repeat the seamless swap to check that changing levels cannot refresh protection.
+Test entry and launch with the destination preloaded, then repeat with a required loading screen. With a seamless swap, verify that nearby enemies can see and target the arrival immediately. With a loading screen, delay the first visible frame and verify that protection is already counting down. Use the server's transfer state to grant protection. A client displaying a loading overlay cannot grant or extend it.
 
-**Current question.** Should the client start loading an interior as the pilot approaches a station, or wait until the pilot requests docking?
+**Current question.** When players are far apart in the same sector, whose location should remain visible through off-screen indicators?
 
 ### Remaining architecture work
 
