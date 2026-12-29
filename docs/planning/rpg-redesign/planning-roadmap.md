@@ -260,7 +260,13 @@ Routine events can resolve through the simulation alone. When a response calls f
 
 ### Travel between locations
 
-**Current question.** When the server approves a jump, should the ship enter transit immediately or stay under the pilot's control in the original sector until the destination is ready?
+Show the travelling pilot a loading screen while the destination sector loads. A hyperspace animation is optional. Other players in the room continue playing.
+
+**Proposed handoff.** After the server approves the jump under the [combat rules](#jumping-and-docking-during-combat), remove the ship from the origin sector and keep it in transit. Neither sector can target the ship during loading. When the destination is ready and the pilot can take control, place the same ship at the [paired gate](#jump-gate-network) with its existing damage and inventory.
+
+Test a slow load with observers at both gates. Verify that a rejected jump leaves the pilot in control at the origin, an approved jump produces one arrival, and an interrupted load or reconnect cannot duplicate the ship or strand it in transit. Define timeout and recovery behaviour for a failed transfer.
+
+**Current question.** Once the pilot has control at the destination gate, should the ship be vulnerable immediately or have brief arrival protection?
 
 ### Remaining architecture work
 

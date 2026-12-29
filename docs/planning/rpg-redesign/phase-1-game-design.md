@@ -128,6 +128,8 @@ For each story node, identify what the narrative needs to be true when a univers
 
 Jump gates are ancient technology. Their origins can be developed later. Even if every station in a sector is destroyed, its gates remain operational. Pilots can still fly through a sector where nobody can dock or respawn.
 
+During a [jump](planning-roadmap.md#travel-between-locations), the pilot sees a loading screen while the destination sector loads. A hyperspace animation is one possible treatment. The pilot resumes flight at the paired gate.
+
 Start with a small [gate network](planning-roadmap.md#jump-gate-network). Keep only the geography the story depends on consistent across universes. Generate the remaining connections and gate locations when creating each universe. Every pairing then stays fixed for that universe.
 
 Every sector in the initial design can be reached through ordinary gates. Hidden gates are optional and, if included, provide shortcuts. Later expansions could also use a hidden gate as the sole entrance to an optional sector.
