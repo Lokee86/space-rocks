@@ -266,7 +266,13 @@ Show the travelling pilot a loading screen while the destination sector loads. A
 
 Test a slow load with observers at both gates. Verify that a rejected jump leaves the pilot in control at the origin, an approved jump produces one arrival, and an interrupted load or reconnect cannot duplicate the ship or strand it in transit. Define timeout and recovery behaviour for a failed transfer.
 
-**Current question.** Once the pilot has control at the destination gate, should the ship be vulnerable immediately or have brief arrival protection?
+### Jump gate arrival protection
+
+Start a single protection window when the pilot gains control at the destination gate. For roughly 60 seconds, other players and NPCs cannot see or target the ship, and it takes no damage. End both effects together when the pilot first moves, attacks or runs out of time, whichever happens first. Remove protection before resolving that movement or attack. Tune the duration during playtesting.
+
+Test a slow load at a guarded gate. Verify that loading consumes none of the window and that a stationary pilot remains protected from incoming fire until expiry. Test movement and firing separately. Stopping again or reconnecting to the same ship must never restart the timer. Keep [station launches](#docking-and-station-destruction) under their existing rules.
+
+**Current question.** If the pilot spots an ambush while still protected, can they jump straight back through the gate, or must they move into position first?
 
 ### Remaining architecture work
 
