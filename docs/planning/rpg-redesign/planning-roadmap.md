@@ -190,7 +190,9 @@ Have one pilot chart a stretch of empty space across the sector boundary and ret
 
 Compare an ordinary sector with a larger one where the lane keeps the gate-to-refinery trip equally short. Check whether pilots have time to notice a clue, leave the lane and slow down to investigate. Test a lane crossing a [wrap boundary](../../systems-design/world/toroidal-wrap.md) and a direct shortcut across it. Compare [server tick cost](#simulation-and-client-loading) with traffic concentrated on one route and with pilots spread across the sector.
 
-**Current question.** Should players be able to share explored areas of their sector maps as well as individual locations?
+Test a guided visit to the depot. Joining the first pilot leaves the second pilot's map unchanged. Following the guide reveals the route and depot through normal exploration. Confirm that an unrelated site known only to the guide stays off the second pilot's map.
+
+**Current question.** If a previously mapped station is destroyed while a character is elsewhere, should their map update immediately or keep showing the station until they learn what happened?
 
 ### Remaining architecture work
 
@@ -222,7 +224,7 @@ Map account, character, universe and shared definition data to their owners. Tra
 
 Evaluate PostgreSQL for hosted data, SQLite for local play and Reliquary for memories. Specify save boundaries, migrations, recovery, portability and the treatment of locally earned progress in hosted play. Consult [inventory and hangar](../domains/gameplay/inventory-and-hangar.md) and [compatibility and migrations](../domains/technical/compatibility-versioning-and-migrations.md).
 
-Decide which discoveries change the universe, which become personal knowledge and which can be shared with other players.
+Store changes to the shared universe separately from [personal discovery records](phase-1-game-design.md#discovery-records). Verify that opening a hidden gate changes its state for everyone without copying the discoverer's map or gate marker to other characters.
 
 Test [shared progression](phase-1-game-design.md#shared-progression) against the [existing reward plan](../domains/gameplay/progression-and-rewards.md). With a Softcore character, trace an arcade reward into the RPG and an RPG upgrade back into arcade play. Verify that retrying a match result grants the reward only once, that the correct character receives it and that neither activity transfers rewards between Softcore and Hardcore.
 

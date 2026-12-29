@@ -74,7 +74,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | Each account owns its characters and universes independently. | Players select a character and a compatible universe separately. A character's death or retirement leaves the account's universes intact. |
 | The universe is the shared instance. | Every location has one history within that universe. Players and parties never get private copies of a location. |
 | Every active player can make lasting campaign decisions. | A guest can resolve a shared objective or the central conflict without the owner's approval. |
-| Each character keeps a separate map for each universe. | Explored areas and discovered locations persist between visits. Players can choose to share discoveries with other characters in that universe. |
+| Each character keeps a separate map for each universe. | Explored areas and discovered locations persist between visits. Players can guide each other to sites, but cannot transfer map data or individual discoveries. |
 | Keep an automatic personal journal and an internal world journal. | The personal journal links information to a mission once the character knows how it relates. Players cannot browse the world journal. |
 | A character retains faction membership, rank and standing. | A character who earned a faction's trust keeps that standing when visiting another universe. |
 | Faction standing is progression. | The narrative must be able to account for a visitor whose existing relationships change local opportunities or disrupt events. |
@@ -202,7 +202,7 @@ As a pilot travels, the sector map fills in the surrounding area, including stre
 
 Track map knowledge by both character and universe because procedural generation can change the geography. A pilot who finds a hidden gate in one universe remembers it on returning there. The same pilot starts a separate map in another universe. A second character on the same account also has an independent map.
 
-Sharing the gate adds it to the recipient's map for that universe. Other players can still discover it themselves. The gate's physical state remains shared by everyone.
+A pilot who knows the way can lead another pilot to the hidden gate. The second pilot charts the route as they fly and discovers the gate when they reach it. The rest of the guide's map stays private. Both pilots encounter the same physical gate.
 
 ## Optional multiplayer encounters
 
