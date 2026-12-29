@@ -308,7 +308,13 @@ If every player disconnects, keep the run open for the remaining reconnect windo
 
 Test two players who disconnect at different times. Let the first window expire. Verify that the first player can still return with an eligible character before the second window closes and that the mission continues with that player connected. Repeat with no return. Verify that the server ends the run once at the second deadline and preserves any deaths that occurred during the wait.
 
-**Current question.** If the whole party dies in a Softcore one-shot mission, should the run end or should players respawn and retry the encounter?
+### Full party wipes in one-shot missions
+
+Read the [Softcore wipe rule](phase-1-game-design.md#standalone-one-shot-missions) from the mission definition. By default, a full party wipe resets the unresolved encounter. Respawn the party in the same run with completed objectives intact. If the mission specifies failure on a full wipe, end the run as a failure instead. A retreat can [reset an encounter](phase-1-game-design.md#death-and-narrative-memory) without counting as a wipe.
+
+Test both settings with two players who have completed the first objective. Keep the second player fighting when the first dies and verify that the encounter continues. Then have both players down at once. Check that the default allows a retry from the second objective and the override ends the run once. Apply each character's death penalty once per death in both cases.
+
+**Current question.** After a one-shot mission ends, should players be able to [return to the same lobby](../domains/platform/multiplayer-session-and-lifecycle.md#gameover-and-return-to-lobby) to choose another mission together, or should the room close?
 
 ### Remaining architecture work
 
