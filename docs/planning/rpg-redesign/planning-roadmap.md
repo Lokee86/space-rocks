@@ -202,7 +202,13 @@ Take a trusted pilot who mapped a refinery in one universe into a second univers
 
 Test two pilots who mapped the same refinery before its destruction. Rebuild it elsewhere while both are away. Only the pilot above the threshold receives its new location. Verify that the other pilot can find it in person, that both retain previously explored terrain and that a report reveals no extra terrain. Repeat with the starting station and a central faction station. Both pilots should receive the new coordinates in each case.
 
-**Current question.** Should jump gates be destructible even if losing the last route cuts a sector off from the rest of the universe?
+### Jump gate network
+
+Jump gates are indestructible. Keep inter-sector routes open through combat, station destruction and changes in faction control. A [pilot engaged in PvP](#jumping-and-docking-during-combat) may be unable to jump while the gate remains available to other pilots.
+
+Test a sector with a single connecting gate. Destroy every station there and verify that pilots can still enter and leave through the gate. Save and reopen the universe. Check that the route still works and that no station or respawn point was created to preserve travel.
+
+**Current question.** Should each jump gate connect to one fixed gate in another sector, or can a single gate offer several destinations?
 
 ### Remaining architecture work
 
@@ -234,7 +240,7 @@ Map account, character, universe and shared definition data to their owners. Tra
 
 Evaluate PostgreSQL for hosted data, SQLite for local play and Reliquary for memories. Specify save boundaries, migrations, recovery, portability and the treatment of locally earned progress in hosted play. Consult [inventory and hangar](../domains/gameplay/inventory-and-hangar.md) and [compatibility and migrations](../domains/technical/compatibility-versioning-and-migrations.md).
 
-Store changes to the shared universe separately from [personal discovery records](phase-1-game-design.md#discovery-records). Verify that opening a hidden gate changes its state for everyone without copying the discoverer's map or gate marker to other characters.
+Store the shared gate network separately from [personal discovery records](phase-1-game-design.md#discovery-records). Verify that discovering a hidden gate adds a marker to the pilot's map while the route remains usable by anyone who finds it.
 
 Test [shared progression](phase-1-game-design.md#shared-progression) against the [existing reward plan](../domains/gameplay/progression-and-rewards.md). With a Softcore character, trace an arcade reward into the RPG and an RPG upgrade back into arcade play. Verify that retrying a match result grants the reward only once, that the correct character receives it and that neither activity transfers rewards between Softcore and Hardcore.
 
