@@ -338,7 +338,13 @@ When the server accepts a different [one-shot mission](phase-1-game-design.md#st
 
 Test a change from mission A to mission B during the countdown. Verify that everyone sees B with all players unready and that the old countdown cannot start either mission. A delayed Ready message for A must not count toward B. Switch back to A and verify that the earlier confirmations stay cleared.
 
-**Current question.** Should a standalone one-shot mission support multiple linked maps, such as a sector and a station interior, or stay on a single map?
+### Maps in one-shot missions
+
+Use the campaign's [location simulations](#simulation-and-client-loading) and [travel rules](#travel-between-locations) for [standalone missions](phase-1-game-design.md#standalone-one-shot-missions). A run can use one map or link multiple sectors and interiors in the same room. Players can occupy different maps at the same time. All maps share the run's roster, objectives and outcome. Keep the run's world state separate from saved campaigns.
+
+Test a mission set entirely inside an outpost, then a rescue spanning two sectors and a station interior. Have one pilot hold off attackers in space while another docks and frees the crew. Verify that both see the rescue objective advance once, that the space battle continues during docking and that the crew's rescue still counts after the pilots jump to the extraction sector. Check that the saved campaign is unchanged.
+
+**Current question.** Should mission authors choose which parts of a one-shot mission stay fixed and which the game generates anew for each run?
 
 ### Remaining architecture work
 
