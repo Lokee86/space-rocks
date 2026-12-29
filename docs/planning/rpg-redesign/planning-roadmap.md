@@ -38,7 +38,7 @@ Give exploration a dedicated design pass. Describe what motivates a player to le
 
 Phase 1 separates [starting a private universe session](phase-1-game-design.md#guest-access-at-launch) from [playing in an active session](phase-1-game-design.md#shared-campaign-decisions). At launch, only the owning account can restart a private universe after the session ends. Any active player can make lasting campaign decisions. Independent access to an inactive private universe for selected friends remains a possible future feature.
 
-The owner of a private universe selects a departure rule when starting each multiplayer session. The server keeps the selection with the active room so it can apply the rule even if the owner's client disconnects without sending a leave request. The selection can differ between sessions. Public rooms have no player owner to trigger a departure rule.
+The owner of a private universe selects a departure rule for each session before admitting guests. The server keeps the selection with the active room so it can apply the rule even if the owner's client disconnects without sending a leave request. The selection can differ between sessions. Public rooms have no player owner to trigger a departure rule.
 
 | Session setting | Effect when the universe owner leaves |
 | --- | --- |
@@ -65,6 +65,12 @@ A room takes its **Private** or **Public** designation from the universe running
 | Public | Anyone eligible can join the public universe. | A password or invitation is required. | Nobody, including the first player to join. |
 
 For example, a player can start a Private, Open room for strangers to join. If the owner leaves under Keep playing, the remaining guests can finish a mission. Nobody inherits the power to shut down the session, kick players or issue bans. The server restores those permissions only when the owning account returns. A Public room never assigns them to a player.
+
+### Changing access during play
+
+Use one room lifecycle for [solo and cooperative campaigns](phase-1-game-design.md#guest-access-at-launch). A solo game starts with one player in a Closed room. The private universe owner can invite a guest while keeping access Closed, open the room to the public or switch it back to Closed at any time. Update [room discovery](../domains/platform/matchmaking-and-room-discovery.md#rpg-room-access) and check current access when admitting a player. Changing access leaves the simulation, connected players and [owner departure rule](#universe-session-lifetime) intact.
+
+Test a solo pilot opening the room during a fight. Admit a second pilot, then switch back to Closed. Verify that both remain in the same fight. A third pilot using an outdated Open listing must now supply a password or invitation. When guests leave, the owner continues solo in the same room.
 
 ### Local moderation
 
@@ -348,7 +354,7 @@ Use the campaign's [generation rules](#universe-generation) for each new run. Th
 
 Test a rescue across two runs with different generated layouts. Verify that both contain the required station, captive and a viable rescue route. Within each run, verify that players entering separately see the same layout and that a retry cannot reroll it.
 
-**Current question.** Can the owner of a private universe invite friends into a solo campaign mid-session, or must they save and reopen it for multiplayer?
+**Current question.** Which [owner departure rule](#universe-session-lifetime) should a private universe use by default when guests are present, **Close with owner** or **Keep playing**?
 
 ### Remaining architecture work
 

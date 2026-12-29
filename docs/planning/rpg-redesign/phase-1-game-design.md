@@ -503,7 +503,9 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 ## Guest access at launch
 
-At launch, the owner starts a saved private universe and other players can join the active session. A private universe can welcome the public through an Open room or require a password or invitation through a Closed room. See [universe type and room access](planning-roadmap.md#universe-type-and-room-access). Letting selected friends restart an inactive private universe while the owner is offline remains a possible future feature.
+At launch, the owner starts a saved private universe. A solo game is a [Closed room with one player](planning-roadmap.md#changing-access-during-play). The owner can invite friends directly or switch between Open and Closed access during play. Switching back to Closed requires a password or invitation for new arrivals. Players already in the room can stay.
+
+Letting selected friends restart an inactive private universe remains a possible future feature. A solo-only Iron Man universe that never admits guests is another possibility. Ordinary Closed rooms can always admit invited guests under the usual entry rules.
 
 ## Optional PvP
 
