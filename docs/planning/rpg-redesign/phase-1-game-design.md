@@ -153,6 +153,8 @@ In [Phase 2](planning-roadmap.md), check how the interior layout hides the wrap 
 
 ## A changing universe
 
+Merchant convoys, patrols and invasion fleets can [travel between sectors](planning-roadmap.md#npc-travel-between-sectors) on scheduled trips along predefined routes. A convoy can depart without simulating production, prices or demand. Random choices can vary the traffic. The narrator can also choose a trip that fits events in the story.
+
 Factions should be able to change an unoccupied sector while the players are elsewhere. For example, a station might come under attack, fall and eventually be rebuilt. This should work without running ship movement, collisions and combat in every sector. Destruction and recovery are desirable, but the rules for permanent losses, protected story nodes and replacement remain open.
 
 One option for [Phase 2](planning-roadmap.md#simulation-and-client-loading) is to schedule events on a shared universe clock. An off-screen battle could track the forces on each side, station damage and the next decision time. If the fight threatens an occupied station, simulate the threat from that state even while everyone is inside. The rest of the sector can stay abstract. Test that the scheduled outcome cannot also resolve the same fight and that leaving and returning cannot reset the battle.

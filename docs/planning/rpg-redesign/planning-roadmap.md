@@ -226,7 +226,15 @@ Keep the interior's shared state. Scheduled events such as merchant restocks and
 
 Test a cleared dungeon with everyone back in space. Have one crew return before recovery and another after the deadline. Verify that the first visit preserves the aftermath, recovery occurs once, and both crews see the same result. Repeat with a merchant restock while the station interior is empty.
 
-**Current question.** Should NPCs travel between sectors on their own, for example a merchant convoy delivering supplies to another station?
+### NPC travel between sectors
+
+Schedule independent trips along predefined routes through the universe's [gate network](#jump-gate-network). Routine traffic can run without a model or a simulated economy. For example, a schedule can allow a freighter to depart within a time window and randomly select one of several valid routes. The narrative model can also choose among valid options when the story calls for it. A scheduled crossing never extends pursuit of a player through a gate.
+
+Use the [sector simulation rules](#simulation-and-client-loading) for each leg. Track progress abstractly in empty space and simulate the convoy in flight where players are flying. Carry the same trip forward when the simulation changes. Preserve the chosen route, damage and losses. Resolve arrival once and cancel any pending delivery if the entire convoy is destroyed.
+
+Test a convoy crossing three sectors with pilots in the first and last. Have one pilot enter the middle sector during transit, then leave. Verify that the surviving ships reach the final sector once, with no duplicate convoy or rerolled destination. Repeat without a model and with a convoy destroyed before arrival.
+
+**Current question.** Should ordinary convoy crews recur across trips, or should the game keep individual NPCs between trips only when a player interaction or story event gives them a continuing role?
 
 ### Remaining architecture work
 
