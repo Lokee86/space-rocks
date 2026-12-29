@@ -26,7 +26,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | --- | --- |
 | Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
 | Keep the four existing arcade modes alongside the RPG. | Players can start an Arcade Survival, Score Attack, Free-for-all Deathmatch or Team Deathmatch session without starting a campaign. |
-| Campaign universes and configurable matches support Disabled, Flagged and Open PvP. | The creator chooses the setting at creation. Disabled is the default. |
+| Campaign universes and configurable matches offer non-PvP (default) and PvP. | In non-PvP, opponents can fight each other if both flag for PvP. |
 | Arcade, one-shot missions and narrative play advance the same character progression. | Active Hardcore characters can enter narrative universes and one-shot missions. Retirement unlocks Arcade and preserves access to one-shot missions. |
 | Softcore Arcade participation carries a persistent equipment penalty once per round. | At round end, apply damage comparable to one narrative death regardless of the number of deaths in the round. |
 | Hardcore characters can retire voluntarily at any time. | Death or voluntary retirement permanently ends that character's Hardcore career. The preferred design moves the character directly to Softcore. |
@@ -493,13 +493,12 @@ Choose one setting when creating a campaign universe or a match that supports op
 
 | Setting | When players can damage each other |
 | --- | --- |
-| Disabled (default) | Never, even if both players are flagged or serve rival factions. |
-| Flagged | Only when the players are opponents and both have opted in. |
-| Open | Opposing players can damage each other regardless of their flags. |
+| Non-PvP (default) | Opponents can damage each other only when both have individually flagged for PvP. |
+| PvP | Opponents can damage each other regardless of their flags. |
 
 ## Off-screen player indicators
 
-In a universe with PvP disabled, unflagged players can see indicators for everyone on the same map, regardless of distance or party membership. Pilots in space see other pilots in that sector. Players inside a station see only players in that same interior. Each other interior is a separate map, even within the same sector.
+In a non-PvP universe, unflagged players see indicators for one another on the same map, regardless of distance or party membership. Pilots in space see other pilots in that sector. Players inside a station see only players in that same interior. Each other interior is a separate map, even within the same sector.
 
 [Player indicators](planning-roadmap.md#off-screen-player-indicators) never cross map boundaries, even for party members. Arrival invisibility also hides the indicator.
 

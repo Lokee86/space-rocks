@@ -290,11 +290,11 @@ Test entry and launch with the destination preloaded, then repeat with a require
 
 ### Off-screen player indicators
 
-Apply the [same-map rule](phase-1-game-design.md#off-screen-player-indicators) on the server when selecting [player locator records](../../services/game-server/networking/network-interest.md) for each recipient. In a PvP-disabled universe, unflagged players receive indicators for everyone visible on their current map, including distant players outside the detailed update range. Suppress locators during arrival invisibility. An indicator alone reveals no terrain or discoveries.
+Apply the [same-map rule](phase-1-game-design.md#off-screen-player-indicators) on the server when selecting [player locator records](../../services/game-server/networking/network-interest.md) for each recipient. In a non-PvP universe, unflagged players see one another across their current map, even outside the detailed update range. Suppress locators during arrival invisibility. An indicator alone reveals no terrain or discoveries.
 
-Test two ungrouped pilots far apart in one sector, a player inside each of two stations there and a pilot in another sector. Only the first two see each other's indicators. Have one dock and verify that the old indicator clears and the pilot appears only to players in the same interior once visible. Repeat with party members and check that preloading a destination never exposes its occupants.
+Use unflagged players in a non-PvP universe. Test two ungrouped pilots far apart in one sector, a player inside each of two stations there and a pilot in another sector. Only the first two see each other's indicators. Have one dock and verify that the old indicator clears and the pilot appears only to players in the same interior once visible. Repeat with party members and check that preloading a destination never exposes its occupants.
 
-**Current question.** In a universe with Flagged PvP, should unflagged players still see one another across the same map, or should distant indicators be limited to party members?
+**Current question.** In a non-PvP universe, should players who flag for PvP see distant indicators only for party members on the same map?
 
 ### Remaining architecture work
 
@@ -365,9 +365,9 @@ Review each candidate against the Phase 1 gameplay loop. Identify how the select
 | Universe | Systems, locations, factions, merchants, NPC populations, encounter generation and environment simulation |
 | Activities | Exploration, missions, contracts, gathering during ordinary play, trading, simple crafting, piracy and bounty hunting |
 
-Check [optional PvP](phase-1-game-design.md#optional-pvp) against [match rules](../domains/gameplay/modes-and-match-rules.md), [team relationships](../domains/gameplay/teams-and-team-rules.md#damage-relationships) and [damage eligibility](../domains/gameplay/damage-and-healing-rules.md). Verify that new campaign universes and configurable matches default to Disabled and offer Flagged and Open. Preserve the rules of both Deathmatch modes.
+Check [optional PvP](phase-1-game-design.md#optional-pvp) against [match rules](../domains/gameplay/modes-and-match-rules.md), [team relationships](../domains/gameplay/teams-and-team-rules.md#damage-relationships) and [damage eligibility](../domains/gameplay/damage-and-healing-rules.md). Verify that new campaign universes and configurable matches offer two settings, non-PvP (default) and PvP. Each player can opt into combat in a non-PvP universe or match by setting their own flag. Preserve the rules of both Deathmatch modes.
 
-Test two opponents with neither, one or both players flagged. Disabled must block all three combinations. Flagged permits damage only when both opt in. Open permits all three combinations. Check direct hits and area damage in space and on foot. The existing co-op rules put everyone on one team and block friendly fire. Define how the campaign identifies opponents while preserving protection for teammates.
+Test two opponents with neither, one or both players flagged. In non-PvP, allow damage only when both opponents are flagged. In PvP, allow damage in all three combinations. Check direct hits and area damage in space and on foot. The existing co-op rules put everyone on one team and block friendly fire. Define how the campaign identifies opponents while preserving protection for teammates.
 
 For exploration, trace one discovery from the first clue through investigation to its payoff. Use that example to evaluate navigation, search tools, hazards and rewards.
 
