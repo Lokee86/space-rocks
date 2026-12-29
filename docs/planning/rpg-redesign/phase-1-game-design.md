@@ -461,6 +461,10 @@ One option is to reuse recipes for upgrades and modifications by including an ex
 
 Keep all four modes playable as the RPG develops. The [original development roadmap](../development-roadmap.md) remains a source of planned work for both parts of the game. Its ship loadouts, equipment and encounter systems are candidates for reuse. Additional arcade modes and completing more of that roadmap are options for later releases. Their scope and timing remain open.
 
+## Standalone one-shot missions
+
+The [roster locks when the mission starts](planning-roadmap.md#late-entry-into-one-shot-missions). A disconnected player can reconnect with the same character. No new players or substitute characters can join that run, even if there are empty slots.
+
 ## Shared progression
 
 Players who want to reach endgame entirely on foot can choose standalone activities that start them at the action. Softcore and Mediumcore characters can use Arcade and one-shot missions. Active Hardcore characters rely on one-shot missions for this route because Arcade is unavailable to them. Progress earned this way leaves the campaign in each universe where its players left it.

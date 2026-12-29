@@ -296,9 +296,13 @@ Use unflagged players in a non-PvP universe. Test two ungrouped pilots far apart
 
 ### Late entry into one-shot missions
 
-The existing [participation rules](../domains/gameplay/participation-and-joining.md) distinguish new arrivals from players reconnecting to an existing slot. Campaign guests can enter a running universe. Standalone one-shot missions have their own start and end.
+Lock the [one-shot mission roster](phase-1-game-design.md#standalone-one-shot-missions) when the server starts the run. Reject [new participants](../domains/gameplay/participation-and-joining.md) for the rest of that run, even if the mission started below capacity or a player drops out. Campaign guests can still enter a running universe.
 
-**Current question.** Once a standalone one-shot mission starts, can new players join the run, or is the roster locked until it ends?
+Use the [reconnect flow](../domains/platform/multiplayer-session-and-lifecycle.md#later-active-reconnect-upgrade) to restore the original player's control of the same character during the shared reconnect window. Apply the [combat disconnect rules](#disconnects-during-combat) throughout. A reconnect preserves damage, deaths and mission progress.
+
+Start a mission with two players and a spare slot. Disconnect one player while the other advances the objective. Reject a newcomer and a replacement character from the disconnected player's account. Reconnect the original player and verify that they resume with the current objective state and a single character. After the reconnect timeout, verify that a newcomer still cannot fill the slot.
+
+**Current question.** If the reconnect timeout expires while teammates are still playing, can the original character return later in the same run?
 
 ### Remaining architecture work
 
