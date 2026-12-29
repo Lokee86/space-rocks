@@ -59,6 +59,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | A station under attack sounds a station-wide alarm and displays its remaining health. | Players decide when to return to their ships and must launch in time to escape. |
 | A station that turns hostile while a pilot is inside still allows departure. | A pilot who reaches their ship can launch. Station defenses may open fire as soon as the ship is in space. |
 | A Hardcore universe remembers character deaths. | Those deaths remain part of its history across sessions. Softcore deaths generally leave no lasting narrative record. |
+| Named NPCs can die permanently in any universe. | Even a central campaign character stays dead. Later events and conversations must respect that death. |
 | Characters have three death penalty tiers. | Softcore takes durability damage, Mediumcore adds recoverable inventory drops and Hardcore retires to Softcore. |
 | Softcore and Mediumcore characters keep their ships and equipped gear. | At zero durability, the player must repair the ship or item before using it again. |
 | Each universe has a difficulty tier such as Easy, Normal or Hard. | Encounters scale dynamically with player power on every tier. Difficulty is independent of character modes such as Softcore and Hardcore. |
@@ -280,7 +281,9 @@ Respawn location is separate from [encounter reset rules](#death-and-narrative-m
 
 A Softcore encounter continues as long as at least one player remains engaged, regardless of party membership. If the group wins, preserve the encounter's outcome and have NPCs remember fallen characters as incapacitated. Those characters retain their personal loot rolls and experience.
 
-Reset an unresolved encounter only when every participating player has died or disengaged. This includes a retreat by the entire group and a mix of deaths and withdrawals. Restore the participating NPCs' memories and health together. Use the same point in time for both, either the start of combat or just before the encounter began. Preserve earlier memories and any injuries the NPCs already had at that point.
+Reset an unresolved encounter only when every participating player has died or disengaged. This includes a retreat by the entire group and a mix of deaths and withdrawals. Restore the health and memories of surviving NPCs who participated in the encounter. Use the same point in time for both, either the start of combat or just before the encounter began. Preserve earlier memories and any injuries the NPCs already had at that point.
+
+A named NPC's death remains part of that universe's history even if the players later retreat or die. Record it in the [world journal](#personal-and-world-journals). Encounter resets and dungeon recovery cannot bring the NPC back. A successor can fill a vacant role, but has their own identity, knowledge and relationships.
 
 For example, a wounded guard who already knows the pilot still recognizes them on a retry. The guard returns to the health they had at the chosen point and forgets what happened during the failed attempt.
 

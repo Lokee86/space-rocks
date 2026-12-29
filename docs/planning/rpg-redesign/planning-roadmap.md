@@ -240,7 +240,11 @@ Preserve a character's [relationship with a named NPC](phase-1-game-design.md#ad
 
 Test two pilots with the same faction standing. Only one has met a named captain. Save and reopen the universe, then encounter the captain on a different route. Verify that the captain recognizes the pilot they met and has no personal history with the other. A different captain flying the original route inherits no relationship.
 
-**Current question.** Can a named NPC die permanently even if they play a central role in the campaign?
+Named NPCs can die permanently, including those central to the campaign. Preserve the death across encounter resets, location recovery and later sessions. The [adaptive narrative](phase-1-game-design.md#adaptive-narrative) must respect the loss and what each character knows about it.
+
+Test the convoy investigation with the captain killed before the hearing. Have the crew retreat, then reopen the save. The captain cannot return to testify. If the flight recorder survived, the crew can still submit it as evidence. A replacement captain cannot give eyewitness testimony merely by taking over the ship.
+
+**Current question.** Can an off-screen event such as a convoy ambush kill a named campaign NPC while no players are present?
 
 ### Remaining architecture work
 
