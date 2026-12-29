@@ -244,7 +244,15 @@ Named NPCs can die permanently, including those central to the campaign. Preserv
 
 Test the convoy investigation with the captain killed before the hearing. Have the crew retreat, then reopen the save. The captain cannot return to testify. If the flight recorder survived, the crew can still submit it as evidence. A replacement captain cannot give eyewitness testimony merely by taking over the ship.
 
-**Current question.** Can an off-screen event such as a convoy ambush kill a named campaign NPC while no players are present?
+### Off-screen campaign events
+
+An unresolved campaign threat can progress while players explore, trade or fight elsewhere. Use scripted events as the main source of off-screen deaths for named NPCs. Define what makes the threat possible, when it can resolve and what would prevent it. Check the current facts before applying consequences. Record the outcome once for the shared universe, even if nobody is in the affected sector.
+
+Test a planned ambush on the captain's route to the hearing. In one run, the pilots ignore the threat and the captain dies off-screen. In another, the pilots negotiate safe passage before departure. Verify that the ambush cannot kill the captain after that agreement. If a pilot arrives during the attack, let live combat resolve it and prevent a second scripted outcome.
+
+Use the existing [universe clock rules](phase-1-game-design.md#universe-time). Close the room before the ambush and reopen it later. Under the default pause, the crew still has the same time to intervene. Only events explicitly assigned to real-world time advance while the room is closed.
+
+**Current question.** Can a scripted threat start counting down before any player learns about it, or should the countdown wait until the crew receives a warning?
 
 ### Remaining architecture work
 

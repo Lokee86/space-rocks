@@ -383,6 +383,8 @@ For example, the dockmaster mentions a tug pilot who worked the night shift. The
 
 Author the situations, people, locations and discoveries that matter to the central conflict. Give players room to change how those nodes connect through their decisions. Unexpected developments can emerge from play without requiring a system for generating independent storylines.
 
+Ignoring the campaign can change its outcome. [Scripted events](planning-roadmap.md#off-screen-campaign-events) are the primary way named NPCs can die while players are elsewhere. For example, pirates may kill a witness on the way to a hearing if nobody intervenes. If players already secured safe passage, the event must respect that outcome.
+
 One way to test the adaptive narrative is to play through the same conflict twice. In the convoy example, one crew brings the captain to the hearing. Another submits the flight recording and keeps the captain's identity secret. At the next node, check whether the pirates know who testified and whether their response fits what they could have learned. The convoy remains an example, with the actual campaign premise still open.
 
 ## Campaign resolution
