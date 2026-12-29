@@ -212,11 +212,15 @@ Jump gates are indestructible. Keep inter-sector routes open through combat, sta
 
 Test a sector with a single connecting gate. Destroy every station there and verify that pilots can still enter and leave through the gate. Save and reopen the universe. Check that the route still works and that no station or respawn point was created to preserve travel.
 
-Test a sector with two gates far apart, accounting for [toroidal wrap](../../systems-design/world/toroidal-wrap.md). Arrive through one gate, fly to the other and jump onward. Verify that each return trip leads to the correct partner before and after reloading the universe. Hidden shortcuts follow the same pairing rule.
+Test a sector with two gates far apart, accounting for [toroidal wrap](../../systems-design/world/toroidal-wrap.md). Arrive through one gate, fly to the other and jump onward. Verify that each return trip leads to the correct partner before and after reloading the universe.
 
 Generate several universes from the same campaign. Verify that required links and routes hold in every layout, that other connections can vary, and that the generator never pairs a gate twice or leaves a sector unreachable. Reload each save and check that both authored and generated connections remain unchanged.
 
-**Current question.** Can a hidden jump gate be the only way into an optional sector, or should hidden gates always serve as shortcuts?
+Connect all initial sectors with ordinary gates. Hidden gate pairs may be omitted entirely. If included, they shorten existing routes. Test each generated layout with all hidden links excluded. Verify that every sector remains reachable from the starting sector and all required campaign routes still work. Reserve sectors accessible only by hidden gates for possible future expansion.
+
+### Unoccupied interiors
+
+**Current question.** When the last player leaves an interior, should detailed simulation stop while events and timers continue to update the location, as they do in an empty sector?
 
 ### Remaining architecture work
 
@@ -248,7 +252,7 @@ Map account, character, universe and shared definition data to their owners. Tra
 
 Evaluate PostgreSQL for hosted data, SQLite for local play and Reliquary for memories. Specify save boundaries, migrations, recovery, portability and the treatment of locally earned progress in hosted play. Consult [inventory and hangar](../domains/gameplay/inventory-and-hangar.md) and [compatibility and migrations](../domains/technical/compatibility-versioning-and-migrations.md).
 
-Store the shared gate network separately from [personal discovery records](phase-1-game-design.md#discovery-records). Verify that discovering a hidden gate adds a marker to the pilot's map while the route remains usable by anyone who finds it.
+Store the shared gate network separately from [personal discovery records](phase-1-game-design.md#discovery-records). If hidden shortcuts are included, verify that discovering one adds a marker to the pilot's map while the route remains usable by anyone who finds it.
 
 Test [shared progression](phase-1-game-design.md#shared-progression) against the [existing reward plan](../domains/gameplay/progression-and-rewards.md). With a Softcore character, trace an arcade reward into the RPG and an RPG upgrade back into arcade play. Verify that retrying a match result grants the reward only once, that the correct character receives it and that neither activity transfers rewards between Softcore and Hardcore.
 

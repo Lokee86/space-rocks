@@ -129,6 +129,8 @@ Jump gates are ancient technology. Their origins can be developed later. Even if
 
 Start with a small [gate network](planning-roadmap.md#jump-gate-network). Keep only the geography the story depends on consistent across universes. Generate the remaining connections and gate locations when creating each universe. Every pairing then stays fixed for that universe.
 
+Every sector in the initial design can be reached through ordinary gates. Hidden gates are optional and, if included, provide shortcuts. Later expansions could also use a hidden gate as the sole entrance to an optional sector.
+
 For example, if a story depends on a convoy passing through a particular sector, preserve that route. If the story only needs the convoy to reach a refinery, the generator can choose which sectors it crosses. Within a sector, gates can be far enough apart that a pilot follows a hyperlane from one to the next. The exact number of maps and gates remains open.
 
 ## Discoveries and return visits
@@ -137,7 +139,7 @@ Detours in sectors and interiors can lead to hidden bosses, optional dungeons, a
 
 Exploration should stay rewarding after players have mapped the universe. One option is to keep known routes useful and introduce fresh discoveries in familiar places. Some encounters could return periodically. Others could arise from events in the universe. Which discoveries recur, what to generate and how often to refresh them remain open.
 
-For example, a player discovers a hidden gate into a mining sector. Later, a convoy loses a freighter there. The gate still provides a shortcut, but now a distress signal leads to a wreck. Players might find survivors inside or catch the raiders returning for the cargo. The wreck gives players a new reason to use the route they discovered.
+For example, if hidden gates are included, a player might find a shortcut to a mining sector that normally takes three jumps to reach. Later, a convoy loses a freighter there. The shortcut still works, but now a distress signal leads to a wreck. Players might find survivors inside or catch the raiders returning for the cargo. The wreck gives players a new reason to use the route they discovered.
 
 ## Shared combat mechanics
 
