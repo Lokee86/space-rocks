@@ -463,6 +463,8 @@ One option is to reuse recipes for upgrades and modifications by including an ex
 
 Keep all four modes playable as the RPG develops. The [original development roadmap](../development-roadmap.md) remains a source of planned work for both parts of the game. Its ship loadouts, equipment and encounter systems are candidates for reuse. Additional arcade modes and completing more of that roadmap are options for later releases. Their scope and timing remain open.
 
+Arcade and one-shot missions use [separate lobbies](planning-roadmap.md#separate-arcade-and-mission-lobbies). Each room keeps the activity advertised in the browser for its entire lifetime. To switch between Arcade and missions, leave the current lobby and join or create another one.
+
 ## Standalone one-shot missions
 
 The [roster locks when the mission starts](planning-roadmap.md#late-entry-into-one-shot-missions). A disconnected player can return with their original character even after the reconnect timeout, as long as the mission is still running and the character remains eligible. No new players or substitute characters can join that run, even if there are empty slots.

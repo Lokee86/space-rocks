@@ -326,7 +326,13 @@ Keep the [character selected at login](phase-1-game-design.md#session-design) fo
 
 Test two missions in the same lobby. Verify that both use the original character and that the server rejects an attempted swap between runs. After a Hardcore death, verify that the retired character cannot enter the next Hardcore mission. Log out and select another active Hardcore character. Check that the new character can join an eligible lobby but cannot take the original character's place in a [locked roster](#late-entry-into-one-shot-missions).
 
-**Current question.** Should a Softcore group be able to switch between one-shot missions and Arcade matches in the same lobby?
+### Separate Arcade and mission lobbies
+
+Keep each [lobby's activity](phase-1-game-design.md#standalone-arcade-modes) fixed from room creation until the room closes. The server rejects changes from Arcade to one-shot missions or vice versa, including between runs. Keep the activity consistent in the [room browser and filters](../domains/platform/matchmaking-and-room-discovery.md#room-browser-and-filters) so players enter the activity they chose.
+
+Test a Softcore group eligible for both activities. Try switching in each direction before the first run and after returning from results. Verify that the room keeps its original listing and that nobody moves into the other activity. Select another mission in the mission lobby and confirm that the room still appears under one-shot missions.
+
+**Current question.** If the selected one-shot mission changes after players have marked themselves ready, should everyone have to ready up again?
 
 ### Remaining architecture work
 
