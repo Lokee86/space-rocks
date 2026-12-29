@@ -67,7 +67,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | Player storage is separate for each mode. | Any future storage tied to a location inherits its universe's mode. |
 | Each character has private storage and access to a shared stash for their account and mode. | Players can pass gear between their own characters in the same mode without arranging trades. |
 | The narrative should give both settings comparable weight. | Give pilots and characters on foot opportunities to shape major events while leaving the choice of activities to the player. |
-| Indestructible jump gates connect sectors. | A sector is a space map where players pilot their ships. Gates let pilots cross long distances without crowding destinations together or requiring long stretches of empty travel. |
+| Indestructible jump gates connect sectors in fixed pairs. | A sector is a space map where players pilot their ships. Each gate leads only to its partner in another sector. A sector can contain several gates. |
 | Players leave their ships to enter interiors. | An interior is an on-foot map, such as a station or a planetary outpost. |
 | Both map types use toroidal geometry. | Pilots can fly across a sector boundary and emerge on the opposite side. Interior layouts conceal the wrap so the space feels bounded. |
 | [Generate the full starting universe](planning-roadmap.md#universe-generation) using authored story nodes and procedural variation. | Every initial map exists before the first visit. Players discover it through play, and later events can add new content. |
@@ -127,7 +127,7 @@ For each story node, identify what the narrative needs to be true when a univers
 
 Jump gates are ancient technology. Their origins can be developed later. Even if every station in a sector is destroyed, its gates remain operational. Pilots can still fly through a sector where nobody can dock or respawn.
 
-The number of maps, the layout of the gate network and the specific elements to generate remain open. Decide separately how a location can change through play and what persists on return visits.
+Start with a small [gate network](planning-roadmap.md#jump-gate-network). Gates serving different routes can be spread across a sector. A pilot passing through might arrive near a refinery and follow a hyperlane across the sector to the next gate. The exact number of maps and gates and the routes between sectors remain open.
 
 ## Discoveries and return visits
 

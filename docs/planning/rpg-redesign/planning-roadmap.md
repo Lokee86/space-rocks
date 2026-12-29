@@ -204,11 +204,15 @@ Test two pilots who mapped the same refinery before its destruction. Rebuild it 
 
 ### Jump gate network
 
+Each gate has exactly one partner in another sector. Travel works in both directions and the pairing stays fixed for the life of the universe. A sector can have multiple gates in different locations. Start with a small network and leave the exact count open.
+
 Jump gates are indestructible. Keep inter-sector routes open through combat, station destruction and changes in faction control. A [pilot engaged in PvP](#jumping-and-docking-during-combat) may be unable to jump while the gate remains available to other pilots.
 
 Test a sector with a single connecting gate. Destroy every station there and verify that pilots can still enter and leave through the gate. Save and reopen the universe. Check that the route still works and that no station or respawn point was created to preserve travel.
 
-**Current question.** Should each jump gate connect to one fixed gate in another sector, or can a single gate offer several destinations?
+Test a sector with two gates far apart, accounting for [toroidal wrap](../../systems-design/world/toroidal-wrap.md). Arrive through one gate, fly to the other and jump onward. Verify that each return trip leads to the correct partner before and after reloading the universe. Hidden shortcuts follow the same pairing rule.
+
+**Current question.** Should every universe connect the same sectors, or can some routes vary when a new universe is generated?
 
 ### Remaining architecture work
 
