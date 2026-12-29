@@ -469,6 +469,8 @@ Arcade and one-shot missions use [separate lobbies](planning-roadmap.md#separate
 
 One-shot missions use the [same map and travel systems as the campaign](planning-roadmap.md#maps-in-one-shot-missions). A mission can take place on a single map or span multiple linked sectors and interiors. Players can split up across maps and work toward the same [objectives](#shared-missions).
 
+Mission authors define what stays fixed and what the game can [generate for each run](planning-roadmap.md#maps-in-one-shot-missions). A rescue mission might always feature the same station and captive while varying the station layout and guard positions.
+
 The [roster locks when the mission starts](planning-roadmap.md#late-entry-into-one-shot-missions). A disconnected player can return with their original character even after the reconnect timeout, as long as the mission is still running and the character remains eligible. No new players or substitute characters can join that run, even if there are empty slots.
 
 If everyone disconnects and nobody returns before the [last reconnect window expires](planning-roadmap.md#ending-an-empty-one-shot-mission), the server ends the run. Combat continues under the usual disconnect rules while players are away.

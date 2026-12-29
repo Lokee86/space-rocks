@@ -344,7 +344,11 @@ Use the campaign's [location simulations](#simulation-and-client-loading) and [t
 
 Test a mission set entirely inside an outpost, then a rescue spanning two sectors and a station interior. Have one pilot hold off attackers in space while another docks and frees the crew. Verify that both see the rescue objective advance once, that the space battle continues during docking and that the crew's rescue still counts after the pilots jump to the extraction sector. Check that the saved campaign is unchanged.
 
-**Current question.** Should mission authors choose which parts of a one-shot mission stay fixed and which the game generates anew for each run?
+Use the campaign's [generation rules](#universe-generation) for each new run. The [mission definition](phase-1-game-design.md#standalone-one-shot-missions) specifies fixed elements and permitted variation. Generate the starting maps once for the whole group. Reconnecting, revisiting a map or retrying an encounter preserves the layout and any lasting changes.
+
+Test a rescue across two runs with different generated layouts. Verify that both contain the required station, captive and a viable rescue route. Within each run, verify that players entering separately see the same layout and that a retry cannot reroll it.
+
+**Current question.** Can the owner of a private universe invite friends into a solo campaign mid-session, or must they save and reopen it for multiplayer?
 
 ### Remaining architecture work
 
