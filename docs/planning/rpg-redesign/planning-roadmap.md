@@ -252,7 +252,15 @@ Test a planned ambush on the captain's route to the hearing. In one run, the pil
 
 Use the existing [universe clock rules](phase-1-game-design.md#universe-time). Close the room before the ambush and reopen it later. Under the default pause, the crew still has the same time to intervene. Only events explicitly assigned to real-world time advance while the room is closed.
 
-**Current question.** Can a scripted threat start counting down before any player learns about it, or should the countdown wait until the crew receives a warning?
+### Campaign pacing
+
+**Open design question.** An active threat can resolve off-screen. When a sequence becomes active is still undecided. Players should have room to explore, farm gear and take side missions without feeling they must race through the campaign.
+
+Compare two versions of the same ambush. In one, the captain already has a departure time and the convoy sails even if the crew never meets her. In the other, the crew can interview her and investigate at their own pace. Filing her testimony puts her on the next convoy. Once she departs, the attack can happen without the players in either version.
+
+Test whether players can tell when a detour is safe and what action puts the captain at risk. Check whether they feel free to pursue a side mission after the immediate danger passes. In a shared universe, include a pilot who was elsewhere when a teammate filed the testimony. Keep both versions provisional.
+
+**Current question.** Should players generally be able to investigate a lead at their own pace until a clearly signalled event puts someone at risk?
 
 ### Remaining architecture work
 
