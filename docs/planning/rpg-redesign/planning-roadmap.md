@@ -206,13 +206,17 @@ Test two pilots who mapped the same refinery before its destruction. Rebuild it 
 
 Each gate has exactly one partner in another sector. Travel works in both directions and the pairing stays fixed for the life of the universe. A sector can have multiple gates in different locations. Start with a small network and leave the exact count open.
 
+At [universe creation](#universe-generation), use the authored story to determine which connections and gate positions must stay consistent across universes. Generate the rest procedurally. If the story only requires a reachable destination, leave the route to the generator. Reserve a specific gate pair only when the story depends on that direct link.
+
 Jump gates are indestructible. Keep inter-sector routes open through combat, station destruction and changes in faction control. A [pilot engaged in PvP](#jumping-and-docking-during-combat) may be unable to jump while the gate remains available to other pilots.
 
 Test a sector with a single connecting gate. Destroy every station there and verify that pilots can still enter and leave through the gate. Save and reopen the universe. Check that the route still works and that no station or respawn point was created to preserve travel.
 
 Test a sector with two gates far apart, accounting for [toroidal wrap](../../systems-design/world/toroidal-wrap.md). Arrive through one gate, fly to the other and jump onward. Verify that each return trip leads to the correct partner before and after reloading the universe. Hidden shortcuts follow the same pairing rule.
 
-**Current question.** Should every universe connect the same sectors, or can some routes vary when a new universe is generated?
+Generate several universes from the same campaign. Verify that required links and routes hold in every layout, that other connections can vary, and that the generator never pairs a gate twice or leaves a sector unreachable. Reload each save and check that both authored and generated connections remain unchanged.
+
+**Current question.** Can a hidden jump gate be the only way into an optional sector, or should hidden gates always serve as shortcuts?
 
 ### Remaining architecture work
 

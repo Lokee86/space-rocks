@@ -127,7 +127,9 @@ For each story node, identify what the narrative needs to be true when a univers
 
 Jump gates are ancient technology. Their origins can be developed later. Even if every station in a sector is destroyed, its gates remain operational. Pilots can still fly through a sector where nobody can dock or respawn.
 
-Start with a small [gate network](planning-roadmap.md#jump-gate-network). Gates serving different routes can be spread across a sector. A pilot passing through might arrive near a refinery and follow a hyperlane across the sector to the next gate. The exact number of maps and gates and the routes between sectors remain open.
+Start with a small [gate network](planning-roadmap.md#jump-gate-network). Keep only the geography the story depends on consistent across universes. Generate the remaining connections and gate locations when creating each universe. Every pairing then stays fixed for that universe.
+
+For example, if a story depends on a convoy passing through a particular sector, preserve that route. If the story only needs the convoy to reach a refinery, the generator can choose which sectors it crosses. Within a sector, gates can be far enough apart that a pilot follows a hyperlane from one to the next. The exact number of maps and gates remains open.
 
 ## Discoveries and return visits
 
