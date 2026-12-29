@@ -130,7 +130,7 @@ Jump gates are ancient technology. Their origins can be developed later. Even if
 
 During a [jump](planning-roadmap.md#travel-between-locations), the pilot sees a loading screen while the destination sector loads. A hyperspace animation is one possible treatment. The pilot resumes flight at the paired gate.
 
-On arrival, the ship is invisible to other players and NPCs and immune to damage for about a minute. The timer starts when the pilot regains control. Moving or attacking ends both protections immediately, giving a stationary pilot time to assess the exit.
+The moment the ship loads into the destination sector, it becomes invisible to other players and NPCs and immune to damage for about a minute. This protects the pilot while the loading screen clears and the client renders the first frames. Moving or attacking ends both effects immediately.
 
 Start with a small [gate network](planning-roadmap.md#jump-gate-network). Keep only the geography the story depends on consistent across universes. Generate the remaining connections and gate locations when creating each universe. Every pairing then stays fixed for that universe.
 

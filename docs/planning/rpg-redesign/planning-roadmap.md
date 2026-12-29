@@ -262,15 +262,15 @@ Routine events can resolve through the simulation alone. When a response calls f
 
 Show the travelling pilot a loading screen while the destination sector loads. A hyperspace animation is optional. Other players in the room continue playing.
 
-**Proposed handoff.** After the server approves the jump under the [combat rules](#jumping-and-docking-during-combat), remove the ship from the origin sector and keep it in transit. Neither sector can target the ship during loading. When the destination is ready and the pilot can take control, place the same ship at the [paired gate](#jump-gate-network) with its existing damage and inventory.
+**Proposed handoff.** After the server approves the jump under the [combat rules](#jumping-and-docking-during-combat), remove the ship from the origin sector and keep it in transit. Neither sector can target it in transit. When the destination sector is ready, place the same ship at the [paired gate](#jump-gate-network) with its existing damage, inventory and [arrival protection](#jump-gate-arrival-protection) already active.
 
 Test a slow load with observers at both gates. Verify that a rejected jump leaves the pilot in control at the origin, an approved jump produces one arrival, and an interrupted load or reconnect cannot duplicate the ship or strand it in transit. Define timeout and recovery behaviour for a failed transfer.
 
 ### Jump gate arrival protection
 
-Start a single protection window when the pilot gains control at the destination gate. For roughly 60 seconds, other players and NPCs cannot see or target the ship, and it takes no damage. End both effects together when the pilot first moves, attacks or runs out of time, whichever happens first. Remove protection before resolving that movement or attack. Tune the duration during playtesting.
+Start the timer in the same simulation tick that the ship enters the destination sector, even if the client still shows the loading screen. For roughly 60 seconds, other players and NPCs cannot see or target the ship, and it takes no damage. Rendering the first frame and returning control to the pilot have no effect on the timer. End both protections on expiry or immediately before the pilot's first movement or attack, whichever comes first. Tune the duration during playtesting.
 
-Test a slow load at a guarded gate. Verify that loading consumes none of the window and that a stationary pilot remains protected from incoming fire until expiry. Test movement and firing separately. Stopping again or reconnecting to the same ship must never restart the timer. Keep [station launches](#docking-and-station-destruction) under their existing rules.
+Test a guarded gate with incoming fire on the arrival tick. Delay the first visible frame and player control by ten seconds. With a 60-second timer, verify that the ship was protected throughout the delay and has 50 seconds left. Check that stale input from the origin sector cannot break protection. Test movement and firing separately. Stopping again or reconnecting to the same ship must never restart the timer. Keep [station launches](#docking-and-station-destruction) under their existing rules.
 
 **Current question.** If the pilot spots an ambush while still protected, can they jump straight back through the gate, or must they move into position first?
 
