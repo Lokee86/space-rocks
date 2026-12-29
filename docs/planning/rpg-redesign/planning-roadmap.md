@@ -254,13 +254,13 @@ Use the existing [universe clock rules](phase-1-game-design.md#universe-time). C
 
 ### Campaign pacing
 
-**Open design question.** An active threat can resolve off-screen. When a sequence becomes active is still undecided. Players should have room to explore, farm gear and take side missions without feeling they must race through the campaign.
+Use events to drive campaign sequences. The author can tie a sequence to a player action, a change in world conditions, a scheduled time or the outcome of another event. Each sequence defines its own triggers. The engine imposes no universal countdown or requirement that a player first accept a mission.
 
-Compare two versions of the same ambush. In one, the captain already has a departure time and the convoy sails even if the crew never meets her. In the other, the crew can interview her and investigate at their own pace. Filing her testimony puts her on the next convoy. Once she departs, the attack can happen without the players in either version.
+Routine events can resolve through the simulation alone. When a response calls for judgment, the narrator uses [available game tools](phase-1-game-design.md#narrative-authority-in-the-first-version) in light of current facts and author guidance. The game checks each requested action against the current state. Its result can trigger further events. For example, a request to arrange an escort can start a contract. The captain's survival still depends on what happens en route.
 
-Test whether players can tell when a detour is safe and what action puts the captain at risk. Check whether they feel free to pursue a side mission after the immediate danger passes. In a shared universe, include a pilot who was elsewhere when a teammate filed the testimony. Keep both versions provisional.
+### Travel between locations
 
-**Current question.** Should players generally be able to investigate a lead at their own pace until a clearly signalled event puts someone at risk?
+**Current question.** When the server approves a jump, should the ship enter transit immediately or stay under the pilot's control in the original sector until the destination is ready?
 
 ### Remaining architecture work
 
@@ -370,6 +370,10 @@ Check that crafting requires the ingredients and a crafting station. Under the b
 **Output.** Focused system plans linked to the [gameplay planning index](../domains/gameplay/!INDEX.md). For each selected activity, define inputs, consequences, failure cases and a way to verify it in play.
 
 ## Phase 5 — Adaptive narrative framework
+
+Work with campaign authors to test [event timing](#campaign-pacing). Compare two versions of the same ambush. In one, the captain already has a departure time and the convoy leaves even if the crew never meets her. In the other, filing her testimony puts her on the next convoy. Once she departs, the attack can happen without the players in either version.
+
+Test whether players can tell when a detour is safe and what action puts the captain at risk. Check whether they feel free to pursue a side mission after the immediate danger passes. In a shared universe, include a pilot who was elsewhere when a teammate filed the testimony. Keep both versions provisional.
 
 Test two routes through the same campaign conflict. Check that later encounters reflect what happened along each route and what each NPC could reasonably know, including when players found an unplanned solution.
 

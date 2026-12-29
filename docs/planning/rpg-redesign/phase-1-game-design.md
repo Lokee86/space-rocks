@@ -329,6 +329,8 @@ The player should be able to look back and understand how an unexpected turn gre
 
 The conventional simulation handles routine NPC behaviour and resolves gameplay actions. Limit individual NPC reasoning to chat interactions. Outside conversations, the narrator makes any necessary decisions that the simulation cannot resolve. This lets the world respond to events without running a separate thought process for every NPC.
 
+Campaign sequences are [event driven](planning-roadmap.md#campaign-pacing). The author decides what can set each sequence in motion. When an event calls for a narrative response, the narrator considers the established facts and chooses among the tools the game makes available. The game validates actions and records what actually happens.
+
 For example, if the convoy carried medicine, that fact stands even if nobody scanned it. If the recipient has never been established and the story needs one, the narrator can name a clinic. If the clinic needs another shipment, the narrator can use the game engine to create a delivery contract. Future conversations and events must respect the same facts.
 
 ## NPC conversations
