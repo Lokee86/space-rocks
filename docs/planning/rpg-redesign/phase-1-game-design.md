@@ -134,6 +134,8 @@ The moment the ship loads into the destination sector, it becomes invisible to o
 
 If the server cannot place the ship at the destination after departure, the same ship returns just outside the original gate's activation range with full arrival protection. It keeps the damage and inventory it had when it left.
 
+For [interior entry](planning-roadmap.md#interior-entry), grant the same protection only when loading the destination requires a loading screen. A seamless level swap grants no invisibility or invulnerability.
+
 Start with a small [gate network](planning-roadmap.md#jump-gate-network). Keep only the geography the story depends on consistent across universes. Generate the remaining connections and gate locations when creating each universe. Every pairing then stays fixed for that universe.
 
 Every sector in the initial design can be reached through ordinary gates. Hidden gates are optional and, if included, provide shortcuts. Later expansions could also use a hidden gate as the sole entrance to an optional sector.

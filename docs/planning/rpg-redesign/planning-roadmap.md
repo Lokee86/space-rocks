@@ -276,7 +276,13 @@ Test a guarded gate with incoming fire on the arrival tick. Delay the first visi
 
 Keep the gap small enough that a brief movement toward the gate brings the ship back into range. That movement ends protection before the return jump. Use the same [shortest wrapped distance](../../systems-design/world/toroidal-wrap.md) for placement and activation. Test a gate beside a sector boundary. Verify that a stationary arrival cannot jump back even after protection expires, and that a short approach allows a return jump under the usual combat rules.
 
-**Current question.** Should characters entering an interior on foot receive the same arrival protection while the new map loads?
+### Interior entry
+
+When entering an interior requires a loading screen, apply the [jump gate protection rules](#jump-gate-arrival-protection) to the character from the tick they appear inside. Invisibility and invulnerability last roughly 60 seconds or until the first movement or attack, whichever comes first. A seamless phase change grants neither effect.
+
+Test both transitions into the same occupied interior. With a loading screen, delay the first visible frame and verify that protection is already active and counting down. With a seamless swap, verify that nearby enemies can see and target the character immediately. Repeat the seamless swap to check that changing levels cannot refresh protection.
+
+**Current question.** Should the client start loading an interior as the pilot approaches a station, or wait until the pilot requests docking?
 
 ### Remaining architecture work
 
