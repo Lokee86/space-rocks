@@ -302,7 +302,13 @@ During the shared reconnect window, use the [reconnect flow](../domains/platform
 
 Start a mission with two players and a spare slot. Disconnect one player while the other advances the objective. Test a return before the timeout and again after it. In both cases, reject a newcomer and a substitute character from the original account. Verify that the eligible character returns once with the current objective state. Reject a return after the mission ends or after [Hardcore retirement](phase-1-game-design.md#hardcore-retirement).
 
-**Current question.** If everyone disconnects from a one-shot mission and nobody returns before the last reconnect window expires, should the server end the run?
+### Ending an empty one-shot mission
+
+If every player disconnects, keep the run open for the remaining reconnect windows. Continue applying the [combat disconnect rules](#disconnects-during-combat) to each character on their own timer. When the last window expires, end the run if nobody has returned. A later reconnect cannot reopen it.
+
+Test two players who disconnect at different times. Let the first window expire. Verify that the first player can still return with an eligible character before the second window closes and that the mission continues with that player connected. Repeat with no return. Verify that the server ends the run once at the second deadline and preserves any deaths that occurred during the wait.
+
+**Current question.** If the whole party dies in a Softcore one-shot mission, should the run end or should players respawn and retry the encounter?
 
 ### Remaining architecture work
 
