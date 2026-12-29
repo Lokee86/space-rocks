@@ -320,7 +320,13 @@ After success or failure, reuse the [planned Arcade return-to-lobby flow](../dom
 
 Test a group of three after both success and failure. Have one player return to the lobby, one stay on the results screen and one leave. Verify that the first player's choice leaves the second player's results visible. Have the second player return and start another mission together in the same room. Check that the departing player remains on the completed run's record and has no slot in the new run.
 
-**Current question.** Should players be able to switch to another eligible character in the lobby between one-shot missions?
+### Character selection at login
+
+Keep the [character selected at login](phase-1-game-design.md#session-design) for the entire login session. Returning to a lobby, leaving a room or reconnecting does not reopen character selection. To switch, log out and select another character at the next login.
+
+Test two missions in the same lobby. Verify that both use the original character and that the server rejects an attempted swap between runs. After a Hardcore death, verify that the retired character cannot enter the next Hardcore mission. Log out and select another active Hardcore character. Check that the new character can join an eligible lobby but cannot take the original character's place in a [locked roster](#late-entry-into-one-shot-missions).
+
+**Current question.** Should a Softcore group be able to switch between one-shot missions and Arcade matches in the same lobby?
 
 ### Remaining architecture work
 

@@ -72,7 +72,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | Players leave their ships to enter interiors. | An interior is an on-foot map, such as a station or a planetary outpost. |
 | Both map types use toroidal geometry. | Pilots can fly across a sector boundary and emerge on the opposite side. Interior layouts conceal the wrap so the space feels bounded. |
 | [Generate the full starting universe](planning-roadmap.md#universe-generation) using authored story nodes and procedural variation. | Every initial map exists before the first visit. Players discover it through play, and later events can add new content. |
-| Each account owns its characters and universes independently. | Players select a character and a compatible universe separately. A character's death or retirement leaves the account's universes intact. |
+| Each account owns its characters and universes independently. | Players select a character at login and choose a compatible universe separately. A character's death or retirement leaves the account's universes intact. |
 | The universe is the shared instance. | Every location has one history within that universe. Players and parties never get private copies of a location. |
 | Every active player can make lasting campaign decisions. | A guest can resolve a shared objective or the central conflict without the owner's approval. |
 | Each character keeps a separate map for each universe. | Explored areas and last known locations persist between visits. Players can guide each other to sites, but cannot transfer map data or individual discoveries. |
@@ -97,6 +97,8 @@ If a universe loses its last valid spawn point, surviving characters can keep pl
 The [existing player experience plan](../domains/gameplay/player-experience-systems.md) puts inventory, hangar and shop access in the pregame menu. Review which of those actions should also be available while docked. The menu layout remains open.
 
 ## Session design
+
+Players [select a character at login](planning-roadmap.md#character-selection-at-login) and keep that character across lobbies, missions, Arcade matches and campaign visits. To change characters, log out and choose again at the next login.
 
 The recurring loop is to choose a goal, prepare a loadout, pursue the goal in space or on foot, then use what happened to decide what to do next. A new piece of gear can change how a character fights. A discovery or a change in the universe can give that character a new destination even when their equipment stays the same.
 
