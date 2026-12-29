@@ -159,7 +159,7 @@ One option for [Phase 2](planning-roadmap.md#simulation-and-client-loading) is t
 
 ## Universe time
 
-An empty sector can keep changing while players are active elsewhere in the universe. Closing the room is a separate decision about time. Support both a complete pause and selective use of real-world time. A complete pause is the preferred default.
+Empty sectors and [unoccupied interiors](planning-roadmap.md#unoccupied-interiors) can keep changing while players are active elsewhere in the universe. Scheduled events can update a merchant's stock or repopulate a dungeon without simulating every NPC's movements. Closing the room is a separate decision about time. Support both a complete pause and selective use of real-world time. A complete pause is the preferred default.
 
 | Timing | Effect when the room reopens |
 | --- | --- |

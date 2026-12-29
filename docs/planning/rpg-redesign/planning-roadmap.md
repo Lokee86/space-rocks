@@ -220,7 +220,13 @@ Connect all initial sectors with ordinary gates. Hidden gate pairs may be omitte
 
 ### Unoccupied interiors
 
-**Current question.** When the last player leaves an interior, should detailed simulation stop while events and timers continue to update the location, as they do in an empty sector?
+Apply the [same simulation rules as empty sectors](#simulation-and-client-loading). When the last player leaves an interior, suspend detailed movement, collisions and combat. A character who remains vulnerable under the [combat exit rules](#disconnects-during-combat) still counts as present. If an interior event directly threatens players elsewhere, simulate only the parts needed to resolve that threat.
+
+Keep the interior's shared state. Scheduled events such as merchant restocks and [dungeon recovery](phase-1-game-design.md#dungeon-recovery) can update it abstractly. Resume from the current state when someone enters. Leaving alone never starts a new dungeon or restarts its timer. When the room closes, apply the usual [clock rules](phase-1-game-design.md#universe-time).
+
+Test a cleared dungeon with everyone back in space. Have one crew return before recovery and another after the deadline. Verify that the first visit preserves the aftermath, recovery occurs once, and both crews see the same result. Repeat with a merchant restock while the station interior is empty.
+
+**Current question.** Should NPCs travel between sectors on their own, for example a merchant convoy delivering supplies to another station?
 
 ### Remaining architecture work
 
