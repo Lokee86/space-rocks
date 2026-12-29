@@ -469,6 +469,8 @@ If everyone disconnects and nobody returns before the [last reconnect window exp
 
 By default, when the whole party dies in a Softcore one-shot mission, players respawn and retry the [unresolved encounter](#death-and-narrative-memory) in the same run. A mission can instead specify that a full party wipe ends the run in failure. Both settings preserve [per-death penalties](#death-penalties). [Hardcore retirement](#hardcore-retirement) still applies on death in Hardcore missions.
 
+After success or failure, players can [return to the same lobby](planning-roadmap.md#returning-to-the-mission-lobby) and pick another mission together. Each player decides when to leave the results screen.
+
 ## Shared progression
 
 Players who want to reach endgame entirely on foot can choose standalone activities that start them at the action. Softcore and Mediumcore characters can use Arcade and one-shot missions. Active Hardcore characters rely on one-shot missions for this route because Arcade is unavailable to them. Progress earned this way leaves the campaign in each universe where its players left it.

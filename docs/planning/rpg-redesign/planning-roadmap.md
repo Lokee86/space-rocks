@@ -314,7 +314,13 @@ Read the [Softcore wipe rule](phase-1-game-design.md#standalone-one-shot-mission
 
 Test both settings with two players who have completed the first objective. Keep the second player fighting when the first dies and verify that the encounter continues. Then have both players down at once. Check that the default allows a retry from the second objective and the override ends the run once. Apply each character's death penalty once per death in both cases.
 
-**Current question.** After a one-shot mission ends, should players be able to [return to the same lobby](../domains/platform/multiplayer-session-and-lifecycle.md#gameover-and-return-to-lobby) to choose another mission together, or should the room close?
+### Returning to the mission lobby
+
+After success or failure, reuse the [planned Arcade return-to-lobby flow](../domains/platform/multiplayer-session-and-lifecycle.md#gameover-and-return-to-lobby) so the group can select [another one-shot mission](phase-1-game-design.md#standalone-one-shot-missions) in the same room. Each player can return independently. Keep the finished run's results intact and lock a fresh roster when the next mission starts.
+
+Test a group of three after both success and failure. Have one player return to the lobby, one stay on the results screen and one leave. Verify that the first player's choice leaves the second player's results visible. Have the second player return and start another mission together in the same room. Check that the departing player remains on the completed run's record and has no slot in the new run.
+
+**Current question.** Should players be able to switch to another eligible character in the lobby between one-shot missions?
 
 ### Remaining architecture work
 
