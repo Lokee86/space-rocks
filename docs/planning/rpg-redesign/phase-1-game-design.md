@@ -473,7 +473,7 @@ If everyone disconnects and nobody returns before the [last reconnect window exp
 
 By default, when the whole party dies in a Softcore one-shot mission, players respawn and retry the [unresolved encounter](#death-and-narrative-memory) in the same run. A mission can instead specify that a full party wipe ends the run in failure. Both settings preserve [per-death penalties](#death-penalties). [Hardcore retirement](#hardcore-retirement) still applies on death in Hardcore missions.
 
-After success or failure, players can [return to the same lobby](planning-roadmap.md#returning-to-the-mission-lobby) and pick another mission together. Each player decides when to leave the results screen.
+After success or failure, players can [return to the same lobby](planning-roadmap.md#returning-to-the-mission-lobby) and pick another mission together. Each player decides when to leave the results screen. If the [mission selection changes](planning-roadmap.md#mission-selection-and-readiness), everyone must mark themselves ready again.
 
 ## Shared progression
 

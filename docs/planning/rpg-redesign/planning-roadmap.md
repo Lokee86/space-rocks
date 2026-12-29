@@ -332,7 +332,13 @@ Keep each [lobby's activity](phase-1-game-design.md#standalone-arcade-modes) fix
 
 Test a Softcore group eligible for both activities. Try switching in each direction before the first run and after returning from results. Verify that the room keeps its original listing and that nobody moves into the other activity. Select another mission in the mission lobby and confirm that the room still appears under one-shot missions.
 
-**Current question.** If the selected one-shot mission changes after players have marked themselves ready, should everyone have to ready up again?
+### Mission selection and readiness
+
+When the server accepts a different [one-shot mission](phase-1-game-design.md#standalone-one-shot-missions), clear every player's ready status, including whoever changed the selection. Cancel any [unlocked countdown](../domains/platform/multiplayer-session-and-lifecycle.md#ready-countdown-and-start-lifecycle). Once the start locks, reject mission changes.
+
+Test a change from mission A to mission B during the countdown. Verify that everyone sees B with all players unready and that the old countdown cannot start either mission. A delayed Ready message for A must not count toward B. Switch back to A and verify that the earlier confirmations stay cleared.
+
+**Current question.** Should a standalone one-shot mission support multiple linked maps, such as a sector and a station interior, or stay on a single map?
 
 ### Remaining architecture work
 
