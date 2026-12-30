@@ -505,6 +505,8 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 At launch, the owner starts a saved private universe. A solo game is a [Closed room with one player](planning-roadmap.md#changing-access-during-play). The owner can invite friends directly or switch between Open and Closed access during play. Switching back to Closed requires a password or invitation for new arrivals. Players already in the room can stay.
 
+Private sessions default to [Close with owner](planning-roadmap.md#universe-session-lifetime). When the owner leaves, the game saves the universe and ends the session for everyone. An unexpected disconnect allows time to reconnect, and the usual combat exit rules still apply. Owners can choose **Keep playing** to let guests continue after they leave.
+
 Letting selected friends restart an inactive private universe remains a possible future feature. A solo-only Iron Man universe that never admits guests is another possibility. Ordinary Closed rooms can always admit invited guests under the usual entry rules.
 
 ## Optional PvP

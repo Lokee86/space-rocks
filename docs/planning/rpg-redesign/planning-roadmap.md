@@ -38,14 +38,14 @@ Give exploration a dedicated design pass. Describe what motivates a player to le
 
 Phase 1 separates [starting a private universe session](phase-1-game-design.md#guest-access-at-launch) from [playing in an active session](phase-1-game-design.md#shared-campaign-decisions). At launch, only the owning account can restart a private universe after the session ends. Any active player can make lasting campaign decisions. Independent access to an inactive private universe for selected friends remains a possible future feature.
 
-The owner of a private universe selects a departure rule for each session before admitting guests. The server keeps the selection with the active room so it can apply the rule even if the owner's client disconnects without sending a leave request. The selection can differ between sessions. Public rooms have no player owner to trigger a departure rule.
+Private universe sessions default to **Close with owner**. The owner can choose **Keep playing** before admitting guests. The server keeps the selection with the active room so it can apply the rule even if the owner's client disconnects without sending a leave request. The selection can differ between sessions. Public rooms have no player owner to trigger a departure rule.
 
 | Session setting | Effect when the universe owner leaves |
 | --- | --- |
 | Keep playing | Guests can continue advancing the campaign. Leave the room owner role vacant until the universe owner returns. Save and end the session when the last player leaves. |
-| Close with owner | Save the shared progress and close the room for everyone. |
+| Close with owner (default) | Save the shared progress and close the room for everyone. |
 
-The original account keeps the universe in both cases. The default departure setting remains undecided.
+The original account keeps the universe in both cases.
 
 Outside combat, **Leave** applies the selected rule immediately. During combat, follow the [combat exit rules](#disconnects-during-combat) before closing a room because the owner or last player left.
 
@@ -53,7 +53,7 @@ Outside combat, **Leave** applies the selected rule immediately. During combat, 
 
 On an unexpected disconnect, give the owner the [same reconnect timeout](../domains/platform/multiplayer-session-and-lifecycle.md#later-active-reconnect-upgrade) as every other player. A successful reconnect cancels the pending departure. If the timeout expires, apply the session's departure rule once. Tune the common duration during playtesting. Keep [temporary gameplay transport loss](../domains/platform/multiplayer-session-and-lifecycle.md#gameplay-transport-loss-and-bounded-renegotiation) separate from leaving the room.
 
-Check both settings using the [cooperative session](phase-1-game-design.md#cooperative-session). Test a deliberate exit, a reconnect before expiry and a disconnect that times out. With Keep playing, verify that a guest can complete the handoff after the owner leaves. Repeat with the owner explicitly ending the session first. Reopen the save and verify that only actions completed before closure persist.
+Check both settings using the [cooperative session](phase-1-game-design.md#cooperative-session). Leave the default unchanged and verify that an ordinary departure saves the universe and ends the session for everyone. Test a reconnect before expiry and a disconnect that times out. With Keep playing, verify that a guest can complete the handoff after the owner leaves. Repeat with the owner explicitly ending the session first. Reopen the save and verify that only actions completed before closure persist.
 
 ### Universe type and room access
 
@@ -354,7 +354,7 @@ Use the campaign's [generation rules](#universe-generation) for each new run. Th
 
 Test a rescue across two runs with different generated layouts. Verify that both contain the required station, captive and a viable rescue route. Within each run, verify that players entering separately see the same layout and that a retry cannot reroll it.
 
-**Current question.** Which [owner departure rule](#universe-session-lifetime) should a private universe use by default when guests are present, **Close with owner** or **Keep playing**?
+**Current question.** When the owner is alone in a Closed private room, should they be able to pause the simulation without ending the session?
 
 ### Remaining architecture work
 
