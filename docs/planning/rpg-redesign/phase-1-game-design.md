@@ -530,6 +530,8 @@ Choose one setting when creating a campaign universe or a match that supports op
 | Non-PvP (default) | Opponents can damage each other only when both have individually flagged for PvP. |
 | PvP | Opponents can damage each other regardless of their flags. |
 
+If a private universe owner [kicks or bans](planning-roadmap.md#local-moderation) a guest they are fighting, the action takes effect when their fight ends. This applies in both PvP and opt-in combat.
+
 ## Off-screen player indicators
 
 Universal indicators apply only when both players are unflagged in a non-PvP universe and share the same map. Distance and party membership do not matter. Pilots in space see other pilots in that sector. Players inside a station see only players in that same interior. Each other interior is a separate map, even within the same sector.

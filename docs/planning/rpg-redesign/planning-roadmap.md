@@ -90,6 +90,10 @@ If the owner disconnects during paused combat, apply the existing [combat exit r
 
 In an active private room, the universe owner can [kick or ban](../domains/platform/multiplayer-session-and-lifecycle.md#kick-and-ban) a player under either access setting. A kick allows rejoining through normal admission. A ban blocks that account for the lifetime of the room. Neither action affects other games or imposes a platform penalty.
 
+If the owner requests a kick or ban against a guest they are actively fighting, defer the action until the [PvP engagement](phase-1-game-design.md#encounter-participation) between them ends. The server keeps both players in the fight and applies the pending action once when that engagement ends. A PvP flag alone does not delay removal.
+
+Test a kick and a ban in separate duels. Verify that the guest can keep fighting until the engagement ends, then check that only the kicked guest can rejoin the same room. Repeat with both players flagged but out of combat and verify immediate removal.
+
 Test all four combinations through [room discovery](../domains/platform/matchmaking-and-room-discovery.md#rpg-room-access). Check that changing who joins first, disconnecting and reconnecting never promote a guest. Closed access still allows authorized joins while the room is running. The lifecycle state `Closed` means the session has ended.
 
 ### Public universe creation
@@ -384,7 +388,7 @@ In a private room with [Keep playing](#universe-session-lifetime), reserve one s
 
 Test an owner and seven guests in an eight-player room. Have the owner leave deliberately, then repeat with a disconnect that times out. In each case, reject an eighth guest and admit the returning owner without displacing anyone. Repeat with the owner absent until the last guest leaves. Verify that the room saves and closes despite the reservation. Public rooms reserve no owner slot.
 
-**Current question.** If a private universe owner tries to [kick or ban](#local-moderation) a guest they are fighting in PvP, should removal be immediate or wait until their fight ends?
+**Current question.** [End session for everyone](#universe-session-lifetime) currently removes an owner's PvP opponent immediately, even when a kick would be deferred. Should the server defer that shutdown request until the owner's PvP engagement ends?
 
 ### Remaining architecture work
 
