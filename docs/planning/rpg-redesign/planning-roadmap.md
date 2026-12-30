@@ -72,6 +72,14 @@ Use one room lifecycle for [solo and cooperative campaigns](phase-1-game-design.
 
 Test a solo pilot opening the room during a fight. Admit a second pilot, then switch back to Closed. Verify that both remain in the same fight. A third pilot using an outdated Open listing must now supply a password or invitation. When guests leave, the owner continues solo in the same room.
 
+### Pausing a solo campaign
+
+Allow the [private universe owner](phase-1-game-design.md#guest-access-at-launch) to pause the simulation while alone in a Closed room, including during combat. Keep the room active and suspend guest admission until play resumes. Check occupancy and admission together so that a simultaneous join and pause cannot leave a guest in a paused room.
+
+Pause with an incoming shot in flight. Verify that the shot and combat timers stop, that a valid invitation cannot admit a guest and that resuming continues the same fight. Admit the guest after resuming and verify that the owner can no longer pause. Repeat with the owner alone in an Open room and reject the pause.
+
+If the owner disconnects during paused combat, apply the existing [combat exit rules](#disconnects-during-combat). Verify that the pause cannot shield a disconnected character from damage.
+
 ### Local moderation
 
 In an active private room, the universe owner can [kick or ban](../domains/platform/multiplayer-session-and-lifecycle.md#kick-and-ban) a player under either access setting. A kick allows rejoining through normal admission. A ban blocks that account for the lifetime of the room. Neither action affects other games or imposes a platform penalty.
@@ -354,7 +362,7 @@ Use the campaign's [generation rules](#universe-generation) for each new run. Th
 
 Test a rescue across two runs with different generated layouts. Verify that both contain the required station, captive and a viable rescue route. Within each run, verify that players entering separately see the same layout and that a retry cannot reroll it.
 
-**Current question.** When the owner is alone in a Closed private room, should they be able to pause the simulation without ending the session?
+**Current question.** When solo pausing is available, should opening the map, inventory or journal pause play automatically, or should pausing require an explicit command?
 
 ### Remaining architecture work
 
