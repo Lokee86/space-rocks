@@ -42,7 +42,7 @@ Private universe sessions default to **Close with owner**. The owner can choose 
 
 | Session setting | Effect when the universe owner leaves |
 | --- | --- |
-| Keep playing | Guests can continue advancing the campaign. Leave the room owner role vacant until the universe owner returns. Save and end the session when the last player leaves. |
+| Keep playing | Guests can continue advancing the campaign. Reserve [one slot](#campaign-room-capacity) for the owning account and leave the owner role vacant until it returns. Save and end the session when the last player leaves. |
 | Close with owner (default) | Save the shared progress and close the room for everyone. |
 
 The original account keeps the universe in both cases.
@@ -378,7 +378,11 @@ Use the [existing room limit](../../services/game-server/rooms/lobby-and-start-r
 
 Test eight pilots together, then spread them across sectors and interiors. Verify that docking and jumping preserve each player's room slot and a ninth player cannot join in either case. Repeat with a lower configured capacity. Compare [server tick times](../domains/technical/runtime-performance-and-scale-budget.md) for the grouped and distributed cases.
 
-**Current question.** With **Keep playing** enabled, should a private room reserve a slot for the absent owner after the normal reconnect window ends, or can another guest fill it?
+In a private room with [Keep playing](#universe-session-lifetime), reserve one slot for the owning account while it is absent, even after the normal reconnect timeout. Count that slot once against the room limit, including during the reconnect window. The reservation preserves capacity only. The returning character must still meet the [entry rules](phase-1-game-design.md#universe-entry-rules). Release the reservation when the owner returns to occupy the slot or the session ends.
+
+Test an owner and seven guests in an eight-player room. Have the owner leave deliberately, then repeat with a disconnect that times out. In each case, reject an eighth guest and admit the returning owner without displacing anyone. Repeat with the owner absent until the last guest leaves. Verify that the room saves and closes despite the reservation. Public rooms reserve no owner slot.
+
+**Current question.** The [immediate shutdown rule](#universe-session-lifetime) lets a Hardcore owner escape combat by ending the session for everyone. Should an owner in combat have to wait for the normal [combat exit rules](#disconnects-during-combat) before shutdown takes effect?
 
 ### Remaining architecture work
 
