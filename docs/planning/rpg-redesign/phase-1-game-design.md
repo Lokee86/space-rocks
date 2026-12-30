@@ -56,8 +56,8 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | Death preserves encounter credit. | A participant still gets their personal loot roll and experience if the group wins before they return. |
 | Destruction of a piloted ship counts as the pilot's death in campaign play and one-shot missions. | Apply the same character death rules as on foot, including retirement for Hardcore characters. |
 | [Docking](planning-roadmap.md#docking-and-station-destruction) stores the ship safely. | If the station is destroyed, characters still inside die and their stored ships survive. |
-| A station under attack sounds a station-wide alarm and displays its remaining health. | Pilots [escape the station](planning-roadmap.md#docking-and-station-destruction) when the server accepts their launch, even if the station falls while space is still loading. |
-| A station that turns hostile while a pilot is inside still allows departure. | A pilot who reaches their ship can launch. A seamless launch exposes the ship to station defenses immediately. |
+| A station under attack sounds a station-wide alarm and displays its remaining health. | Pilots [escape the station](planning-roadmap.md#docking-and-station-destruction) when the server accepts their launch. |
+| A station that turns hostile while a pilot is inside still allows departure. | A pilot who reaches their ship can launch. Station defenses can target the ship immediately on launch. |
 | A Hardcore universe remembers character deaths. | Those deaths remain part of its history across sessions. Softcore deaths generally leave no lasting narrative record. |
 | Named NPCs can die permanently in any universe. | Even a central campaign character stays dead. Later events and conversations must respect that death. |
 | Characters have three death penalty tiers. | Softcore takes durability damage, Mediumcore adds recoverable inventory drops and Hardcore retires to Softcore. |
@@ -140,9 +140,9 @@ The moment the ship loads into the destination sector, it becomes invisible to o
 
 If the server cannot place the ship at the destination after departure, the same ship returns just outside the original gate's activation range with full arrival protection. It keeps the damage and inventory it had when it left.
 
-Apply the same rule in both directions [between space and interiors](planning-roadmap.md#interior-entry-and-station-launch). Grant arrival protection only when the transition requires a loading screen. A seamless entry or launch grants no invisibility or invulnerability.
+[Docking and launching at stations](planning-roadmap.md#interior-entry-and-station-launch) use preloaded chunks and have no loading screens or arrival protection. If the station falls immediately after docking, the pilot dies like anyone else inside. Other interior transfers grant protection only when they require a loading screen.
 
-[Preload nearby areas](planning-roadmap.md#simulation-and-client-loading) when loading on demand would interrupt play. For example, approaching a station can prepare its interior, and approaching the dock from inside can prepare nearby space. Preloading leaves undiscovered locations off the character's map.
+[Preload nearby areas](planning-roadmap.md#simulation-and-client-loading) before the player needs them. Prepare the station interior on approach and nearby space as the pilot returns to the dock. Preloading leaves undiscovered locations off the character's map.
 
 Start with a small [gate network](planning-roadmap.md#jump-gate-network). Keep only the geography the story depends on consistent across universes. Generate the remaining connections and gate locations when creating each universe. Every pairing then stays fixed for that universe.
 

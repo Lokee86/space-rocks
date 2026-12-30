@@ -144,13 +144,13 @@ Check an unvisited station before any player enters its sector. Apply an off-scr
 
 Once docking completes, store the ship at the station and remove it from active flight. Players still in the sector cannot target or damage the stored ship. The pilot now controls a character inside the station.
 
-If the station turns hostile while the pilot is inside, the pilot can still launch by reaching their ship before the station falls. Losing docking permission affects [respawning](#returning-to-a-universe) and future docking attempts. It cannot prevent departure. Station defenses can attack immediately on a seamless launch. A [launch with a loading screen](#interior-entry-and-station-launch) grants the usual arrival protection.
+If the station turns hostile while the pilot is inside, the pilot can still launch by reaching their ship before the station falls. Losing docking permission affects [respawning](#returning-to-a-universe) and future docking attempts. It cannot prevent departure. Station defenses can target the ship as soon as it launches.
 
 When the station comes under attack, sound an alarm throughout the station and show everyone inside how much health it has left. Keep that indicator in sync with the station's actual health, including when no pilots are flying in the sector. Players who enter during the attack must receive the current warning and health reading.
 
-Players decide when to head back to their ships. The pilot escapes the station as soon as the server accepts the launch. At that point, remove the pilot from the interior and the ship from station storage. If the station falls before the ship appears in space, finish the launch with the same ship. The pilot is already outside for purposes of station destruction. [Arrival protection](#interior-entry-and-station-launch) still begins only when the ship appears in space and only if a loading screen was required.
+Players decide when to head back to their ships. The pilot escapes as soon as the server accepts the launch. Remove the pilot from the interior and the ship from storage at that point. If the station falls before the ship appears in space, finish the launch with the same ship. [Station transfers](#interior-entry-and-station-launch) grant no arrival protection.
 
-If the station is destroyed, characters still inside die. Apply each character's [death penalty](phase-1-game-design.md#death-penalties) once. The stored ship survives. The pilot takes no additional penalty for ship loss.
+If the station is destroyed, everyone still inside dies, including anyone who just docked. Apply each character's [death penalty](phase-1-game-design.md#death-penalties) once. The stored ship survives. The pilot takes no additional penalty for ship loss.
 
 If another accessible station exists, the preferred recovery option is to transfer the same ship there. A retrieval fee is an option. If adopted, preserve a route back to flight for a player with no Orebits. If no destination remains, the character still owns the ship. A fallen Hardcore pilot [retires to Softcore](phase-1-game-design.md#hardcore-retirement) and must be able to recover the ship without re-entering the Hardcore universe.
 
@@ -208,7 +208,7 @@ Test the loss of the last station with a pilot still flying. Verify that the pil
 
 Test two characters who share a home station. After a change of ownership, the station refuses docking to only one of them. Verify that only that character gets a new home, that restoring access leaves the new assignment intact and that neither character's home changes merely because they enter PvP.
 
-Test a pilot docked during a hostile takeover. Verify that the stored ship stays safe until launch, the pilot can reach it and launch despite losing docking permission, and the ship becomes a valid target once any arrival protection ends. A request to dock again must fail while the station denies access.
+Test a pilot docked during a hostile takeover. Verify that the stored ship stays safe until launch, the pilot can reach it and launch despite losing docking permission, and the ship becomes a valid target immediately on launch. A request to dock again must fail while the station denies access.
 
 ### Sector discovery
 
@@ -310,9 +310,9 @@ Keep the gap small enough that a brief movement toward the gate brings the ship 
 
 ### Interior entry and station launch
 
-Apply the same test in both directions. If the transfer requires a loading screen, grant [arrival protection](#jump-gate-arrival-protection) from the tick the character appears inside or the ship appears in space. Invisibility and invulnerability last roughly 60 seconds or until the first movement or attack, whichever comes first. A seamless phase change grants neither effect. Jump gates retain their own rule.
+Use [chunk preloading](#simulation-and-client-loading) for both directions of station travel. Prepare the interior near the dock on approach and the surrounding space as the pilot heads back to the ship. Docking and launching are seamless. Neither displays a loading screen or grants invisibility or invulnerability. For other interiors, retain [arrival protection](#jump-gate-arrival-protection) only where a loading screen is required. Jump gates keep their own rule.
 
-Test entry and launch with the destination preloaded, then repeat with a required loading screen. With a seamless swap, verify that nearby enemies can see and target the arrival immediately. With a loading screen, delay the first visible frame and verify that protection is already counting down. Use the server's transfer state to grant protection. A client displaying a loading overlay cannot grant or extend it.
+Test both directions under fire. Verify that the interior and exterior are ready at the handoff and that enemies can target the arriving character or ship immediately. Dock just before destruction and verify that the pilot dies once, the ship stays in the [stored ship recovery flow](#docking-and-station-destruction) and the pilot never reappears in flight. Repeat with a slow client to check that a rendering delay cannot grant protection.
 
 ### Off-screen player indicators
 
@@ -390,7 +390,7 @@ In a private room with [Keep playing](#universe-session-lifetime), reserve one s
 
 Test an owner and seven guests in an eight-player room. Have the owner leave deliberately, then repeat with a disconnect that times out. In each case, reject an eighth guest and admit the returning owner without displacing anyone. Repeat with the owner absent until the last guest leaves. Verify that the room saves and closes despite the reservation. Public rooms reserve no owner slot.
 
-**Current question.** If a station falls just after a pilot docks and the pilot still has [arrival protection](#interior-entry-and-station-launch), should they die with the station or survive at a fallback location?
+**Current question.** Should players be able to start and play a private campaign entirely offline, with the same room simulation running locally?
 
 ### Remaining architecture work
 
