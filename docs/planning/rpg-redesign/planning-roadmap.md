@@ -49,9 +49,9 @@ The original account keeps the universe in both cases.
 
 Outside combat, **Leave** applies the selected rule immediately. During combat, follow the [combat exit rules](#disconnects-during-combat) before closing a room because the owner or last player left.
 
-The private universe owner retains **End session for everyone** under either setting. If the owner is in combat, show the usual [combat exit warning](#disconnects-during-combat). On confirmation, stop new admissions and remove guests immediately without further damage. Preserve damage and deaths that already occurred.
+The private universe owner retains **End session for everyone** under either setting. If the owner is in combat, show the usual [combat exit warning](#disconnects-during-combat). On confirmation, stop new admissions. If the owner is fighting other players, defer shutdown until the owner's last active PvP engagement ends. Keep all current players in the session and let combat continue normally. A PvP flag alone or a fight between guests does not delay shutdown.
 
-Only the owner remains subject to combat logout restrictions. If engaged, their character stays vulnerable until the last engagement ends, the character dies or the normal timeout expires. Record the outcome, including any Hardcore retirement, then save and close the room. If the owner is out of combat, save and close immediately even when a guest is fighting.
+As soon as the owner has no active PvP engagements, remove guests safely and preserve all damage and deaths already incurred. If the owner is still fighting NPCs, apply the usual combat logout restrictions only to the owner. Their character stays vulnerable until the last engagement ends, the character dies or the normal timeout expires. Record the outcome, including any Hardcore retirement, then save and close the room. If the owner is out of combat, save and close immediately.
 
 On an unexpected disconnect, give the owner the [same reconnect timeout](../domains/platform/multiplayer-session-and-lifecycle.md#later-active-reconnect-upgrade) as every other player. A successful reconnect cancels the pending departure. If the timeout expires, apply the session's departure rule once. Tune the common duration during playtesting. Keep [temporary gameplay transport loss](../domains/platform/multiplayer-session-and-lifecycle.md#gameplay-transport-loss-and-bounded-renegotiation) separate from leaving the room.
 
@@ -182,7 +182,9 @@ Test a solo Hardcore pilot disconnecting under NPC fire and a character disconne
 
 Repeat the solo test with **Leave** and a forced client exit. Verify that cancelling the warning keeps the player in control and that confirming it gives the same outcome as disconnecting at the same moment.
 
-Test **End session for everyone** with a Hardcore owner and guest both under NPC fire. Verify that only the owner can take further damage after confirmation. If the owner dies, verify that retirement persists on reopening. Repeat with only the guest in combat and verify immediate closure. In a Softcore universe, check that a Mediumcore guest retains earlier damage and that an existing wreck follows [session cleanup](#session-cleanup).
+Test **End session for everyone** while the owner fights two guests. Verify that ending the first engagement leaves everyone in play and ending the second triggers shutdown once. Repeat with NPCs still attacking the owner. Verify that guests leave safely when the owner's PvP ends and only the owner remains vulnerable to NPCs.
+
+Test **End session for everyone** with a Hardcore owner and guest both under NPC fire with no active PvP. Verify that only the owner can take further damage after confirmation. If the owner dies, verify that retirement persists on reopening. Repeat with only the guest in combat and verify immediate closure. In a Softcore universe, check that a Mediumcore guest retains earlier damage and that an existing wreck follows [session cleanup](#session-cleanup).
 
 ### Session cleanup
 
@@ -388,7 +390,7 @@ In a private room with [Keep playing](#universe-session-lifetime), reserve one s
 
 Test an owner and seven guests in an eight-player room. Have the owner leave deliberately, then repeat with a disconnect that times out. In each case, reject an eighth guest and admit the returning owner without displacing anyone. Repeat with the owner absent until the last guest leaves. Verify that the room saves and closes despite the reservation. Public rooms reserve no owner slot.
 
-**Current question.** [End session for everyone](#universe-session-lifetime) currently removes an owner's PvP opponent immediately, even when a kick would be deferred. Should the server defer that shutdown request until the owner's PvP engagement ends?
+**Current question.** If a station is destroyed during launch, does the pilot escape when the server accepts the launch or when the ship appears in space?
 
 ### Remaining architecture work
 
