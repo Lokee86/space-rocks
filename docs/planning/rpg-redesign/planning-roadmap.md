@@ -148,13 +148,13 @@ If the station turns hostile while the pilot is inside, the pilot can still laun
 
 When the station comes under attack, sound an alarm throughout the station and show everyone inside how much health it has left. Keep that indicator in sync with the station's actual health, including when no pilots are flying in the sector. Players who enter during the attack must receive the current warning and health reading.
 
-Players decide when to head back to their ships. To escape, they must reach the dock and launch before the station falls.
+Players decide when to head back to their ships. The pilot escapes the station as soon as the server accepts the launch. At that point, remove the pilot from the interior and the ship from station storage. If the station falls before the ship appears in space, finish the launch with the same ship. The pilot is already outside for purposes of station destruction. [Arrival protection](#interior-entry-and-station-launch) still begins only when the ship appears in space and only if a loading screen was required.
 
 If the station is destroyed, characters still inside die. Apply each character's [death penalty](phase-1-game-design.md#death-penalties) once. The stored ship survives. The pilot takes no additional penalty for ship loss.
 
 If another accessible station exists, the preferred recovery option is to transfer the same ship there. A retrieval fee is an option. If adopted, preserve a route back to flight for a player with no Orebits. If no destination remains, the character still owns the ship. A fallen Hardcore pilot [retires to Softcore](phase-1-game-design.md#hardcore-retirement) and must be able to recover the ship without re-entering the Hardcore universe.
 
-Check a station loss with one pilot docked and another still flying. Verify that the surviving sector simulation and the interior agree on who was inside when the station fell. Test a launch just before destruction and a repeated destruction notification. Account for each ship once and keep the destroyed interior unavailable as a respawn point.
+Test both event orders with the same launch request. Accept the launch, delay placement in space and destroy the station. Verify that the pilot survives the station's destruction and the ship appears once in space, with no stored copy or retrieval fee. Then destroy the station before the server accepts the request. Reject the late launch and apply the usual consequences for a pilot still inside. Repeat the destruction notification and verify that it cannot duplicate a ship or death penalty.
 
 Test an attack with all players inside. Verify that the alarm starts while players can still act and that they see the station losing health. Have one pilot launch to defend it. The battle must continue from the same state, with no reset or duplicate damage. The remaining players should see the effect of the defense on station health.
 
@@ -390,7 +390,7 @@ In a private room with [Keep playing](#universe-session-lifetime), reserve one s
 
 Test an owner and seven guests in an eight-player room. Have the owner leave deliberately, then repeat with a disconnect that times out. In each case, reject an eighth guest and admit the returning owner without displacing anyone. Repeat with the owner absent until the last guest leaves. Verify that the room saves and closes despite the reservation. Public rooms reserve no owner slot.
 
-**Current question.** If a station is destroyed during launch, does the pilot escape when the server accepts the launch or when the ship appears in space?
+**Current question.** If a station falls just after a pilot docks and the pilot still has [arrival protection](#interior-entry-and-station-launch), should they die with the station or survive at a fallback location?
 
 ### Remaining architecture work
 

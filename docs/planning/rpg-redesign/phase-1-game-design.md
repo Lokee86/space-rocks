@@ -56,7 +56,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | Death preserves encounter credit. | A participant still gets their personal loot roll and experience if the group wins before they return. |
 | Destruction of a piloted ship counts as the pilot's death in campaign play and one-shot missions. | Apply the same character death rules as on foot, including retirement for Hardcore characters. |
 | [Docking](planning-roadmap.md#docking-and-station-destruction) stores the ship safely. | If the station is destroyed, characters still inside die and their stored ships survive. |
-| A station under attack sounds a station-wide alarm and displays its remaining health. | Players decide when to return to their ships and must launch in time to escape. |
+| A station under attack sounds a station-wide alarm and displays its remaining health. | Pilots [escape the station](planning-roadmap.md#docking-and-station-destruction) when the server accepts their launch, even if the station falls while space is still loading. |
 | A station that turns hostile while a pilot is inside still allows departure. | A pilot who reaches their ship can launch. A seamless launch exposes the ship to station defenses immediately. |
 | A Hardcore universe remembers character deaths. | Those deaths remain part of its history across sessions. Softcore deaths generally leave no lasting narrative record. |
 | Named NPCs can die permanently in any universe. | Even a central campaign character stays dead. Later events and conversations must respect that death. |
