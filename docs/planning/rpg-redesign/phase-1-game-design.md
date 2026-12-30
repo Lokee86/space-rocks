@@ -112,6 +112,8 @@ On the next visit, an investigator asks for proof of who fired first. The charac
 
 ### Cooperative session
 
+A campaign supports [up to eight players at once](planning-roadmap.md#campaign-room-capacity) across the entire universe. Players share the same room capacity even when exploring different sectors or interiors.
+
 In another universe, a Mediumcore friend joins the owner's Softcore game. The owner holds off the raiders in space while the guest boards the wreck and recovers the recorder. The owner stays in the sector to search for survivors. The guest returns to the station and hands over the evidence. The investigator now has proof, and neither player needs to repeat the handoff.
 
 After both leave, the owner reopens the universe alone. The investigator can explain what the guest did. The owner learns the news through play and can follow the next lead without access to the guest's private journal.

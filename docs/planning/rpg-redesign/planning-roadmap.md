@@ -372,7 +372,13 @@ Players can hold [separate conversations](phase-1-game-design.md#npc-conversatio
 
 Test two pilots speaking separately to the same investigator. While one asks about the missing recorder, the other hands it over. Verify that neither pilot has to wait for the other conversation to end, that the handoff resolves the objective once and that subsequent replies reflect receipt of the recorder. Neither journal should acquire the other pilot's transcript.
 
-**Current question.** Roughly how many players should one campaign universe support at once, including players spread across different sectors and interiors?
+### Campaign room capacity
+
+Use the [existing room limit](../../services/game-server/rooms/lobby-and-start-rules.md) across all sectors and interiors in a campaign. The server currently sets [playerids.MaxPlayers](../../../services/game-server/internal/playerids/playerids.go) to eight. [Room creation](../../../services/game-server/internal/rooms/room_creation.go) accepts a lower capacity. Keep the limit in one place so it can change without revising each location or mission.
+
+Test eight pilots together, then spread them across sectors and interiors. Verify that docking and jumping preserve each player's room slot and a ninth player cannot join in either case. Repeat with a lower configured capacity. Compare [server tick times](../domains/technical/runtime-performance-and-scale-budget.md) for the grouped and distributed cases.
+
+**Current question.** With **Keep playing** enabled, should a private room reserve a slot for the absent owner after the normal reconnect window ends, or can another guest fill it?
 
 ### Remaining architecture work
 
