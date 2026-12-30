@@ -517,6 +517,8 @@ When the owner is alone in a Closed private room, they can [pause the simulation
 
 Private sessions default to [Close with owner](planning-roadmap.md#universe-session-lifetime). When the owner leaves, the game saves the universe and ends the session for everyone. An unexpected disconnect allows time to reconnect, and the usual combat exit rules still apply. Owners can choose **Keep playing** to let guests continue after they leave. In that case, [one slot stays reserved](planning-roadmap.md#campaign-room-capacity) for the owning account until it returns or the session ends, even after the reconnect timeout.
 
+If the owner chooses **End session for everyone**, [combat logout restrictions](planning-roadmap.md#universe-session-lifetime) apply only to the owner. Guests leave safely on confirmation. The owner's character can still take damage and die during the usual combat logout period.
+
 Letting selected friends restart an inactive private universe remains a possible future feature. A solo-only Iron Man universe that never admits guests is another possibility. Ordinary Closed rooms can always admit invited guests under the usual entry rules.
 
 ## Optional PvP
