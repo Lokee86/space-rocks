@@ -102,7 +102,7 @@ Players [select a character at login](planning-roadmap.md#character-selection-at
 
 The recurring loop is to choose a goal, prepare a loadout, pursue the goal in space or on foot, then use what happened to decide what to do next. A new piece of gear can change how a character fights. A discovery or a change in the universe can give that character a new destination even when their equipment stays the same.
 
-During play, the inventory, map and journal open as panels covering part of the screen, such as one half. The action stays visible and continues in solo and multiplayer games. [Pausing a solo campaign](planning-roadmap.md#pausing-a-solo-campaign) requires an explicit pause command.
+During play, the inventory, map and journal open as panels covering part of the screen, such as one half. The action stays visible and continues in solo and multiplayer games. [Pausing a solo campaign](planning-roadmap.md#pausing-a-solo-campaign) requires an explicit pause command. Players can still move and fight with a panel open. Mouse input over the panel controls only the interface. Mouse input in the visible play area works as usual.
 
 ### Solo session
 

@@ -78,6 +78,8 @@ Allow the [private universe owner](phase-1-game-design.md#guest-access-at-launch
 
 Only an explicit pause command stops solo play. The [inventory, map and journal](phase-1-game-design.md#session-design) cover part of the screen and leave the simulation running. Test each panel while flying and on foot. Verify that incoming fire still travels and deals damage, and that an invited guest can still join while a panel is open.
 
+Keep movement and combat controls active while a panel is open. Route mouse input over the panel exclusively to the interface. Test each panel in space and on foot. Move while scrolling the journal, drag an inventory item and click the map. Verify that none of those actions fires a weapon or selects a target behind the panel. Aim and fire in the exposed play area without closing the panel.
+
 Pause with an incoming shot in flight. Verify that the shot and combat timers stop, that a valid invitation cannot admit a guest and that resuming continues the same fight. Admit the guest after resuming and verify that the owner can no longer pause. Repeat with the owner alone in an Open room and reject the pause.
 
 If the owner disconnects during paused combat, apply the existing [combat exit rules](#disconnects-during-combat). Verify that the pause cannot shield a disconnected character from damage.
@@ -364,7 +366,7 @@ Use the campaign's [generation rules](#universe-generation) for each new run. Th
 
 Test a rescue across two runs with different generated layouts. Verify that both contain the required station, captive and a viable rescue route. Within each run, verify that players entering separately see the same layout and that a retry cannot reroll it.
 
-**Current question.** While a panel is open, should players keep full movement and combat controls in the visible play area, or should they have to close the panel to fight?
+**Current question.** When a second player approaches an NPC who is already talking to someone, can they join the conversation, speak to the NPC separately or wait for the first player to finish?
 
 ### Remaining architecture work
 
