@@ -94,13 +94,15 @@ Every station can be destroyed, including the starting station. A station that r
 
 If a universe loses its last valid spawn point, surviving characters can keep playing. New arrivals and respawns require a valid destination. The game preserves the loss even if it makes the universe unplayable.
 
-The [existing player experience plan](../domains/gameplay/player-experience-systems.md) puts inventory, hangar and shop access in the pregame menu. Review which of those actions should also be available while docked. The menu layout remains open.
+The [existing player experience plan](../domains/gameplay/player-experience-systems.md) puts inventory, hangar and shop access in the pregame menu. Review which of those actions should also be available while docked. The pregame and docked menu layouts remain open.
 
 ## Session design
 
 Players [select a character at login](planning-roadmap.md#character-selection-at-login) and keep that character across lobbies, missions, Arcade matches and campaign visits. To change characters, log out and choose again at the next login.
 
 The recurring loop is to choose a goal, prepare a loadout, pursue the goal in space or on foot, then use what happened to decide what to do next. A new piece of gear can change how a character fights. A discovery or a change in the universe can give that character a new destination even when their equipment stays the same.
+
+During play, the inventory, map and journal open as panels covering part of the screen, such as one half. The action stays visible and continues in solo and multiplayer games. [Pausing a solo campaign](planning-roadmap.md#pausing-a-solo-campaign) requires an explicit pause command.
 
 ### Solo session
 

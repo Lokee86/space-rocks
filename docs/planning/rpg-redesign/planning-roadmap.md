@@ -76,6 +76,8 @@ Test a solo pilot opening the room during a fight. Admit a second pilot, then sw
 
 Allow the [private universe owner](phase-1-game-design.md#guest-access-at-launch) to pause the simulation while alone in a Closed room, including during combat. Keep the room active and suspend guest admission until play resumes. Check occupancy and admission together so that a simultaneous join and pause cannot leave a guest in a paused room.
 
+Only an explicit pause command stops solo play. The [inventory, map and journal](phase-1-game-design.md#session-design) cover part of the screen and leave the simulation running. Test each panel while flying and on foot. Verify that incoming fire still travels and deals damage, and that an invited guest can still join while a panel is open.
+
 Pause with an incoming shot in flight. Verify that the shot and combat timers stop, that a valid invitation cannot admit a guest and that resuming continues the same fight. Admit the guest after resuming and verify that the owner can no longer pause. Repeat with the owner alone in an Open room and reject the pause.
 
 If the owner disconnects during paused combat, apply the existing [combat exit rules](#disconnects-during-combat). Verify that the pause cannot shield a disconnected character from damage.
@@ -362,7 +364,7 @@ Use the campaign's [generation rules](#universe-generation) for each new run. Th
 
 Test a rescue across two runs with different generated layouts. Verify that both contain the required station, captive and a viable rescue route. Within each run, verify that players entering separately see the same layout and that a retry cannot reroll it.
 
-**Current question.** When solo pausing is available, should opening the map, inventory or journal pause play automatically, or should pausing require an explicit command?
+**Current question.** While a panel is open, should players keep full movement and combat controls in the visible play area, or should they have to close the panel to fight?
 
 ### Remaining architecture work
 
@@ -495,7 +497,7 @@ Evaluate a Rust component alongside the Go simulation. Identify which capabiliti
 
 Show [universe type and room access](#universe-type-and-room-access) separately in the room browser and join flow. Verify that [local moderation](#local-moderation) is available only to the private universe owner and that access to one game grants no platform-wide privileges.
 
-Review the existing menus against the [station start](phase-1-game-design.md#starting-at-a-station). Walk through selecting a character, creating or joining a compatible universe, arriving on foot and launching the starter ship. Identify any changes needed to pregame and docked access to inventory, hangar and shop functions. Check that players can still enter Arcade directly.
+Review the existing menus against the [station start](phase-1-game-design.md#starting-at-a-station). Walk through selecting a character, creating or joining a compatible universe, arriving on foot and launching the starter ship. Identify any changes needed to pregame and docked access to inventory, hangar and shop functions. Check that players can still enter Arcade directly. Check that the in-game inventory, map and journal leave the action visible on smaller screens.
 
 Review networking, generated packet schemas, simulation budgets, Godot scene transitions, development tools, content creation, modding, authentication, hosting, packaging, deployment and verification. Compare a player-operated session with hosted infrastructure before fixing the distribution model.
 
