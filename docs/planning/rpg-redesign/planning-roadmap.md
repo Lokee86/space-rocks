@@ -366,7 +366,13 @@ Use the campaign's [generation rules](#universe-generation) for each new run. Th
 
 Test a rescue across two runs with different generated layouts. Verify that both contain the required station, captive and a viable rescue route. Within each run, verify that players entering separately see the same layout and that a retry cannot reroll it.
 
-**Current question.** When a second player approaches an NPC who is already talking to someone, can they join the conversation, speak to the NPC separately or wait for the first player to finish?
+### Concurrent NPC conversations
+
+Players can hold [separate conversations](phase-1-game-design.md#npc-conversations) with the same NPC at the same time. Keep each exchange and its journal entries with the character who took part. Use the same NPC and shared universe facts for both. Check the current world state before applying an action proposed in dialogue.
+
+Test two pilots speaking separately to the same investigator. While one asks about the missing recorder, the other hands it over. Verify that neither pilot has to wait for the other conversation to end, that the handoff resolves the objective once and that subsequent replies reflect receipt of the recorder. Neither journal should acquire the other pilot's transcript.
+
+**Current question.** Roughly how many players should one campaign universe support at once, including players spread across different sectors and interiors?
 
 ### Remaining architecture work
 

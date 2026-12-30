@@ -349,6 +349,10 @@ For example, if the convoy carried medicine, that fact stands even if nobody sca
 
 ## NPC conversations
 
+Each player can talk to the same NPC [independently and at the same time](planning-roadmap.md#concurrent-npc-conversations). The NPC draws on its relationship with each character and the current facts of the shared universe.
+
+Get separate conversations working first. Shared conversations and exclusive NPC attention, where the NPC speaks to one player at a time, are optional. Consider either only if it is feasible and easy to add.
+
 One approach is to give the NPC a concrete concern and interpret what the player means across several replies. A suggested response and a typed reply that communicate the same intent should have the same effect. If the player's meaning is unclear, the NPC can ask a natural follow-up.
 
 For example, the freighter captain fears an ambush on the way to testify. The player could select “I'll escort you to the hearing” or type “I'll fly with you.” If the captain asks “How far?” and the player replies “All the way to the tribunal,” the offer is clear. “I can't escort you” mentions the same topic but makes no promise. Whether the captain trusts the offer is a separate decision.
