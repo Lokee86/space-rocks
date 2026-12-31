@@ -106,6 +106,8 @@ During play, the inventory, map and journal open as panels covering part of the 
 
 ### Solo session
 
+[Offline single-player](planning-roadmap.md#local-single-player-and-online-solo-play) runs the authoritative game server locally. A saved Local Profile keeps local progress. Guest play uses temporary storage. Offline progression stays separate from online accounts. To play alone and invite friends later, start an online private universe with Closed access.
+
 A player creates a Softcore character and opens a new Softcore universe. At the starting station, a dockworker mentions a missing freighter. The pilot launches, follows a distress signal through a jump gate and drives off the raiders. Searching the wreck on foot turns up a flight recorder and spare parts. Back at the station, the pilot crafts a cooling module and keeps the recorder.
 
 On the next visit, an investigator asks for proof of who fired first. The character now knows why the recording matters. The journal links the earlier find to the investigation. Handing over the recorder satisfies the objective and lets the pilot move on to finding out who hired the raiders.
@@ -511,7 +513,7 @@ After the transition, ordinary Softcore rules cover matchmaking, penalties, trad
 
 ## Guest access at launch
 
-At launch, the owner starts a saved private universe. A solo game is a [Closed room with one player](planning-roadmap.md#changing-access-during-play). The owner can invite friends directly or switch between Open and Closed access during play. Switching back to Closed requires a password or invitation for new arrivals. Players already in the room can stay.
+At launch, the owner starts a saved private universe. An online solo game is a [Closed room with one player](planning-roadmap.md#changing-access-during-play). The owner can invite friends directly or switch between Open and Closed access during play. Switching back to Closed requires a password or invitation for new arrivals. Players already in the room can stay.
 
 When the owner is alone in a Closed private room, they can [pause the simulation](planning-roadmap.md#pausing-a-solo-campaign) even in combat. Guests must wait until play resumes to join.
 

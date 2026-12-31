@@ -70,7 +70,7 @@ For example, a player can start a Private, Open room for strangers to join. If t
 
 ### Changing access during play
 
-Use one room lifecycle for [solo and cooperative campaigns](phase-1-game-design.md#guest-access-at-launch). A solo game starts with one player in a Closed room. The private universe owner can invite a guest while keeping access Closed, open the room to the public or switch it back to Closed at any time. Update [room discovery](../domains/platform/matchmaking-and-room-discovery.md#rpg-room-access) and check current access when admitting a player. Changing access leaves the simulation, connected players and [owner departure rule](#universe-session-lifetime) intact.
+Use one room lifecycle for [online solo and cooperative campaigns](phase-1-game-design.md#guest-access-at-launch). An online solo game starts with one player in a Closed room. The private universe owner can invite a guest while keeping access Closed, open the room to the public or switch it back to Closed at any time. Update [room discovery](../domains/platform/matchmaking-and-room-discovery.md#rpg-room-access) and check current access when admitting a player. Changing access leaves the simulation, connected players and [owner departure rule](#universe-session-lifetime) intact.
 
 Test a solo pilot opening the room during a fight. Admit a second pilot, then switch back to Closed. Verify that both remain in the same fight. A third pilot using an outdated Open listing must now supply a password or invitation. When guests leave, the owner continues solo in the same room.
 
@@ -390,7 +390,15 @@ In a private room with [Keep playing](#universe-session-lifetime), reserve one s
 
 Test an owner and seven guests in an eight-player room. Have the owner leave deliberately, then repeat with a disconnect that times out. In each case, reject an eighth guest and admit the returning owner without displacing anyone. Repeat with the owner absent until the last guest leaves. Verify that the room saves and closes despite the reservation. Public rooms reserve no owner slot.
 
-**Current question.** Should players be able to start and play a private campaign entirely offline, with the same room simulation running locally?
+### Local single-player and online solo play
+
+Reuse the [existing local single-player path](../../domains/technical/local-singleplayer-routing-flow.md) for offline campaigns. The packaged client connects to the [local game server](../../../services/game-server/cmd/game-server/listen_address_localpackage.go) over loopback. The server [creates a non-joinable room](../../../services/game-server/internal/rooms/manager.go) and [starts the authoritative simulation](../../../services/game-server/internal/rooms/lifecycle.go) without requiring online login. The existing [release checks](../../../tools/release/README.md) cover local matches and profile persistence. Extend those checks to campaign saves as the RPG is built.
+
+Keep the [identity rules](../domains/platform/account-and-identity-systems.md#migration-transfer-and-merge) and [player-data mode checks](../../../services/player-data/playerdata/mode_policy.go). Guest and Local Profile are local identities. An authenticated player alone in a Closed online room can [change access](#changing-access-during-play) without restarting. A local room cannot open to online players or transfer progress into an authenticated account.
+
+Test an offline campaign with a saved Local Profile while the account API is unavailable. Verify that it stays out of room discovery. Separately, invite a guest into a Closed online room and verify that neither local characters nor local saves appear in the online session.
+
+**Current question.** Should a saved Local Profile own multiple RPG characters like an online account, or should each profile represent one character?
 
 ### Remaining architecture work
 
@@ -420,7 +428,7 @@ Verify [shared campaign decisions](phase-1-game-design.md#shared-campaign-decisi
 
 Map account, character, universe and shared definition data to their owners. Trace a Softcore pilot taking a [cannon that drops only on Hard](phase-1-game-design.md#difficulty-and-loot) into a Normal universe. Verify that a Softcore recipient who has never played on Hard can trade for it and equip it, and that neither trading nor storage can move it into Hardcore. Decide how to handle concurrent use, interrupted saves, restored timelines and duplicate grants.
 
-Evaluate PostgreSQL for hosted data, SQLite for local play and Reliquary for memories. Specify save boundaries, migrations, recovery, portability and the treatment of locally earned progress in hosted play. Consult [inventory and hangar](../domains/gameplay/inventory-and-hangar.md) and [compatibility and migrations](../domains/technical/compatibility-versioning-and-migrations.md).
+Extend the [existing player-data routes](../../domains/platform/player-data-routing-flow.md) for RPG saves. Keep Guest data transient, [Local Profile data in embedded SQLite](../../../services/game-server/cmd/game-server/player_data_local_store_localpackage.go) and authenticated account data in PostgreSQL through the API. Define character and universe save boundaries, migrations and recovery within each route. Preserve the ban on transferring offline progression into online accounts. Evaluate Reliquary for memories. Consult [inventory and hangar](../domains/gameplay/inventory-and-hangar.md) and [compatibility and migrations](../domains/technical/compatibility-versioning-and-migrations.md).
 
 Store the shared gate network separately from [personal discovery records](phase-1-game-design.md#discovery-records). If hidden shortcuts are included, verify that discovering one adds a marker to the pilot's map while the route remains usable by anyone who finds it.
 
