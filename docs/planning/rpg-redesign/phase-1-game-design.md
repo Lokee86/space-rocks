@@ -249,7 +249,7 @@ Players share the outcome of a fight. Each eligible participant gets an independ
 
 ## Encounter participation
 
-For example, if repairing a ship under fire brings a pilot into the boss fight, that pilot qualifies even without firing a shot. Fighting unrelated enemies elsewhere in the same sector gives no credit for the boss.
+For example, if repairing a ship under fire brings a pilot into the boss fight, that pilot qualifies even without firing a shot. Fighting unrelated enemies elsewhere in the same sector gives no credit for the boss. The same eligibility determines [repeatable quest kill credit](planning-roadmap.md#quest-rewards-and-parties). A pilot who qualified before dying retains credit if the group finishes the fight.
 
 A character can leave combat before the encounter ends. Track active engagements separately from the record of participation so that the [combat exit rules](planning-roadmap.md#disconnects-during-combat) can apply without erasing prior contributions. In Phase 4, define what counts as engagement and disengagement in space and on foot and whether voluntary withdrawal affects reward eligibility.
 
@@ -533,6 +533,8 @@ Choose one setting when creating a campaign universe or a match that supports op
 | --- | --- |
 | Non-PvP (default) | Opponents can damage each other only when both have individually flagged for PvP. |
 | PvP | Opponents can damage each other regardless of their flags. |
+
+In a non-PvP universe, unflagged players automatically share a party. Flagged players can form their own parties with other flagged players. In a PvP universe, all parties form explicitly. [Unique quest rewards](planning-roadmap.md#quest-rewards-and-parties) use party membership and sector location at completion.
 
 If a private universe owner [kicks or bans](planning-roadmap.md#local-moderation) a guest they are fighting, the action takes effect when their fight ends. This applies in both PvP and opt-in combat.
 

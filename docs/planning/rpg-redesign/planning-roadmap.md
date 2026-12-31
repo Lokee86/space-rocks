@@ -340,7 +340,7 @@ Test both directions under fire. Verify that the interior and exterior are ready
 
 Apply the [same-map rule](phase-1-game-design.md#off-screen-player-indicators) on the server when selecting [player locator records](../../services/game-server/networking/network-interest.md) for each recipient. In a non-PvP universe, unflagged players see one another across their current map, even outside the detailed update range. When either player flags for PvP, stop sharing their locations through this universal rule. Suppress locators during arrival invisibility. An indicator alone reveals no terrain or discoveries.
 
-Use unflagged players in a non-PvP universe. Test two ungrouped pilots far apart in one sector, a player inside each of two stations there and a pilot in another sector. Only the first two see each other's indicators. Have one dock and verify that the old indicator clears and the pilot appears only to players in the same interior once visible. Repeat with party members and check that preloading a destination never exposes its occupants.
+Use unflagged players in a non-PvP universe. Test two pilots far apart in one sector, a player inside each of two stations there and a pilot in another sector. Only the first two see each other's indicators. Have one dock and verify that the old indicator clears and the pilot appears only to players in the same interior once visible. Repeat across different interiors with members of an explicit party and check that preloading a destination never exposes its occupants.
 
 ### Late entry into one-shot missions
 
@@ -454,11 +454,30 @@ Visit an undiscovered station with two pilots arriving at different times. Verif
 
 **Unique quests.** Most narrative and side quests use persistent universe flags. Retrieving a unique object sets a shared fact. No character carries the object or receives a copy. If a handoff is required, the next character to interact with the quest giver advances the quest, even if the finder disconnected. Record who performed each action so the [world and personal journals](phase-1-game-design.md#personal-and-world-journals) can reflect what happened and what each character learned.
 
-**Current question.** Should unique quests grant a separate personal reward on completion, or should characters earn rewards through the actions they take along the way?
+### Quest rewards and parties
+
+**Repeatable quests.** For both character repeatable and universe repeatable quests, each character completes their own quest and receives their own reward. Turning in supplies advances only the character making the delivery.
+
+For a kill objective, count each matching kill once for every character who qualifies for [personal loot](phase-1-game-design.md#encounter-participation) from that encounter and needs the kill. Use eligibility even when the loot roll yields nothing. Party membership and the killing blow have no bearing on this credit. Each character still earns their own completion reward.
+
+**Unique quests.** When the quest resolves, reward the completing character and members of their party in the sector where it resolves. Include players in other interiors or in space within that sector. Keep narrative payouts modest. Currency and crafting materials are the leading options.
+
+| Universe | Party membership |
+| --- | --- |
+| Non-PvP | All unflagged players automatically form one party. Flagged players can form explicit parties with each other. |
+| PvP | Players form parties explicitly. |
+
+A disconnected party member qualifies if the quest resolves within their normal reconnect window and they were in the completion sector when they disconnected. Evaluate eligibility at completion so a later reconnect or payout retry cannot change who earned the reward.
+
+**Current question.** When a character repeatable quest has a cooldown, does the timer follow the character across universes or apply separately in each universe?
 
 ### Persistence checks
 
-Have two characters collect supplies independently before meeting the merchant. Turn in one character's supplies twice using two batches on a job without a cooldown. Verify that the other character's supplies survive both turn-ins, a Mediumcore death and a visit to another universe. On a universe repeatable job, verify that a second character can finish after the first and that neither can repeat it in that universe.
+Have two characters collect supplies independently before meeting the merchant. Turn in one character's supplies twice using two batches on a job without a cooldown. Verify that only the delivering character receives the two payouts and that the other character's supplies survive both turn-ins, a Mediumcore death and a visit to another universe. On a universe repeatable job, verify that a second character can finish after the first and that neither can repeat it in that universe.
+
+Give three pilots the same task to destroy a pirate ship. One attacks and another earns loot eligibility by repairing the attacker in combat. A third party member stays out of the fight. Check that the first two each gain one kill and the third gains none. Repeat with the repair pilot outside the party and verify the same result.
+
+Complete a unique quest inside a station. Include a party member flying outside and another in a different interior of that sector. Exclude a party member in another sector and a pilot in a different party. Repeat with a member disconnected in the completion sector, then in another sector, then with the reconnect window expired. Only the first disconnect qualifies. Retry the payout after a reconnect and verify that each eligible character receives it once.
 
 Check [return visits](#returning-to-a-universe) with a pilot who leaves one universe in flight and another on foot. Verify that each visit uses the pilot's respawn point in the correct universe. Keep the character's map and journal for each universe intact.
 
