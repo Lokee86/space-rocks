@@ -483,9 +483,19 @@ Apply the [account session policy](../domains/platform/account-and-identity-syst
 
 If the previous device was in a match, apply the usual [combat disconnect rules](#disconnects-during-combat). The character remains subject to damage and death under those rules. A [reconnect](#returning-to-a-universe) restores control of the existing character in place. Changing devices cannot put a second character in play or reset the reconnect window.
 
-**Current question.** Should private universe owners be able to restore an earlier save, or should a universe always resume from its latest saved state?
+### Saving and deletion
+
+Resume each universe from its latest saved state. Keep automatic saves and recovery from failed writes or corruption. A general rollback system would have to reconcile shared history with characters who have since played elsewhere. Leave player-created single-player checkpoints (**Save Universe**) as a possible future feature.
+
+An owner can permanently delete an inactive Private universe after confirmation. Apply the [same cleanup as Public universe expiry](#quest-cooldowns-and-public-universe-expiry) to every character who visited it. A room still running under Keep playing counts as active.
+
+Deleting a character removes that character's progression, personal inventory, ships, private storage and personal records across universes. Preserve account-owned universes and shared stashes. Surviving universes retain the character's actions and the memories of NPCs who knew them. A new character using the same name has a separate identity.
+
+**Current question.** When a boss dies, does each eligible character immediately own their personal loot, or must they collect it at the scene before the room closes?
 
 ### Persistence checks
+
+Have a guest recover the flight recorder, then delete that character after the session ends. Verify that the investigator can still receive the evidence and that a new character with the same name inherits neither the guest's journal nor their relationships. Delete the inactive universe separately and verify that the owner's characters and both accounts' shared stashes survive.
 
 Sign in on a second device while the first is in a menu, a lobby and a live match in separate trials. Try a failed sign-in before each successful one. Verify that only the successful sign-in displaces the first session. Send a delayed stash withdrawal and a reconnect request from the old session. Neither may change the account or interrupt the new session.
 
@@ -511,7 +521,7 @@ Verify that a [room ban](#local-moderation) cannot be bypassed by switching char
 
 Test the [cooperative session](phase-1-game-design.md#cooperative-session) with a guest who retrieves the flight recorder before meeting the investigator, then disconnects. Save and reopen with the owner alone. Verify that the recovery flag persists, the investigator still needs the evidence and the owner's first interaction completes the handoff. Repeat with two players talking to the investigator at once. Resolve the objective once, preserve the identities of both finder and speaker, and keep their journal entries private. A fresh universe still has its own investigation.
 
-Apply the same ownership model to [Local Profiles and online accounts](#local-single-player-and-online-solo-play). Keep character progression, universe state and shared definitions separate. Trace a Softcore pilot taking a [cannon that drops only on Hard](phase-1-game-design.md#difficulty-and-loot) into a Normal universe. Verify that a Softcore recipient who has never played on Hard can trade for it and equip it, and that neither trading nor storage can move it into Hardcore. Apply the [single-login rule](#online-account-sessions) to concurrent access. Decide how to handle interrupted saves, restored timelines and duplicate grants.
+Apply the same ownership model to [Local Profiles and online accounts](#local-single-player-and-online-solo-play). Keep character progression, universe state and shared definitions separate. Trace a Softcore pilot taking a [cannon that drops only on Hard](phase-1-game-design.md#difficulty-and-loot) into a Normal universe. Verify that a Softcore recipient who has never played on Hard can trade for it and equip it, and that neither trading nor storage can move it into Hardcore. Apply the [single-login rule](#online-account-sessions) to concurrent access. Interrupt a trade during a save. Verify that recovery leaves the cannon with exactly one owner and that retrying the trade cannot duplicate it.
 
 Extend the [existing player-data routes](../../domains/platform/player-data-routing-flow.md) for RPG saves. Keep Guest data transient, [Local Profile data in embedded SQLite](../../../services/game-server/cmd/game-server/player_data_local_store_localpackage.go) and authenticated account data in PostgreSQL through the API. Define character and universe save boundaries, migrations and recovery within each route. Preserve the ban on transferring offline progression into online accounts. Evaluate Reliquary for memories. Consult [inventory and hangar](../domains/gameplay/inventory-and-hangar.md) and [compatibility and migrations](../domains/technical/compatibility-versioning-and-migrations.md).
 
