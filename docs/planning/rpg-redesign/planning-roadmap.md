@@ -130,7 +130,7 @@ When the last player leaves a Public universe, save its state, end the room and 
 
 Before expiry, the next eligible player can resume the same universe in a new room. Preserve the universe's history, admission rules and mode. The returning player receives no owner permissions. A successful return cancels the pending expiry. Start a fresh inactivity period when the universe next becomes empty.
 
-Measure inactivity in real time, independently of the paused universe clock. Browsing a listing or failing admission does not extend the deadline. When the deadline passes without a return, retire the listing and reclaim the expired universe's storage. Character progression and account storage remain independent of the save.
+Measure inactivity in real time, independently of the paused universe clock. Browsing a listing or failing admission does not extend the deadline. When the deadline passes without a return, retire the listing and reclaim the expired universe's storage. Remove every character's [records specific to that universe](#quest-cooldowns-and-public-universe-expiry). Preserve character progression and account storage.
 
 Set a provisional retention period for live testing. Track how long players take to return, how many saves remain dormant and how much space those saves use. Use those observations to tune the period. Expiry limits the accumulation of abandoned saves but does not impose a fixed storage ceiling.
 
@@ -469,7 +469,13 @@ For a kill objective, count each matching kill once for every character who qual
 
 A disconnected party member qualifies if the quest resolves within their normal reconnect window and they were in the completion sector when they disconnected. Evaluate eligibility at completion so a later reconnect or payout retry cannot change who earned the reward.
 
-**Current question.** When a character repeatable quest has a cooldown, does the timer follow the character across universes or apply separately in each universe?
+### Quest cooldowns and Public universe expiry
+
+When a character repeatable quest has a cooldown, store its next available time with the character for that quest. Use real-world time across all universes. The timer continues offline and while the universe clock is paused. A second character on the same account has an independent timer.
+
+When a [Public universe expires](#public-universe-dormancy-and-expiry), delete the world and every character's records tied exclusively to it. These include map discoveries, quest inventory, individual quest progress and completion records for that universe, personal journal entries and respawn point selections. Preserve ordinary inventory, character progression, faction standing, character-wide quest cooldowns and shared stashes. Leave all other universes and their character records intact.
+
+**Current question.** Can two different characters on the same online account play at the same time on separate devices, or can the account have only one character in play at a time?
 
 ### Persistence checks
 
@@ -485,7 +491,9 @@ Destroy the pilot's home in one universe. Place an inaccessible station closer t
 
 When no override exists, check the starting station first under the [same eligibility rules](#returning-to-a-universe). A proposed storage option is a single optional station ID on the character's existing discovery record for that universe. Verify that docking elsewhere leaves the choice unchanged and that explicitly setting the starting station again clears the override. Leaving the game must never write a logout location.
 
-Test [public universe expiry](#public-universe-dormancy-and-expiry) against a returning player and an old cleanup request. Confirm that cleanup skips a reactivated universe and a newer period of inactivity. Verify that expiry reclaims world data without deleting characters, shared stashes or private saves.
+Complete a timed job in universe A and try the same job in universe B. Verify that the character must wait until the original deadline, even if A closes. Try with a second character on the same account, then let the deadline pass while the first character is offline. On return, verify that the first character can take the job again in either universe.
+
+Test [Public universe expiry](#public-universe-dormancy-and-expiry) with two characters who visited both A and B. Let A expire while a quest cooldown is still active. Verify that both characters lose only their A-specific records and the cooldown still applies in B. Check ordinary inventory, progression, faction standing, shared stashes and private saves before and after cleanup. Repeat with a return before expiry and verify that a stale cleanup request skips both an active universe and a newer period of inactivity.
 
 Verify that a [room ban](#local-moderation) cannot be bypassed by switching characters or using a code while that room exists. Confirm that the same account can still enter an unrelated universe.
 
