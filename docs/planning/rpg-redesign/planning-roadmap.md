@@ -18,7 +18,9 @@ Define what players will do in Space Rocks, then determine what the game needs t
 
 **Phase 1 complete — [Game design and scope](phase-1-game-design.md).** The [session examples](phase-1-game-design.md#session-design) illustrate the core loop. The [deferrals](phase-1-game-design.md#phase-1-outcome-and-deferrals) identify work for later phases.
 
-**Current phase — [2. World and simulation architecture](#phase-2--world-and-simulation-architecture).** Continue one question at a time. Keep examples provisional until selected.
+**Phase 2 design — [World and simulation architecture](#phase-2--world-and-simulation-architecture).** The [architecture checks](#architecture-checks) cover transitions, recovery and performance assumptions to test.
+
+**Current phase — [3. Persistence and data ownership](#phase-3--persistence-and-data-ownership).** Continue one question at a time. Keep examples provisional until selected.
 
 The phases below describe the order of design decisions. Phase 7 turns those decisions into an implementation sequence. Revisit an earlier decision if a later constraint changes its cost or its effect on play.
 
@@ -33,6 +35,20 @@ Give exploration a dedicated design pass. Describe what motivates a player to le
 **Output.** A high-level design for the whole game with an example session, a repeatable gameplay loop and explicit deferrals. Use the [player experience plan](../domains/gameplay/player-experience-systems.md) to identify what changes.
 
 ## Phase 2 — World and simulation architecture
+
+### One room, one match, one simulation
+
+Keep the [existing room and match lifecycle](../../services/game-server/rooms/room-match-lifecycle.md). A room runs one match at a time. Each match has one authoritative simulation, even when all eight players are on different maps.
+
+| Scope | Responsibility |
+| --- | --- |
+| Universe save | Preserve the campaign world between sessions. Resolving the central conflict leaves the universe playable. |
+| Room | Manage admission, membership, capacity, reconnects and shutdown. An Arcade or mission lobby can start another match after results. |
+| Match | Apply the activity's rules to its roster and determine the outcome. A one-shot mission's world lasts for that run. |
+| Simulation | Advance characters, ships, combat and events across all sectors and interiors. Vary the detail of updates by area within the same world state. |
+| Client | Preload nearby content, show the current map and send input for the entity the player controls. |
+
+Travel changes the player's location and sometimes the entity they control. The player keeps their room membership and match participation. An attack outside a station and an evacuation inside it use the same station health and destruction event.
 
 ### Universe session lifetime
 
@@ -132,13 +148,13 @@ Use proximity to decide what the client prepares and what the server simulates i
 
 **Client loading.** Stream nearby terrain, objects and presentation assets in chunks around the player. Where on-demand loading would cause a visible delay, preload beyond the visible area and prepare likely destinations such as the station interior on approach or the exterior near a launch dock. Allow more lead distance at hyperlane speeds. Keep assets ready a little beyond the load boundary to avoid repeatedly unloading them when the player turns around. Preloading alone grants no discoveries, starts no encounters and never counts as occupancy.
 
-**Server simulation proposal.** Run detailed simulation near active characters in space and on foot. Combine overlapping areas so a shared entity advances once per tick. Use server positions and [wrapped distances](../../systems-design/world/toroidal-wrap.md) to select nearby cells. Allow for fast projectiles, incoming threats and events that can affect occupied locations beyond the nominal radius. Keep vulnerable disconnected characters active under the [combat exit rules](#disconnects-during-combat). When an area falls outside every player's range and no active effect needs it, preserve persistent state and continue scheduled events abstractly.
+**Simulation fidelity.** Run detailed simulation near active characters in space and on foot. Combine overlapping areas on the same map so a shared entity advances once per tick. Use server positions and [wrapped distances](../../systems-design/world/toroidal-wrap.md) to select nearby cells. Allow for fast projectiles, incoming threats and events that can affect occupied locations beyond the nominal radius. Keep vulnerable disconnected characters active under the [combat exit rules](#disconnects-during-combat). When an area falls outside every player's range and no active effect needs it, preserve persistent state and continue scheduled events abstractly.
 
 Evaluate the [spatial query grid](../../services/game-server/simulation/world/spatial-query-index.md) for finding nearby entities. Keep [network interest](../../services/game-server/networking/network-interest.md), client loading and server simulation distances independently tunable. A client dropping an object from view must never delete its persistent world state.
 
 Compare [server tick duration and slow ticks](../domains/technical/runtime-performance-and-scale-budget.md) against full-sector simulation, including the overhead of switching areas. Retain whole-map updates for small maps if cheaper. Test players converging, separating and crossing the wrap boundary at speed. Verify that a projectile crossing between active areas hits once and an approaching convoy retains its losses. Measure client frame stalls and memory with and without preloading before choosing distances and chunk sizes.
 
-An occupied interior runs independently of the surrounding sector. If nobody is flying there, keep the exterior abstract until an event can directly affect an occupied location. Then simulate only the parts of that event needed to resolve its effects. Unrelated activity stays abstract.
+The simulation can update an occupied interior in detail while keeping the surrounding sector abstract. If nobody is flying there, increase exterior detail only when an event can directly affect an occupied location. Update the parts needed to resolve its effects. Unrelated activity stays abstract.
 
 For example, an attack on an occupied station might need live attackers, station defenses and incoming fire. Players inside receive the alarm and station health without loading the exterior. Run the attack once for everyone. Suspend any abstract resolution of that fight while live combat controls its outcome.
 
@@ -268,7 +284,7 @@ Test a cleared dungeon with everyone back in space. Have one crew return before 
 
 Schedule independent trips along predefined routes through the universe's [gate network](#jump-gate-network). Routine traffic can run without a model or a simulated economy. For example, a schedule can allow a freighter to depart within a time window and randomly select one of several valid routes. The narrative model can also choose among valid options when the story calls for it. A scheduled crossing never extends pursuit of a player through a gate.
 
-Use the [sector simulation rules](#simulation-and-client-loading) for each leg. Track distant progress abstractly and simulate the convoy in flight as it approaches players. Carry the same trip forward when the simulation changes. Preserve the chosen route, damage and losses. Resolve arrival once and cancel any pending delivery if the entire convoy is destroyed.
+Use the [sector simulation rules](#simulation-and-client-loading) for each leg. Track distant progress abstractly and simulate the convoy in flight as it approaches players. Carry the same trip forward when the level of detail changes. Preserve the chosen route, damage and losses. Resolve arrival once and cancel any pending delivery if the entire convoy is destroyed.
 
 Test a convoy crossing three sectors with pilots in the first and last. Have one pilot enter the middle sector during transit, then leave. Verify that the surviving ships reach the final sector once, with no duplicate convoy or rerolled destination. Repeat without a model and with a convoy destroyed before arrival.
 
@@ -372,7 +388,7 @@ Test a change from mission A to mission B during the countdown. Verify that ever
 
 ### Maps in one-shot missions
 
-Use the campaign's [location simulations](#simulation-and-client-loading) and [travel rules](#travel-between-locations) for [standalone missions](phase-1-game-design.md#standalone-one-shot-missions). A run can use one map or link multiple sectors and interiors in the same room. Players can occupy different maps at the same time. All maps share the run's roster, objectives and outcome. Keep the run's world state separate from saved campaigns.
+Use the campaign's [simulation and chunking rules](#simulation-and-client-loading) and [travel rules](#travel-between-locations) for [standalone missions](phase-1-game-design.md#standalone-one-shot-missions). A run can use one map or link multiple sectors and interiors in the same room. Players can occupy different maps at the same time. All maps share the run's roster, objectives and outcome. Keep the run's world state separate from saved campaigns.
 
 Test a mission set entirely inside an outpost, then a rescue spanning two sectors and a station interior. Have one pilot hold off attackers in space while another docks and frees the crew. Verify that both see the rescue objective advance once, that the space battle continues during docking and that the crew's rescue still counts after the pilots jump to the extraction sector. Check that the saved campaign is unchanged.
 
@@ -410,21 +426,23 @@ Test an offline campaign with a saved Local Profile while the account API is una
 
 Test the same scenario locally and online. Create two compatible characters and two universes under one profile or account. Advance the first universe with one character, then visit it with the other. Verify that both see the changed world, that each retains a separate journal and that the second universe is unchanged. Repeat after a server restart.
 
-**Current question.** The [current room lifecycle](../../services/game-server/rooms/room-match-lifecycle.md) tracks one match per room. Should a campaign keep one shared session with a simulation for each active map, or run a separate match for each map?
+### Architecture checks
 
-### Remaining architecture work
+Use the same scenarios on the local and hosted server. Compare the proposed behavior with [session lifecycle](../domains/platform/multiplayer-session-and-lifecycle.md) and [participation rules](../domains/gameplay/participation-and-joining.md).
 
-Define the lifetimes of a universe, room, location, match and mission. Evaluate multiple location simulations within one room. Cover generation, loading, suspension, travel, avatar control, docking, NPC activity, world time, late joins, disconnects and reconnects.
+Run eight players together, then spread them across sectors and interiors. Compare [whole-map and chunked updates](#simulation-and-client-loading) as players converge across a wrap boundary. Check that a projectile hits once, that identical coordinates on different maps cannot cause a collision and that interior walls hide the wrap and block fire. Measure server tick time, client stalls and memory before choosing chunk sizes and preload distances.
 
 Check [universe entry rules](phase-1-game-design.md#universe-entry-rules) on creation, first entry after a room closes and reconnection. Verify that the saved mode persists with zero occupants and that an incompatible character cannot change it by joining first. Test the same difficulty in both Softcore and Hardcore.
 
-Trace a pilot docking while a second pilot keeps flying. Account for the ship, the pilot, old input, the new scene and the last player leaving either location. Compare the proposed behavior with [session lifecycle](../domains/platform/multiplayer-session-and-lifecycle.md) and [participation rules](../domains/gameplay/participation-and-joining.md).
+Have one pilot dock while another keeps flying. A rejected docking attempt leaves the pilot in flight. On success, the server stores the ship and gives the pilot control on foot. Verify that the client switches views without a loading screen and that delayed flight inputs cannot move the stored ship. Repeat with [station destruction during launch](#docking-and-station-destruction) and [failed jumps before and after departure](#travel-between-locations). Check that the pilot retains exactly one ship in each case.
 
-For exploration, distinguish a location existing in the universe from a character learning about it. Decide how players reach unknown places and how the world handles a return visit.
+Visit an undiscovered station with two pilots arriving at different times. Verify that [discovery](#sector-discovery) updates each pilot's map independently and both see the same station damage. Close and reopen the room with a real-time event overdue. Verify that it resolves once while paused events retain their remaining time.
 
-**Output.** A server and client architecture plan showing who owns each transition, how a failed transfer recovers and which assumptions need a prototype.
+**Output.** The [ownership table](#one-room-one-match-one-simulation) and the transition rules above define the design. Prototype measurements and playtesting remain open for implementation planning in Phase 7.
 
 ## Phase 3 — Persistence and data ownership
+
+**Current question.** If a character recovers a unique piece of evidence such as the flight recorder in one universe, should it travel with the character into another universe or stay tied to the original investigation?
 
 Check [return visits](#returning-to-a-universe) with a pilot who leaves one universe in flight and another on foot. Verify that each visit uses the pilot's respawn point in the correct universe. Keep the character's map and journal for each universe intact.
 

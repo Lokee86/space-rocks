@@ -168,7 +168,7 @@ For example, a character might come to a stop sooner than a ship when the player
 
 ## Interior boundaries
 
-In [Phase 2](planning-roadmap.md), check how the interior layout hides the wrap from the camera and prevents unintended shortcuts. For example, two characters near opposite edges should not be able to see or shoot through solid exterior walls simply because the simulation places them close together.
+Use the [architecture checks](planning-roadmap.md#architecture-checks) to verify how the interior layout hides the wrap from the camera and prevents unintended shortcuts. For example, two characters near opposite edges should not be able to see or shoot through solid exterior walls simply because the simulation places them close together.
 
 ## A changing universe
 
@@ -189,7 +189,7 @@ Empty sectors and [unoccupied interiors](planning-roadmap.md#unoccupied-interior
 
 For example, a repair with two hours remaining could finish overnight if it uses real-world time. A nearby battle using universe time would resume where it stopped. Which events, if any, use real-world time remains open.
 
-In [Phase 2](planning-roadmap.md), consider checking elapsed deadlines when the room reopens. Verify that an overdue event resolves once and that its consequences do not advance paused events through the offline interval.
+Check elapsed real-time deadlines when the room reopens as part of the [architecture checks](planning-roadmap.md#architecture-checks). Verify that an overdue event resolves once and that its consequences do not advance paused events through the offline interval.
 
 ## Ship-based dungeons to explore
 
@@ -221,7 +221,7 @@ Dungeon recovery is a candidate for real-world time. If enough time passes overn
 
 Each dungeon has one encounter state and one recovery timer per universe. If a second crew arrives during the shipyard raid, it finds the fight in progress. If it arrives after the first crew clears the yard, it finds the aftermath and shares the remaining recovery time. Both crews live with the same outcome.
 
-The server can simulate different sectors and interiors separately. When two crews enter the same location, they share the same simulation and story.
+Every sector and interior in the active universe belongs to [one simulation](planning-roadmap.md#one-room-one-match-one-simulation). The server can vary the level of detail by area. Crews visiting the same location share its state and story.
 
 ## Discovery records
 
@@ -251,7 +251,7 @@ Players share the outcome of a fight. Each eligible participant gets an independ
 
 For example, if repairing a ship under fire brings a pilot into the boss fight, that pilot qualifies even without firing a shot. Fighting unrelated enemies elsewhere in the same sector gives no credit for the boss.
 
-In [Phase 2](planning-roadmap.md), consider tracking which encounters a character is fighting in separately from their record of participation. A character can leave combat before the encounter ends. In Phase 4, define what counts as engagement and disengagement in space and on foot, how to handle disconnects and whether voluntary withdrawal affects reward eligibility.
+A character can leave combat before the encounter ends. Track active engagements separately from the record of participation so that the [combat exit rules](planning-roadmap.md#disconnects-during-combat) can apply without erasing prior contributions. In Phase 4, define what counts as engagement and disengagement in space and on foot and whether voluntary withdrawal affects reward eligibility.
 
 ## Death penalties
 
@@ -556,7 +556,7 @@ The outcome belongs to the universe. Characters and NPCs still learn about it ac
 
 The high-level game design is complete. The sessions above illustrate the intended experience. The campaign premise remains open.
 
-- **World and persistence.** Resolve room lifetimes, travel between simulations, off-screen events, save boundaries and recovery in Phases 2 and 3.
+- **World and persistence.** [Phase 2](planning-roadmap.md#phase-2--world-and-simulation-architecture) covers room lifetimes, travel between maps and off-screen events. Phase 3 covers save boundaries and recovery.
 - **Gameplay and playtesting.** Refine world generation, encounter scaling, loot, respawn locations, Mediumcore drops and merchant rotations. Compare these choices against the solo and cooperative sessions.
 - **Narrative and platform.** Define the narrative framework, its integration with the simulation and any menu changes in Phases 5 and 6.
 - **Possible later features.** Revisit guest access to inactive private universes, escape pods, robotic companions and additional Arcade modes separately.
@@ -570,4 +570,4 @@ The high-level game design is complete. The sessions above illustrate the intend
 
 ## Notes
 
-Continue with [Phase 2 — World and simulation architecture](planning-roadmap.md#phase-2--world-and-simulation-architecture). Development milestones belong in Phase 7.
+See [Phase 2 — World and simulation architecture](planning-roadmap.md#phase-2--world-and-simulation-architecture). Continue with [Phase 3 — Persistence and data ownership](planning-roadmap.md#phase-3--persistence-and-data-ownership). Development milestones belong in Phase 7.

@@ -12,7 +12,7 @@ Parent index: [Planning](../!INDEX.md)
 
 ## Ownership
 
-This folder holds the seven-phase planning process for the RPG and the design decisions reached in each phase. Phase 1 is complete. Continue with [Phase 2 — World and simulation architecture](planning-roadmap.md#phase-2--world-and-simulation-architecture).
+This folder holds the seven-phase planning process for the RPG. Phases 1 and 2 cover [game design](phase-1-game-design.md) and [world and simulation architecture](planning-roadmap.md#phase-2--world-and-simulation-architecture). Continue with [Phase 3 — Persistence and data ownership](planning-roadmap.md#phase-3--persistence-and-data-ownership).
 
 ## Does Not Belong
 
