@@ -519,7 +519,7 @@ When the owner is alone in a Closed private room, they can [pause the simulation
 
 Private sessions default to [Close with owner](planning-roadmap.md#universe-session-lifetime). When the owner leaves, the game saves the universe and ends the session for everyone. An unexpected disconnect allows time to reconnect, and the usual combat exit rules still apply. Owners can choose **Keep playing** to let guests continue after they leave. In that case, [one slot stays reserved](planning-roadmap.md#campaign-room-capacity) for the owning account until it returns or the session ends, even after the reconnect timeout.
 
-An owner can have [one private universe running at a time](planning-roadmap.md#universe-session-lifetime). If guests keep playing after the owner leaves, the owner must wait until that session ends before starting another private universe. The other saves remain available for later play.
+An owner can have [one private universe running at a time](planning-roadmap.md#universe-session-lifetime). If guests keep playing, the owner can [end the active session from the universe selection menu](planning-roadmap.md#remote-shutdown) without rejoining, even if every spawn point is gone. Once the session closes, the owner can start another private universe.
 
 If the owner chooses [End session for everyone](planning-roadmap.md#universe-session-lifetime) while fighting other players, everyone stays in play until the owner's last PvP engagement ends. Guests then leave safely. If the owner is still fighting NPCs, only the owner faces the usual combat logout risk.
 

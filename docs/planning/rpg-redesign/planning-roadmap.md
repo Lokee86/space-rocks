@@ -57,16 +57,22 @@ On an unexpected disconnect, give the owner the [same reconnect timeout](../doma
 
 Check both settings using the [cooperative session](phase-1-game-design.md#cooperative-session). Leave the default unchanged and verify that an ordinary departure saves the universe and ends the session for everyone. Test a reconnect before expiry and a disconnect that times out. With Keep playing, verify that a guest can complete the handoff after the owner leaves. Repeat with the owner explicitly ending the session first. Reopen the save and verify that only actions completed before closure persist.
 
+### Remote shutdown
+
+The owning account can choose **End session for everyone** from the universe selection menu without rejoining its active private universe. Check ownership and the active session before applying the request. No character spawn or room slot is required. Use the [same shutdown rules](#universe-session-lifetime), including any remaining PvP or PvE restrictions on the owner's character. The room owner role stays vacant while the owner is away.
+
+Test **Keep playing** with the owner absent and a guest still flying after the last station falls. Reject a shutdown request from the guest. Have the owner end the session from the menu. Verify that the guest exits safely, the saved universe still has no spawn point, the reserved slot is released and the owner can start another universe. A delayed repeat request must not close a newer session.
+
 ### Universe type and room access
 
 A room takes its **Private** or **Public** designation from the universe running in it. **Open** and **Closed** describe admission independently. All joins still follow the normal capacity, compatibility and ban checks.
 
-| Room type | Open access | Closed access | Player with owner permissions |
+| Room type | Open access | Closed access | In-room owner permissions |
 | --- | --- | --- | --- |
 | Private | Anyone eligible can join the private universe. | A password or invitation is required. | Only the universe owner while present. |
 | Public | Anyone eligible can join the public universe. | A password or invitation is required. | Nobody, including the first player to join. |
 
-For example, a player can start a Private, Open room for strangers to join. If the owner leaves under Keep playing, the remaining guests can finish a mission. Nobody inherits the power to shut down the session, kick players or issue bans. The server restores those permissions only when the owning account returns. A Public room never assigns them to a player.
+For example, a player can start a Private, Open room for strangers to join. If the owner leaves under Keep playing, the remaining guests can finish a mission. Nobody inherits the power to end the session, kick players or issue bans. The owning account retains [remote shutdown](#remote-shutdown) and regains in-room moderation when it returns. Public rooms have no player owner.
 
 ### Changing access during play
 
@@ -404,7 +410,7 @@ Test an offline campaign with a saved Local Profile while the account API is una
 
 Test the same scenario locally and online. Create two compatible characters and two universes under one profile or account. Advance the first universe with one character, then visit it with the other. Verify that both see the changed world, that each retains a separate journal and that the second universe is unchanged. Repeat after a server restart.
 
-**Current question.** If guests keep a private universe running after its last [spawn point](#returning-to-a-universe) is lost, should the owner be able to end that session from the universe menu without rejoining?
+**Current question.** The [current room lifecycle](../../services/game-server/rooms/room-match-lifecycle.md) tracks one match per room. Should a campaign keep one shared session with a simulation for each active map, or run a separate match for each map?
 
 ### Remaining architecture work
 
