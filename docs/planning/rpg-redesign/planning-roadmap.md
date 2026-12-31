@@ -63,7 +63,9 @@ Private universe sessions default to **Close with owner**. The owner can choose 
 | Keep playing | Guests can continue advancing the campaign. Reserve [one slot](#campaign-room-capacity) for the owning account and leave the owner role vacant until it returns. Save and end the session when the last player leaves. |
 | Close with owner (default) | Save the shared progress and close the room for everyone. |
 
-The original account keeps the universe in both cases. An owner can save multiple private universes but run only one at a time. A room running under **Keep playing** still counts while the owner is away. Check the owning account when starting or resuming a private universe so that changing characters cannot bypass the limit.
+The original account keeps the universe in both cases. Limit the number of Private universes a hosted account can save. Choose the limit after measuring representative save sizes and hosting costs. Local Profiles have no game-imposed save count limit.
+
+An owner can run only one Private universe at a time. A room running under **Keep playing** still counts while the owner is away. Check the owning account when starting or resuming a Private universe so that changing characters cannot bypass the limit.
 
 Outside combat, **Leave** applies the selected rule immediately. During combat, follow the [combat exit rules](#disconnects-during-combat) before closing a room because the owner or last player left.
 
@@ -657,13 +659,23 @@ Affixes can adjust numbers, introduce tradeoffs or add a secondary benefit such 
 
 Equipment tiers overlap. An excellent early roll can beat an ordinary weapon from a later tier for a while. Later models have higher ceilings. Compare actual firing cycles and a useful secondary effect across adjacent tiers. An early model's best roll should still fall short of top endgame gear.
 
+**Finite power.** Set an upper bound on the combat power available from equipment, including affixes and any upgrades. Raising Threat Level indefinitely cannot produce ever-stronger versions of the same equipment. Character level [grants no combat power](phase-1-game-design.md#classless-character-builds).
+
+**Progression curve to test.** During ordinary play, aim for a steep rise toward the ceiling. One interpretation of the bell curve is that the largest gains per hour come in the middle of progression, then taper as the build approaches its maximum. Plot gains per hour separately from total build power. This describes pacing and leaves the distribution of individual affix rolls open.
+
+**Horizontal progression.** Keep drops useful for other builds. For example, a pilot with a nearly complete missile loadout might find a beam weapon worth keeping, then look for a compatible ship and cooling modules. Measure the time to assemble a playable second build separately from the time to perfect the first.
+
+**Current question.** Should the rarest drops unlock whole new ways to play, or should a player be able to try each major build with readily available equipment and hunt rare pieces to refine it?
+
 Use [content-specific loot tables](phase-1-game-design.md#difficulty-and-loot). Each eligible participant rolls independently against the same source. A well-equipped friend can help a new pilot earn a late-game drop by tackling the encounter together. Do not require the pilot to grind through every previous equipment tier.
 
 Define item rarity tiers, expected drop rates and how readily players can replace lost gear. Use these to choose the [Lost and Found](#lost-and-found) threshold and identify individual exceptions. Playtesting can then check whether the rule protects important finds while keeping ordinary pickups worthwhile.
 
 ### Universe threat levels
 
-**Working direction.** Replace Easy, Normal and Hard and automatic player-power scaling with one numbered **Threat Level** for the whole universe. Start at 1 with no designed maximum. Keep the universe's [Softcore or Hardcore mode](phase-1-game-design.md#universe-entry-rules) independent. The same difficulty applies to every sector and interior. Each encounter retains its own starting strength. Players can outgrow a patrol and still struggle with a fleet in the same universe.
+Use one numbered **Threat Level** for the whole universe. Start at 1 with no designed maximum. Keep the universe's [Softcore or Hardcore mode](phase-1-game-design.md#universe-entry-rules) independent. The same difficulty applies to every sector and interior. Each encounter retains its own starting strength. Players can outgrow a patrol and still struggle with a fleet in the same universe.
+
+The owner of a Private universe can raise or lower its Threat Level between sessions. A Public universe keeps its creation tier for life. These rules follow universe ownership regardless of whether the room is Open or Closed.
 
 The game uses the selected tier and the encounter definition to set the opposition. Changing gear, joining a fight or leaving it cannot rescale the enemies. Everyone fights the same opponents. A better weapon always gets its full benefit against an unchanged target. Keep a universe's history, including defeated story bosses, independent of difficulty.
 
@@ -684,9 +696,9 @@ Give each encounter a base budget `B` measured in points. Try `B + floor(B × mi
 
 **Bosses and authored fights.** Preserve the boss, objectives and scripted participants. Spend extra points on permitted escorts or reinforcement waves at existing encounter triggers. Keep a solo duel one-on-one when the author excludes reinforcements. On foot, check available lanes, cover and entrances before adding units. In space, check firing arcs and escape routes.
 
-**Rewards.** Higher tiers can improve the odds of existing drops with a cap on each probability. Translate the small former Hard-exclusive pool into minimum drop tiers at the relevant sources. Keep the thresholds open. A tougher version of an early patrol should not inherit an endgame boss's loot table. Avoid an endless ladder of stronger copies of the same gun.
+**Rewards.** Higher tiers improve the odds of existing drops within the [equipment ceiling](#item-rarity-and-recovery). A tougher version of an early patrol still uses its own loot table. Consider minimum drop tiers for the small pool of difficulty-specific items. Leave the exact thresholds and rates open.
 
-**Current question.** Can players raise or lower the Threat Level of an existing universe between sessions, or does each universe keep its original tier for life?
+Test a Private universe with a defeated story boss and a completed weapon. Raise the tier between sessions, then lower it. Verify that the boss stays dead, the weapon retains its stats and the new tier applies to fresh encounters. Repeat with a Public universe and verify that neither its creator nor a returning player can change the tier.
 
 ### Gameplay review
 

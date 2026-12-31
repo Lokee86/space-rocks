@@ -62,7 +62,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | Named NPCs can die permanently in any universe. | Even a central campaign character stays dead. Later events and conversations must respect that death. |
 | Characters have three death penalty tiers. | Softcore takes durability damage and drops some carried Orebits. Mediumcore also drops carried items. Hardcore retires to Softcore. |
 | Softcore and Mediumcore characters keep their ships and equipped gear. | At zero durability, the player must repair the ship or item before using it again. |
-| Universe difficulty applies across all sectors and interiors. | The [numbered Threat Level proposal](planning-roadmap.md#universe-threat-levels) keeps encounter strength independent of player equipment and character level. Softcore and Hardcore remain separate modes. |
+| Universe difficulty applies across all sectors and interiors. | A [Private universe's owner](planning-roadmap.md#universe-threat-levels) can change its Threat Level between sessions. Public universes keep their original level. Both modes support the same range. |
 | Higher difficulties improve odds at the relevant loot sources. | Keep a small pool of difficulty-specific drops. Characters in the same mode can trade and equip them freely. |
 | Players choose a death penalty tier at character creation. Universes have two permanent modes. | Softcore and Mediumcore characters share Softcore universes. Only active Hardcore characters can enter Hardcore universes, even when empty. |
 | Player storage is separate for each mode. | Any future storage tied to a location inherits its universe's mode. |
@@ -431,11 +431,13 @@ To play the campaign again, create a new universe with a fresh campaign. An exis
 
 For now, players set their own endgame goals as they progress. A pilot might hunt a particular engine at a recovering shipyard while a player on foot seeks a tougher dungeon. Resolving the campaign changes the universe. It does not mark a required transition into endgame.
 
+[Equipment power has a ceiling](planning-roadmap.md#item-rarity-and-recovery). As upgrades to a favourite loadout become smaller, collecting weapons, modules and gear for different builds gives players other goals. A pilot can keep pushing the same build against higher Threat Levels to see how far it can go.
+
 Some locations and gear recipes could require a character level or another form of progress. Which requirements to use, if any, remains open. For example, a pilot could equip a traded engine before qualifying to enter the shipyard where it drops or to craft it personally.
 
 ## Universe difficulty
 
-Use a [numbered universe difficulty](planning-roadmap.md#universe-threat-levels) with no planned upper limit. This replaces the original three settings and automatic scaling to player power. Tier, location and encounter design determine enemy composition, health and damage. The goal is to keep familiar locations challenging at higher tiers while letting characters outgrow some fights at their current tier.
+Use a [numbered universe difficulty](planning-roadmap.md#universe-threat-levels) with no planned upper limit. Private owners can change it between sessions. Public universes keep their original setting. Tier, location and encounter design determine enemy composition, health and damage. The goal is to keep familiar locations challenging at higher tiers while letting characters outgrow some fights at their current tier.
 
 All participants face the same encounter. Better equipment lets a veteran carry more of the fight and recover from a teammate's mistakes. Look for ways a less equipped player can contribute through piloting, support and objectives. Keep the existing rules for participation credit and personal loot.
 
@@ -523,7 +525,7 @@ When the owner is alone in a Closed private room, they can [pause the simulation
 
 Private sessions default to [Close with owner](planning-roadmap.md#universe-session-lifetime). When the owner leaves, the game saves the universe and ends the session for everyone. An unexpected disconnect allows time to reconnect, and the usual combat exit rules still apply. Owners can choose **Keep playing** to let guests continue after they leave. In that case, [one slot stays reserved](planning-roadmap.md#campaign-room-capacity) for the owning account until it returns or the session ends, even after the reconnect timeout.
 
-An owner can have [one private universe running at a time](planning-roadmap.md#universe-session-lifetime). If guests keep playing, the owner can [end the active session from the universe selection menu](planning-roadmap.md#remote-shutdown) without rejoining, even if every spawn point is gone. Once the session closes, the owner can start another private universe.
+Hosted accounts have a limit on saved Private universes. Local Profiles can save as many as their storage permits. An owner can have [one private universe running at a time](planning-roadmap.md#universe-session-lifetime). If guests keep playing, the owner can [end the active session from the universe selection menu](planning-roadmap.md#remote-shutdown) without rejoining, even if every spawn point is gone. Once the session closes, the owner can start another private universe.
 
 If the owner chooses [End session for everyone](planning-roadmap.md#universe-session-lifetime) while fighting other players, everyone stays in play until the owner's last PvP engagement ends. Guests then leave safely. If the owner is still fighting NPCs, only the owner faces the usual combat logout risk.
 
