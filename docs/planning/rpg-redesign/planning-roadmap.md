@@ -442,7 +442,23 @@ Visit an undiscovered station with two pilots arriving at different times. Verif
 
 ## Phase 3 — Persistence and data ownership
 
-**Current question.** If a character recovers a unique piece of evidence such as the flight recorder in one universe, should it travel with the character into another universe or stay tied to the original investigation?
+### Quest progress and inventory
+
+| Quest type | Who can complete it | Example |
+| --- | --- | --- |
+| Character repeatable | The same character can repeat it. Each quest can have a cooldown or allow immediate repeats. | Deliver another shipment of supplies. |
+| Universe repeatable | Each character can complete it once per universe. One character finishing leaves it available to others. | Scout a pirate base for a local patrol. |
+| Unique | Anyone can advance it. Once resolved, it stays resolved for everyone in that universe. | Establish who attacked the freighter. |
+
+**Repeatable quests.** Both repeatable types use a dedicated quest inventory for items each character collects personally. Keep it with that character in that universe, separate from ordinary gear and supplies. Allow collection before the character learns of the quest. Death penalties, including Mediumcore drops, leave this inventory intact. Routine jobs generally have no immediate effect on the main story.
+
+**Unique quests.** Most narrative and side quests use persistent universe flags. Retrieving a unique object sets a shared fact. No character carries the object or receives a copy. If a handoff is required, the next character to interact with the quest giver advances the quest, even if the finder disconnected. Record who performed each action so the [world and personal journals](phase-1-game-design.md#personal-and-world-journals) can reflect what happened and what each character learned.
+
+**Current question.** Should unique quests grant a separate personal reward on completion, or should characters earn rewards through the actions they take along the way?
+
+### Persistence checks
+
+Have two characters collect supplies independently before meeting the merchant. Turn in one character's supplies twice using two batches on a job without a cooldown. Verify that the other character's supplies survive both turn-ins, a Mediumcore death and a visit to another universe. On a universe repeatable job, verify that a second character can finish after the first and that neither can repeat it in that universe.
 
 Check [return visits](#returning-to-a-universe) with a pilot who leaves one universe in flight and another on foot. Verify that each visit uses the pilot's respawn point in the correct universe. Keep the character's map and journal for each universe intact.
 
@@ -454,7 +470,7 @@ Test [public universe expiry](#public-universe-dormancy-and-expiry) against a re
 
 Verify that a [room ban](#local-moderation) cannot be bypassed by switching characters or using a code while that room exists. Confirm that the same account can still enter an unrelated universe.
 
-Verify [shared campaign decisions](phase-1-game-design.md#shared-campaign-decisions) with the [cooperative session](phase-1-game-design.md#cooperative-session). Have the guest deliver the recorder while the owner is elsewhere. Reopen as the owner and check that the investigator has the evidence, the objective resolved once and the guest's private journal remains private.
+Test the [cooperative session](phase-1-game-design.md#cooperative-session) with a guest who retrieves the flight recorder before meeting the investigator, then disconnects. Save and reopen with the owner alone. Verify that the recovery flag persists, the investigator still needs the evidence and the owner's first interaction completes the handoff. Repeat with two players talking to the investigator at once. Resolve the objective once, preserve the identities of both finder and speaker, and keep their journal entries private. A fresh universe still has its own investigation.
 
 Apply the same ownership model to [Local Profiles and online accounts](#local-single-player-and-online-solo-play). Keep character progression, universe state and shared definitions separate. Trace a Softcore pilot taking a [cannon that drops only on Hard](phase-1-game-design.md#difficulty-and-loot) into a Normal universe. Verify that a Softcore recipient who has never played on Hard can trade for it and equip it, and that neither trading nor storage can move it into Hardcore. Decide how to handle concurrent use, interrupted saves, restored timelines and duplicate grants.
 

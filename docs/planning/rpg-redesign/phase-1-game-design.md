@@ -38,7 +38,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | NPC conversations support suggested replies and freeform text. | Players can choose a response or put it in their own words as the conversation unfolds. |
 | Freeform dialogue can open paths beyond the suggested replies. | A new plan can proceed when the game mechanics support it and the NPC has a believable reason to agree. |
 | Mission objectives generally describe the outcome players need to achieve. | Players can change tactics or discover an unexpected solution and still satisfy the same objective. |
-| Earlier discoveries count toward later objectives. | Players can use evidence they already have. They still need to perform any action the outcome requires, such as handing evidence to an investigator. |
+| Earlier discoveries count toward later objectives. | Recovering evidence can satisfy a prerequisite before anyone learns about the investigation. The next player to speak to the investigator can complete the handoff. |
 | Character progression is classless. | Equipment determines combat abilities in the current design. Players can change their build by swapping gear. |
 | Character level primarily signals experience. | Two characters with identical builds have equal combat power at any level. Level never restricts item use. |
 | Space combat and on-foot gameplay have roughly equal importance. | Players should have considerable freedom to choose how much time they spend in each. There is no target split for an individual session. |
@@ -108,17 +108,17 @@ During play, the inventory, map and journal open as panels covering part of the 
 
 [Offline and online play](planning-roadmap.md#local-single-player-and-online-solo-play) use the same game rules. The authoritative server runs locally for offline play and on a host for online play. A saved Local Profile has its own character roster and universe saves, just like an online account. Progress stays separate between the two. Guest play uses temporary storage. To play alone and invite friends later, start an online private universe with Closed access.
 
-A player creates a Softcore character and opens a new Softcore universe. At the starting station, a dockworker mentions a missing freighter. The pilot launches, follows a distress signal through a jump gate and drives off the raiders. Searching the wreck on foot turns up a flight recorder and spare parts. Back at the station, the pilot crafts a cooling module and keeps the recorder.
+A player creates a Softcore character and opens a new Softcore universe. At the starting station, a dockworker mentions a missing freighter. The pilot launches, follows a distress signal through a jump gate and drives off the raiders. Searching the wreck on foot turns up a flight recorder and spare parts. Back at the station, the pilot uses the parts to craft a cooling module. The universe records the recovery of the flight recorder.
 
-On the next visit, an investigator asks for proof of who fired first. The character now knows why the recording matters. The journal links the earlier find to the investigation. Handing over the recorder satisfies the objective and lets the pilot move on to finding out who hired the raiders.
+On the next visit, an investigator asks for proof of who fired first. The character now knows why the recording matters. The journal links the earlier find to the investigation. Speaking to the investigator delivers the recovered evidence, satisfies the objective and lets the pilot move on to finding out who hired the raiders.
 
 ### Cooperative session
 
 A campaign supports [up to eight players at once](planning-roadmap.md#campaign-room-capacity) across the entire universe. Players share the same room capacity even when exploring different sectors or interiors.
 
-In another universe, a Mediumcore friend joins the owner's Softcore game. The owner holds off the raiders in space while the guest boards the wreck and recovers the recorder. The owner stays in the sector to search for survivors. The guest returns to the station and hands over the evidence. The investigator now has proof, and neither player needs to repeat the handoff.
+In another universe, a Mediumcore friend joins the owner's Softcore game. The owner holds off the raiders in space while the guest boards the wreck and recovers the recorder. The guest disconnects. The owner returns to the station and speaks to the investigator. That conversation delivers the evidence and resolves the objective for everyone.
 
-After both leave, the owner reopens the universe alone. The investigator can explain what the guest did. The owner learns the news through play and can follow the next lead without access to the guest's private journal.
+When the guest returns, the investigator can explain what the owner did. The guest can follow the next lead without access to the owner's private journal.
 
 Consider a pilot who hunts hostile ships and another player who explores stations on foot. Both fly through the campaign overworld. They might pursue different objectives when they arrive or work together on the same rescue.
 
@@ -375,7 +375,7 @@ Use the [objective runtime plan](../domains/gameplay/objectives-and-objective-ru
 
 ## Prior discoveries and the 3/3/3 rule
 
-If a pilot salvaged the flight recorder before hearing about the investigation, they can give it to the investigator at their first meeting. Possession makes that option available. The handoff completes the objective. The pilot can skip the search entirely.
+If anyone salvaged the flight recorder before hearing about the investigation, the [universe records the recovery](planning-roadmap.md#quest-progress-and-inventory). The next pilot to speak to the investigator completes the handoff, even if they never visited the wreck. The investigator can credit the pilot who found it.
 
 Use the 3/3/3 rule to provide hints toward possible solutions. For an investigation, prepare three principal discoveries. Give each discovery at least three clues, any one of which can establish it. Give each clue at least three independent leads, any one of which can take a player to that clue. Players can enter at any point, follow the threads they care about or find another solution.
 
