@@ -611,7 +611,7 @@ Verify that a [room ban](#local-moderation) cannot be bypassed by switching char
 
 Test the [cooperative session](phase-1-game-design.md#cooperative-session) with a guest who retrieves the flight recorder before meeting the investigator, then disconnects. Save and reopen with the owner alone. Verify that the recovery flag persists, the investigator still needs the evidence and the owner's first interaction completes the handoff. Repeat with two players talking to the investigator at once. Resolve the objective once, preserve the identities of both finder and speaker, and keep their journal entries private. A fresh universe still has its own investigation.
 
-Apply the same ownership model to [Local Profiles and online accounts](#local-single-player-and-online-solo-play). Keep character progression, universe state and shared definitions separate. Trace a Softcore pilot taking a [cannon that drops only on Hard](phase-1-game-design.md#difficulty-and-loot) into a Normal universe. Verify that a Softcore recipient who has never played on Hard can trade for it and equip it, and that neither trading nor storage can move it into Hardcore. Apply the [single-login rule](#online-account-sessions) to concurrent access. Interrupt a trade during a save. Verify that recovery leaves the cannon with exactly one owner and that retrying the trade cannot duplicate it.
+Apply the same ownership model to [Local Profiles and online accounts](#local-single-player-and-online-solo-play). Keep character progression, universe state and shared definitions separate. Trace a Softcore pilot taking a [cannon with a minimum drop tier](phase-1-game-design.md#difficulty-and-loot) into a lower-tier universe. Verify that a Softcore recipient who has never played at that tier can trade for it and equip it, and that neither trading nor storage can move it into Hardcore. Apply the [single-login rule](#online-account-sessions) to concurrent access. Interrupt a trade during a save. Verify that recovery leaves the cannon with exactly one owner and that retrying the trade cannot duplicate it.
 
 Run the [save and recovery examples](#save-timing-and-recovery) through both persistent routes. Verify that Guest play leaves no save and that an unavailable account API cannot redirect an online write into a Local Profile.
 
@@ -655,9 +655,38 @@ Affixes can adjust numbers, introduce tradeoffs or add a secondary benefit such 
 
 ### Item rarity and recovery
 
-**Current question.** Can a great affix roll make an early weapon model competitive at endgame, or should later models eventually outclass it even with its best possible rolls?
+Equipment tiers overlap. An excellent early roll can beat an ordinary weapon from a later tier for a while. Later models have higher ceilings. Compare actual firing cycles and a useful secondary effect across adjacent tiers. An early model's best roll should still fall short of top endgame gear.
+
+Use [content-specific loot tables](phase-1-game-design.md#difficulty-and-loot). Each eligible participant rolls independently against the same source. A well-equipped friend can help a new pilot earn a late-game drop by tackling the encounter together. Do not require the pilot to grind through every previous equipment tier.
 
 Define item rarity tiers, expected drop rates and how readily players can replace lost gear. Use these to choose the [Lost and Found](#lost-and-found) threshold and identify individual exceptions. Playtesting can then check whether the rule protects important finds while keeping ordinary pickups worthwhile.
+
+### Universe threat levels
+
+**Working direction.** Replace Easy, Normal and Hard and automatic player-power scaling with one numbered **Threat Level** for the whole universe. Start at 1 with no designed maximum. Keep the universe's [Softcore or Hardcore mode](phase-1-game-design.md#universe-entry-rules) independent. The same difficulty applies to every sector and interior. Each encounter retains its own starting strength. Players can outgrow a patrol and still struggle with a fleet in the same universe.
+
+The game uses the selected tier and the encounter definition to set the opposition. Changing gear, joining a fight or leaving it cannot rescale the enemies. Everyone fights the same opponents. A better weapon always gets its full benefit against an unchanged target. Keep a universe's history, including defeated story bosses, independent of difficulty.
+
+#### First balance experiment
+
+These values are illustrative. Let `n = Threat Level − 1`. Give each enemy its authored health multiplied by `1 + 0.08n` and its base damage per hit multiplied by `1 + 0.04n`. Both use the original profile each time. The slower damage increase gives pilots more room to react while learning tougher formations.
+
+Give each encounter a base budget `B` measured in points. Try `B + floor(B × min(n, 10) / 10)` points. The budget doubles by tier 11 and then stops growing. Health and damage continue to rise. Map-specific limits on simultaneous enemies still apply.
+
+| Threat Level | Patrol budget | One possible patrol | Health per enemy | Damage per hit |
+| --- | ---: | --- | ---: | ---: |
+| 1 | 6 | 3 fighters | 100% | 100% |
+| 6 | 9 | 3 fighters and a jammer | 140% | 120% |
+| 11 | 12 | 3 fighters and a frigate | 180% | 140% |
+| 21 | 12 | 3 fighters and a frigate | 260% | 180% |
+
+**Patrols and groups.** In this example a fighter costs 2, a jammer 3 and a frigate 6. Start with the required roles, then add or substitute units from that encounter's roster within budget. Prefer formations that introduce a tactical choice. Reject combinations that exceed the map's active enemy limit, stack too many disabling effects or require a unit that does not belong at this site. Leave spare points unused when no legal upgrade fits. Save the chosen formation with the encounter so that loading a chunk cannot reroll it.
+
+**Bosses and authored fights.** Preserve the boss, objectives and scripted participants. Spend extra points on permitted escorts or reinforcement waves at existing encounter triggers. Keep a solo duel one-on-one when the author excludes reinforcements. On foot, check available lanes, cover and entrances before adding units. In space, check firing arcs and escape routes.
+
+**Rewards.** Higher tiers can improve the odds of existing drops with a cap on each probability. Translate the small former Hard-exclusive pool into minimum drop tiers at the relevant sources. Keep the thresholds open. A tougher version of an early patrol should not inherit an endgame boss's loot table. Avoid an endless ladder of stronger copies of the same gun.
+
+**Current question.** Can players raise or lower the Threat Level of an existing universe between sessions, or does each universe keep its original tier for life?
 
 ### Gameplay review
 
@@ -680,7 +709,7 @@ For exploration, trace one discovery from the first clue through investigation t
 
 Check [mining and salvage](phase-1-game-design.md#gathering-materials) with an ordinary combat loadout. Follow minerals from a broken asteroid and parts from a wreck through collection and crafting. Keep dedicated mining, salvage and merchant professions out of scope.
 
-Test [multiple NPC merchants](phase-1-game-design.md#npc-merchants) against the [shop plan](../domains/gameplay/shop-commerce-and-economy.md#rpg-merchants). Compare two specialists using the same catalog. Have two eligible characters buy the same rare offer in succession. Separately, verify that a visitor with sufficient faction standing can buy a faction item even when the host cannot. Check that merchant offers respect the agreed sources of Hard-exclusive gear.
+Test [multiple NPC merchants](phase-1-game-design.md#npc-merchants) against the [shop plan](../domains/gameplay/shop-commerce-and-economy.md#rpg-merchants). Compare two specialists using the same catalog. Have two eligible characters buy the same rare offer in succession. Separately, verify that a visitor with sufficient faction standing can buy a faction item even when the host cannot. Check that merchant offers respect the source and minimum drop tier of restricted gear.
 
 Check that adding a customer does not copy the catalog into their save. If real-world stock rotations are used, reopen the shop within one period and again after a period has elapsed with the universe closed. Verify that reopening alone cannot reroll stock and that unrelated paused events stay paused.
 
@@ -696,13 +725,13 @@ Trace [natural progression into endgame](phase-1-game-design.md#natural-progress
 
 Separately, check [progression without piloting](phase-1-game-design.md#shared-progression). Identify which on-foot Arcade activities and standalone missions can take a Softcore character from starter gear to endgame. Check the same path using one-shot missions alone for active Hardcore. Flag gaps in activity or reward coverage, including any assumption that players must visit a campaign location to obtain an essential upgrade.
 
-Test [dynamic scaling](phase-1-game-design.md#universe-difficulty-and-dynamic-scaling) on each difficulty tier in space and on foot. Compare the same encounter with a starter build, an endgame build and both together. Check whether the newcomer survives ordinary hits and can influence the outcome, whether upgrades still help, and whether the tiers remain distinct. Repeat with the veteran joining or leaving mid-fight and check for sudden changes in boss health or incoming damage.
+Test [Threat Level](#universe-threat-levels) in space and on foot. Use the same encounter and formation at a fixed tier. Compare a starter build, an endgame build and both together. Have the veteran join, swap equipment and leave. Verify unchanged enemy stats, roster and loot table. Confirm that improving a weapon shortens the fight and that an early patrol can eventually become easy.
 
-Repeat the encounter with [identical builds](phase-1-game-design.md#classless-character-builds) at different character levels. Verify that changing only the level leaves equipment eligibility, combat stats, abilities and encounter scaling unchanged.
+Repeat the encounter with [identical builds](phase-1-game-design.md#classless-character-builds) at different character levels. Verify that changing only the level leaves equipment eligibility, combat stats, abilities and enemy stats unchanged.
 
 In a difficult two-player fight, have the newcomer miss a key attack. Repeat with better gear on the other player and check whether the upgrade helps the pair recover. Then keep both loadouts fixed and compare runs where the newcomer contributes throughout with runs where they stand aside. Look for a clear benefit from both the upgrade and the newcomer's participation.
 
-Check [difficulty and loot](phase-1-game-design.md#difficulty-and-loot) for ships and on-foot characters. Compare the odds of finding the same item across tiers and the expected time to earn it once longer fights are taken into account. Verify that most equipment can drop on every tier and that Hard has exclusive drops.
+Compare [difficulty and loot](phase-1-game-design.md#difficulty-and-loot) across tiers for the same patrol and boss. Measure time to kill, time to react to a dangerous hit, visible projectiles, server tick cost and useful drops per hour. Test formation changes separately from health and damage, then together. Watch for crowding, unavoidable kills and long fights with no new decisions. Check that trade and use stay unrestricted within the same mode.
 
 Trace two uses of the same unwanted item in separate runs. Sell it to a merchant in one run. In the other, dismantle it and use the [stackable materials](../domains/gameplay/inventory-and-hangar.md) in a [simple recipe](phase-1-game-design.md#crafting-and-equipment-changes). Check that each transaction consumes its inputs and grants its output once. Evaluate whether the same recipe system could support optional gear upgrades and modifications.
 

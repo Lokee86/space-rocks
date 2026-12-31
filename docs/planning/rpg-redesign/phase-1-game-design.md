@@ -62,8 +62,8 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | Named NPCs can die permanently in any universe. | Even a central campaign character stays dead. Later events and conversations must respect that death. |
 | Characters have three death penalty tiers. | Softcore takes durability damage and drops some carried Orebits. Mediumcore also drops carried items. Hardcore retires to Softcore. |
 | Softcore and Mediumcore characters keep their ships and equipped gear. | At zero durability, the player must repair the ship or item before using it again. |
-| Each universe has a difficulty tier such as Easy, Normal or Hard. | Encounters scale dynamically with player power on every tier. Difficulty is independent of character modes such as Softcore and Hardcore. |
-| Higher difficulties improve drop rates. A small selection of gear drops only on Hard. | Characters in the same mode can trade freely. Difficulty places no restrictions on trading or equipping gear. |
+| Universe difficulty applies across all sectors and interiors. | The [numbered Threat Level proposal](planning-roadmap.md#universe-threat-levels) keeps encounter strength independent of player equipment and character level. Softcore and Hardcore remain separate modes. |
+| Higher difficulties improve odds at the relevant loot sources. | Keep a small pool of difficulty-specific drops. Characters in the same mode can trade and equip them freely. |
 | Players choose a death penalty tier at character creation. Universes have two permanent modes. | Softcore and Mediumcore characters share Softcore universes. Only active Hardcore characters can enter Hardcore universes, even when empty. |
 | Player storage is separate for each mode. | Any future storage tied to a location inherits its universe's mode. |
 | Each character has private storage and access to a shared stash for their account and mode. | Players can pass gear between their own characters in the same mode without arranging trades. |
@@ -313,7 +313,7 @@ The exact reset point remains open. Keep narrative memory separate from the rule
 
 Softcore and Mediumcore characters can play together, trade directly and use the same Softcore stash on their own account. Hardcore retains separate universes, trading and storage. These two universe modes determine compatibility throughout the game.
 
-Set the universe's mode when it is created. Every sector and interior uses that mode for the lifetime of the universe. Closing the room or changing hosts leaves the mode intact. A Hardcore universe can have Easy, Normal or Hard difficulty, just as a Softcore universe can.
+Set the universe's mode when it is created. Every sector and interior uses that mode for the lifetime of the universe. Closing the room or changing hosts leaves the mode intact. Both Hardcore and Softcore universes support the same difficulty range.
 
 For example, a Hardcore pilot dies defending a shipyard. The universe retains the death and the outcome of the battle. After conversion to Softcore, that pilot can visit Softcore universes only. The account owner can reopen the same Hardcore universe with another Hardcore character, even one created after the battle. The new pilot has their own map and journal.
 
@@ -433,21 +433,21 @@ For now, players set their own endgame goals as they progress. A pilot might hun
 
 Some locations and gear recipes could require a character level or another form of progress. Which requirements to use, if any, remains open. For example, a pilot could equip a traded engine before qualifying to enter the shipyard where it drops or to craft it personally.
 
-## Universe difficulty and dynamic scaling
+## Universe difficulty
 
-The universe tier sets the intended challenge. Dynamic scaling applies from the opening encounters through endgame, including when an established character starts a fresh campaign. Exclude character level from the measure of combat power.
+Use a [numbered universe difficulty](planning-roadmap.md#universe-threat-levels) with no planned upper limit. This replaces the original three settings and automatic scaling to player power. Tier, location and encounter design determine enemy composition, health and damage. The goal is to keep familiar locations challenging at higher tiers while letting characters outgrow some fights at their current tier.
 
-In a difficult shared encounter, both players should be able to influence the outcome even when one has starter gear and the other has endgame gear. Better equipment should let the veteran shoulder more of the fight and recover from a teammate's mistakes. The newcomer's participation should still make a noticeable difference to the group's chances.
+All participants face the same encounter. Better equipment lets a veteran carry more of the fight and recover from a teammate's mistakes. Look for ways a less equipped player can contribute through piloting, support and objectives. Keep the existing rules for participation credit and personal loot.
 
-One option to test is to narrow the gap in damage dealt and taken while keeping one shared boss, health pool and outcome. How to measure power and how much of the gap to preserve remain open. This balance goal leaves the existing rules for participation credit and personal loot intact.
+For example, upgrading a cannon should make the same patrol quicker to defeat. At a higher universe tier that route might bring a jammer escort and tougher fighters. The pilot can choose a tougher challenge without replacing their build.
 
 ## Difficulty and loot
 
 [Equipment drops](planning-roadmap.md#equipment-variation) combine authored base models with individually rolled affixes. Two copies of a cannon can have different bonuses while keeping the same firing behaviour.
 
-Keep most ship and on-foot equipment obtainable on Easy, Normal and Hard. A player hunting a particular item from the shared pool has better odds on higher difficulties. Reserve a small part of the equipment pool for drops on Hard. The exact items and drop rates remain open.
+[Equipment tiers overlap](planning-roadmap.md#item-rarity-and-recovery). Enemies, bosses and locations have their own loot tables. Most equipment remains available at its source throughout the difficulty range. Higher difficulty improves drop rates. The proposed replacement for Hard-only drops is a minimum universe tier for selected items. Exact thresholds and odds remain open.
 
-For example, a Softcore pilot finds a cannon that drops only on Hard. In a Normal universe that pilot can trade it to another Softcore pilot who has never played on Hard. The recipient can equip it on Normal. The cannon stays within Softcore under the same trading and storage rules as any other item.
+For example, a Softcore pilot finds a cannon at a high-tier shipyard and trades it to a friend in a lower-tier universe. The friend can equip it immediately, even if they have never visited that shipyard. Both characters remain subject to the same mode restrictions.
 
 ## Gathering materials
 
