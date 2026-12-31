@@ -20,7 +20,9 @@ Define what players will do in Space Rocks, then determine what the game needs t
 
 **Phase 2 design — [World and simulation architecture](#phase-2--world-and-simulation-architecture).** The [architecture checks](#architecture-checks) cover transitions, recovery and performance assumptions to test.
 
-**Current phase — [3. Persistence and data ownership](#phase-3--persistence-and-data-ownership).** See [data ownership](#data-ownership), [save timing](#save-timing-and-recovery) and the [open recovery decision](#interrupted-combat). Work through one consequential design question at a time. Keep proposals distinct from agreed rules.
+**Phase 3 complete — [Persistence and data ownership](#phase-3--persistence-and-data-ownership).** See [data ownership](#data-ownership), [save timing](#save-timing-and-recovery) and [interrupted combat](#interrupted-combat).
+
+**Current phase — [4. Gameplay systems](#phase-4--gameplay-systems).** Work through one consequential design question at a time. Keep proposals distinct from agreed rules.
 
 The phases below describe the order of design decisions. Phase 7 turns those decisions into an implementation sequence. Revisit an earlier decision if a later constraint changes its cost or its effect on play.
 
@@ -454,7 +456,7 @@ A pilot who changes universes takes their ship, equipment, faction standing and 
 | Universe | Mode, difficulty, generated geography, gate pairs, station state, NPC histories, world journal, unique objectives and event clocks. |
 | Character in one universe | Discovery, respawn selection, personal journal, knowledge, repeatable quest progress and quest items. An NPC's memory of the character remains part of the universe's history. |
 | Live room and match | Membership, party membership, control, reconnect windows, combat participation and active positions. A mission's world ends with its run. Persist its earned results. |
-| Shared definitions | Stable references for items, recipes, quests and rules. Keep individual item condition, ownership and rolled properties on the owned item. |
+| Shared definitions | Stable references for items, recipes, quests and rules. Keep individual item condition, ownership and any rolled properties on the owned item. |
 
 Keep character and universe identities independent of names, sessions and room IDs. Record who did what even if their character is later deleted. Scope [quest completion](#quest-progress-and-inventory) to the appropriate record. A unique objective belongs to one universe even when its rewards go to several characters.
 
@@ -563,17 +565,17 @@ Use these proposed save boundaries for persistent profiles and accounts. Use the
 
 ### Interrupted combat
 
-A client disconnect, a change of device and an ordinary shutdown already have [combat rules](#disconnects-during-combat). A complete loss of the authoritative simulation leaves no running fight to reconnect to. Confirmed deaths, retirement, expended items and completed objectives stand in either case.
+A client disconnect, a change of device and an ordinary shutdown follow the existing [combat rules](#disconnects-during-combat). While the server is still running, the character remains subject to the usual combat risks.
 
-**Current question.** If the server itself crashes during an unresolved campaign fight, should reopening the universe count as a full disengagement or restore the fight in progress?
+If the authoritative simulation itself is lost, treat unresolved campaign fights as full disengagement. Apply the [encounter reset rules](phase-1-game-design.md#death-and-narrative-memory) to surviving NPCs. Living characters return through [normal entry](#returning-to-a-universe). Discard transient combat state such as projectile positions. Preserve committed deaths, Hardcore retirement, consumed items, destroyed stations, completed objectives and earned rewards.
 
-**Proposed default.** Treat loss of the simulation as full disengagement. Use the [encounter reset rules](phase-1-game-design.md#death-and-narrative-memory) for surviving NPCs. Living characters return through [normal entry](#returning-to-a-universe). This avoids saving live combat positions and projectiles. A player who deliberately stops the local server could escape a losing Hardcore fight before a death is committed. Restoring the encounter would require a consistent combat save and a policy for absent players.
+Players may modify their offline game and local saves. Accept that deliberately stopping the local server could end a Hardcore fight before a death is committed. Keep [offline progression separate from online accounts](#local-single-player-and-online-solo-play).
 
 ### Persistence checks
 
 Try the same transfers at a storage facility, after walking away from it and while flying. Verify that only the first succeeds. Destroy the facility and retrieve the same deposits at another accessible site.
 
-Interrupt a boss fight immediately before and after the outcome is committed. Check the selected recovery rule for the unresolved fight. For the completed fight, retry recovery twice and verify that the boss stays dead, no rewards reroll and each eligible drop can be collected only once.
+Stop the server immediately before and after a boss defeat is committed. In the first case, verify full disengagement, normal entry and the surviving boss's restored encounter state. In the second case, retry recovery twice and verify that the boss stays dead, rewards never reroll and each eligible drop can be collected only once. Repeat with a committed Hardcore death during an unresolved fight and verify that retirement persists. Disconnect only the client as a control and verify that the live fight continues.
 
 Deposit Orebits with one character and withdraw them with another in the same mode. Verify that switching modes cannot reach the deposit. Put the first character in repair debt and check that the second character and shared stash retain their balances. Retry an interrupted transfer and verify that the funds move once.
 
@@ -637,9 +639,17 @@ Check [campaign replay](phase-1-game-design.md#after-the-campaign) with one char
 
 Trace one event into the internal world journal and two characters' personal journals. Give both characters the same remark but let only one learn its relevance. Verify that both can find the remark and only the informed character sees the mission link. Check that reconnecting or switching universes reveals neither the world journal nor another character's private knowledge.
 
-**Phase 3 status.** The ownership, write and recovery rules above leave [interrupted combat](#interrupted-combat) open. Phase 4 covers storage capacity, item rarity, drop amounts and collection details. Phase 5 covers narrative memory retrieval. Phase 6 covers schema changes, storage performance, save intervals and recovery testing. Keep optional single-player checkpoints and station-specific lockers outside the baseline.
+**Phase 3 outcome.** The [ownership rules](#data-ownership), [save boundaries](#save-timing-and-recovery) and [recovery checks](#persistence-checks) define the persistence plan. Phase 4 covers storage capacity, item rarity, drop amounts and collection details. Phase 5 covers narrative memory retrieval. Phase 6 covers schema changes, storage performance, save intervals and recovery testing. Keep optional single-player checkpoints and station-specific lockers outside the baseline.
 
 ## Phase 4 — Gameplay systems
+
+### Equipment variation
+
+Equipment determines [combat abilities](phase-1-game-design.md#classless-character-builds). The [inventory plan](../domains/gameplay/inventory-and-hangar.md#owned-item-identity) already distinguishes an equipment model from each copy a character owns. Decide what makes a second copy worth finding before assigning rarity tiers or drop rates.
+
+**Current question.** When two copies of the same weapon drop, should their properties be fixed by the model, vary between individual drops, or combine a fixed design with a small set of random bonuses?
+
+For example, two cannons could fire the same burst while one cools faster and the other carries more ammunition. Compare the effect on build choices, trading, crafting and the value of repeating an encounter. Leave the example and numerical ranges open.
 
 ### Item rarity and recovery
 

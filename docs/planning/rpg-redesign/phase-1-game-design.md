@@ -574,4 +574,4 @@ The high-level game design is complete. The sessions above illustrate the intend
 
 ## Notes
 
-See [Phase 2 — World and simulation architecture](planning-roadmap.md#phase-2--world-and-simulation-architecture). Continue with [Phase 3 — Persistence and data ownership](planning-roadmap.md#phase-3--persistence-and-data-ownership). Development milestones belong in Phase 7.
+See [Phase 2 — World and simulation architecture](planning-roadmap.md#phase-2--world-and-simulation-architecture) and [Phase 3 — Persistence and data ownership](planning-roadmap.md#phase-3--persistence-and-data-ownership). Continue with [Phase 4 — Gameplay systems](planning-roadmap.md#phase-4--gameplay-systems). Development milestones belong in Phase 7.
