@@ -72,7 +72,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | Players leave their ships to enter interiors. | An interior is an on-foot map, such as a station or a planetary outpost. |
 | Both map types use toroidal geometry. | Pilots can fly across a sector boundary and emerge on the opposite side. Interior layouts conceal the wrap so the space feels bounded. |
 | [Generate the full starting universe](planning-roadmap.md#universe-generation) using authored story nodes and procedural variation. | Every initial map exists before the first visit. Players discover it through play, and later events can add new content. |
-| Each account owns its characters and universes independently. | Players select a character at login and choose a compatible universe separately. A character's death or retirement leaves the account's universes intact. |
+| A saved Local Profile or online account can own multiple characters and multiple universes independently. | Players select a character at login and choose a compatible universe separately. A character's death or retirement leaves the owner's universes intact. |
 | The universe is the shared instance. | Every location has one history within that universe. Players and parties never get private copies of a location. |
 | Every active player can make lasting campaign decisions. | A guest can resolve a shared objective or the central conflict without the owner's approval. |
 | Each character keeps a separate map for each universe. | Explored areas and last known locations persist between visits. Players can guide each other to sites, but cannot transfer map data or individual discoveries. |
@@ -106,7 +106,7 @@ During play, the inventory, map and journal open as panels covering part of the 
 
 ### Solo session
 
-[Offline single-player](planning-roadmap.md#local-single-player-and-online-solo-play) runs the authoritative game server locally. A saved Local Profile keeps local progress. Guest play uses temporary storage. Offline progression stays separate from online accounts. To play alone and invite friends later, start an online private universe with Closed access.
+[Offline and online play](planning-roadmap.md#local-single-player-and-online-solo-play) use the same game rules. The authoritative server runs locally for offline play and on a host for online play. A saved Local Profile has its own character roster and universe saves, just like an online account. Progress stays separate between the two. Guest play uses temporary storage. To play alone and invite friends later, start an online private universe with Closed access.
 
 A player creates a Softcore character and opens a new Softcore universe. At the starting station, a dockworker mentions a missing freighter. The pilot launches, follows a distress signal through a jump gate and drives off the raiders. Searching the wreck on foot turns up a flight recorder and spare parts. Back at the station, the pilot crafts a cooling module and keeps the recorder.
 

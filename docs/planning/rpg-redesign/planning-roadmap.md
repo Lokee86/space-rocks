@@ -392,13 +392,17 @@ Test an owner and seven guests in an eight-player room. Have the owner leave del
 
 ### Local single-player and online solo play
 
+Run the same campaign rules and authoritative simulation on the local or hosted game server. Each saved Local Profile and each online account can own multiple characters and multiple universes independently. Use the same [character selection and progression rules](phase-1-game-design.md#session-design) in both environments.
+
 Reuse the [existing local single-player path](../../domains/technical/local-singleplayer-routing-flow.md) for offline campaigns. The packaged client connects to the [local game server](../../../services/game-server/cmd/game-server/listen_address_localpackage.go) over loopback. The server [creates a non-joinable room](../../../services/game-server/internal/rooms/manager.go) and [starts the authoritative simulation](../../../services/game-server/internal/rooms/lifecycle.go) without requiring online login. The existing [release checks](../../../tools/release/README.md) cover local matches and profile persistence. Extend those checks to campaign saves as the RPG is built.
 
 Keep the [identity rules](../domains/platform/account-and-identity-systems.md#migration-transfer-and-merge) and [player-data mode checks](../../../services/player-data/playerdata/mode_policy.go). Guest and Local Profile are local identities. An authenticated player alone in a Closed online room can [change access](#changing-access-during-play) without restarting. A local room cannot open to online players or transfer progress into an authenticated account.
 
 Test an offline campaign with a saved Local Profile while the account API is unavailable. Verify that it stays out of room discovery. Separately, invite a guest into a Closed online room and verify that neither local characters nor local saves appear in the online session.
 
-**Current question.** Should a saved Local Profile own multiple RPG characters like an online account, or should each profile represent one character?
+Test the same scenario locally and online. Create two compatible characters and two universes under one profile or account. Advance the first universe with one character, then visit it with the other. Verify that both see the changed world, that each retains a separate journal and that the second universe is unchanged. Repeat after a server restart.
+
+**Current question.** If guests are still playing in a private universe under [Keep playing](#universe-session-lifetime), can its owner start a second private universe while the first remains active?
 
 ### Remaining architecture work
 
@@ -426,7 +430,7 @@ Verify that a [room ban](#local-moderation) cannot be bypassed by switching char
 
 Verify [shared campaign decisions](phase-1-game-design.md#shared-campaign-decisions) with the [cooperative session](phase-1-game-design.md#cooperative-session). Have the guest deliver the recorder while the owner is elsewhere. Reopen as the owner and check that the investigator has the evidence, the objective resolved once and the guest's private journal remains private.
 
-Map account, character, universe and shared definition data to their owners. Trace a Softcore pilot taking a [cannon that drops only on Hard](phase-1-game-design.md#difficulty-and-loot) into a Normal universe. Verify that a Softcore recipient who has never played on Hard can trade for it and equip it, and that neither trading nor storage can move it into Hardcore. Decide how to handle concurrent use, interrupted saves, restored timelines and duplicate grants.
+Apply the same ownership model to [Local Profiles and online accounts](#local-single-player-and-online-solo-play). Keep character progression, universe state and shared definitions separate. Trace a Softcore pilot taking a [cannon that drops only on Hard](phase-1-game-design.md#difficulty-and-loot) into a Normal universe. Verify that a Softcore recipient who has never played on Hard can trade for it and equip it, and that neither trading nor storage can move it into Hardcore. Decide how to handle concurrent use, interrupted saves, restored timelines and duplicate grants.
 
 Extend the [existing player-data routes](../../domains/platform/player-data-routing-flow.md) for RPG saves. Keep Guest data transient, [Local Profile data in embedded SQLite](../../../services/game-server/cmd/game-server/player_data_local_store_localpackage.go) and authenticated account data in PostgreSQL through the API. Define character and universe save boundaries, migrations and recovery within each route. Preserve the ban on transferring offline progression into online accounts. Evaluate Reliquary for memories. Consult [inventory and hangar](../domains/gameplay/inventory-and-hangar.md) and [compatibility and migrations](../domains/technical/compatibility-versioning-and-migrations.md).
 
@@ -533,7 +537,7 @@ Show [universe type and room access](#universe-type-and-room-access) separately 
 
 Review the existing menus against the [station start](phase-1-game-design.md#starting-at-a-station). Walk through selecting a character, creating or joining a compatible universe, arriving on foot and launching the starter ship. Identify any changes needed to pregame and docked access to inventory, hangar and shop functions. Check that players can still enter Arcade directly. Check that the in-game inventory, map and journal leave the action visible on smaller screens.
 
-Review networking, generated packet schemas, simulation budgets, Godot scene transitions, development tools, content creation, modding, authentication, hosting, packaging, deployment and verification. Compare a player-operated session with hosted infrastructure before fixing the distribution model.
+Review networking, generated packet schemas, simulation budgets, Godot scene transitions, development tools, content creation, modding, authentication, hosting, packaging, deployment and verification. Verify the same campaign rules in the local package and the hosted deployment, including the separate identity and storage routes.
 
 Check that [guests can join an active private universe](phase-1-game-design.md#guest-access-at-launch) at launch without requiring a social system, Discord integration or permission to restart the universe independently.
 
