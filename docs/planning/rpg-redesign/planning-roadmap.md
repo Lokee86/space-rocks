@@ -20,7 +20,7 @@ Define what players will do in Space Rocks, then determine what the game needs t
 
 **Phase 2 design — [World and simulation architecture](#phase-2--world-and-simulation-architecture).** The [architecture checks](#architecture-checks) cover transitions, recovery and performance assumptions to test.
 
-**Current phase — [3. Persistence and data ownership](#phase-3--persistence-and-data-ownership).** Continue one question at a time. Keep examples provisional until selected.
+**Current phase — [3. Persistence and data ownership](#phase-3--persistence-and-data-ownership).** See [data ownership](#data-ownership), [save timing](#save-timing-and-recovery) and the [open recovery decision](#interrupted-combat). Work through one consequential design question at a time. Keep proposals distinct from agreed rules.
 
 The phases below describe the order of design decisions. Phase 7 turns those decisions into an implementation sequence. Revisit an earlier decision if a later constraint changes its cost or its effect on play.
 
@@ -442,6 +442,34 @@ Visit an undiscovered station with two pilots arriving at different times. Verif
 
 ## Phase 3 — Persistence and data ownership
 
+### Data ownership
+
+A pilot who changes universes takes their ship, equipment, faction standing and debts with them. The new universe supplies its own history. On return, the pilot sees the original universe as other players have changed it, with their own map and journal intact.
+
+| Record | What it owns |
+| --- | --- |
+| Online account or saved Local Profile | Independent character roster and Private universe saves. A Public universe has no player owner. |
+| Account or profile and mode | Shared items and Orebits. Softcore and Mediumcore share one stash. Hardcore has its own. |
+| Character | Mode and penalty tier, progression, faction standing, ships, equipment, inventory, private storage, wallet, repair debt, timed quest cooldowns and Lost and Found claims. |
+| Universe | Mode, difficulty, generated geography, gate pairs, station state, NPC histories, world journal, unique objectives and event clocks. |
+| Character in one universe | Discovery, respawn selection, personal journal, knowledge, repeatable quest progress and quest items. An NPC's memory of the character remains part of the universe's history. |
+| Live room and match | Membership, party membership, control, reconnect windows, combat participation and active positions. A mission's world ends with its run. Persist its earned results. |
+| Shared definitions | Stable references for items, recipes, quests and rules. Keep individual item condition, ownership and rolled properties on the owned item. |
+
+Keep character and universe identities independent of names, sessions and room IDs. Record who did what even if their character is later deleted. Scope [quest completion](#quest-progress-and-inventory) to the appropriate record. A unique objective belongs to one universe even when its rewards go to several characters.
+
+### Authority and storage routes
+
+Use the [existing player-data routes](../../domains/platform/player-data-routing-flow.md). The authoritative game server validates the action and its outcome. The player-data layer routes writes by identity. The client requests actions and displays the result. Apply the same game rules on the [local and hosted servers](#local-single-player-and-online-solo-play).
+
+| Identity | Planned RPG save destination |
+| --- | --- |
+| Guest | Temporary state for this local session only. |
+| Saved Local Profile | [Embedded SQLite](../../../services/game-server/cmd/game-server/player_data_local_store_localpackage.go) through the local store. |
+| Authenticated account | PostgreSQL through the account API. This includes solo play in a Closed online room. |
+
+Never import local progression into hosted accounts. Keep game facts and journal permissions available independently of narrative inference. Evaluate Reliquary for retrieving memories against the [journal rules](phase-1-game-design.md#personal-and-world-journals) in Phase 5.
+
 ### Quest progress and inventory
 
 | Quest type | Who can complete it | Example |
@@ -507,9 +535,45 @@ In campaigns and one-shot missions, a Softcore or Mediumcore death drops a porti
 
 Use ordinary world pickup rules at the [wreck or corpse](phase-1-game-design.md#wreck-recovery) for both PvE and PvP deaths. Another player can collect what the character lost. Each drop exists once, with no reservation for the original owner or the killer. Personal encounter rolls remain separate. Unclaimed death drops disappear at [session cleanup](#session-cleanup) and never enter [Lost and Found](#lost-and-found).
 
-**Current question.** During a campaign, can characters access storage from anywhere or must they reach a location that offers storage services?
+### Storage access
+
+During campaign play, the character must physically reach a station or other location offering storage services to use private storage or the shared stash, including Orebits deposits and withdrawals. Validate access when the transfer is requested. Leaving the facility with a menu open grants no remote access.
+
+The facility provides access to the character's existing storage. Losing the station or leaving the universe does not destroy those deposits. [Location-specific lockers](phase-1-game-design.md#player-storage-and-dropped-items) remain a separate future option.
+
+### Save timing and recovery
+
+Use these proposed save boundaries for persistent profiles and accounts. Use the same outcome rules in a Guest session without writing a permanent save.
+
+| When | What the server must preserve |
+| --- | --- |
+| A universe becomes playable | Save its identity, generated layout, initial state and clocks before admitting players. |
+| A transaction completes | Record both sides of a trade, storage transfer, purchase or craft together. A retry returns the existing result. |
+| An irreversible event resolves | Save the outcome and its consequences together before confirming success. Examples include a permanent death, retirement, station destruction, a unique handoff or a boss kill. Record eligible recipients and any pending rewards at that point. |
+| A result or claim is delivered | Apply each [award or grant](../domains/gameplay/progression-and-rewards.md#idempotency-model) once. Save the receipt with the balance, item or progression change. Use the original recipients on retries. |
+| Ordinary play continues | Batch changes such as exploration and background activity into consistent automatic saves. Save dependent changes together. Measure the interval in Phase 6. |
+| A character leaves or the room closes | Finish the applicable combat exit rules, save outstanding changes and complete cleanup. Record the clock state on closure. A live reconnect restores control in place. A later visit uses the character's respawn point. |
+
+**Recovery examples**
+
+- **Boss defeated before pickup.** Preserve the defeat and the original personal rolls. If the room is lost, move each qualifying uncollected drop into [Lost and Found](#lost-and-found) once. A [rolled item](../domains/gameplay/inventory-and-hangar.md#persistent-rare-drops) becomes owned only on collection. Never recreate an already collected drop.
+- **Reward interrupted.** If the server saved a unique handoff and paid one of three recipients, finish the two outstanding grants. Do not reopen the quest or evaluate the current party. A character's grant must remain recoverable even if the source universe later expires.
+- **Write interrupted.** Read the last consistent state and reconcile any committed work before retrying. An uncommitted trade leaves the original ownership intact. A committed trade with a lost response must return its original result. If the outcome is uncertain, hold the affected transaction until it can be verified.
+- **Upgrade fails.** Follow the [migration plan](../domains/technical/compatibility-versioning-and-migrations.md). Back up durable local profiles before upgrading and validate the new version before replacing the old one. For hosted data, plan and test recovery before deployment. Preserve the original if validation fails and report the problem.
+
+### Interrupted combat
+
+A client disconnect, a change of device and an ordinary shutdown already have [combat rules](#disconnects-during-combat). A complete loss of the authoritative simulation leaves no running fight to reconnect to. Confirmed deaths, retirement, expended items and completed objectives stand in either case.
+
+**Current question.** If the server itself crashes during an unresolved campaign fight, should reopening the universe count as a full disengagement or restore the fight in progress?
+
+**Proposed default.** Treat loss of the simulation as full disengagement. Use the [encounter reset rules](phase-1-game-design.md#death-and-narrative-memory) for surviving NPCs. Living characters return through [normal entry](#returning-to-a-universe). This avoids saving live combat positions and projectiles. A player who deliberately stops the local server could escape a losing Hardcore fight before a death is committed. Restoring the encounter would require a consistent combat save and a policy for absent players.
 
 ### Persistence checks
+
+Try the same transfers at a storage facility, after walking away from it and while flying. Verify that only the first succeeds. Destroy the facility and retrieve the same deposits at another accessible site.
+
+Interrupt a boss fight immediately before and after the outcome is committed. Check the selected recovery rule for the unresolved fight. For the completed fight, retry recovery twice and verify that the boss stays dead, no rewards reroll and each eligible drop can be collected only once.
 
 Deposit Orebits with one character and withdraw them with another in the same mode. Verify that switching modes cannot reach the deposit. Put the first character in repair debt and check that the second character and shared stash retain their balances. Retry an interrupted transfer and verify that the funds move once.
 
@@ -547,7 +611,7 @@ Test the [cooperative session](phase-1-game-design.md#cooperative-session) with 
 
 Apply the same ownership model to [Local Profiles and online accounts](#local-single-player-and-online-solo-play). Keep character progression, universe state and shared definitions separate. Trace a Softcore pilot taking a [cannon that drops only on Hard](phase-1-game-design.md#difficulty-and-loot) into a Normal universe. Verify that a Softcore recipient who has never played on Hard can trade for it and equip it, and that neither trading nor storage can move it into Hardcore. Apply the [single-login rule](#online-account-sessions) to concurrent access. Interrupt a trade during a save. Verify that recovery leaves the cannon with exactly one owner and that retrying the trade cannot duplicate it.
 
-Extend the [existing player-data routes](../../domains/platform/player-data-routing-flow.md) for RPG saves. Keep Guest data transient, [Local Profile data in embedded SQLite](../../../services/game-server/cmd/game-server/player_data_local_store_localpackage.go) and authenticated account data in PostgreSQL through the API. Define character and universe save boundaries, migrations and recovery within each route. Preserve the ban on transferring offline progression into online accounts. Evaluate Reliquary for memories. Consult [inventory and hangar](../domains/gameplay/inventory-and-hangar.md) and [compatibility and migrations](../domains/technical/compatibility-versioning-and-migrations.md).
+Run the [save and recovery examples](#save-timing-and-recovery) through both persistent routes. Verify that Guest play leaves no save and that an unavailable account API cannot redirect an online write into a Local Profile.
 
 Store the shared gate network separately from [personal discovery records](phase-1-game-design.md#discovery-records). If hidden shortcuts are included, verify that discovering one adds a marker to the pilot's map while the route remains usable by anyone who finds it.
 
@@ -563,7 +627,7 @@ Test a Softcore pilot and a Mediumcore pilot in the same Softcore universe. Give
 
 Test [durability and repair credit](phase-1-game-design.md#durability-and-repair-credit) with a solo Softcore pilot away from a station, one ship at zero durability and no Orebits. Verify that the pilot can reach repairs without flying the broken ship, repair it on credit and resume play. Check that the balance persists across reconnects, ordinary purchases cannot add to the debt and earnings reduce it. Repeat while already in debt. For a broken weapon or module, verify that it stays owned and unusable until repaired.
 
-Test the proposed [Hardcore retirement](phase-1-game-design.md#hardcore-retirement) transition with three characters. Retire one voluntarily, let another die in a campaign and let the third die in a one-shot mission. Check that the campaign remembers the death and that voluntary retirement creates no death record. A fallen player cannot rejoin the ongoing Hardcore mission as Softcore.
+Test the [Hardcore retirement](phase-1-game-design.md#hardcore-retirement) transition with three characters. Retire one voluntarily, let another die in a campaign and let the third die in a one-shot mission. Check that the campaign remembers the death and that voluntary retirement creates no death record. A fallen player cannot rejoin the ongoing Hardcore mission as Softcore.
 
 After reconnecting, verify that all three characters can join Softcore Arcade matches, one-shot missions and a new Softcore campaign. Check that progression and personal items carry over exactly once, the Hardcore shared stash stays intact and the characters have access only to Softcore trading and shared storage. Verify that none can return to a Hardcore universe, even one their account owns. If location storage is added, verify that its contents stay in the original universe through retirement.
 
@@ -571,9 +635,9 @@ Verify independent account ownership with the [shipyard example](phase-1-game-de
 
 Check [campaign replay](phase-1-game-design.md#after-the-campaign) with one character and two universes of the same mode. Resolve the conflict in the first, close the room and start a fresh campaign in the second. Return to the first and verify that it remains playable with its original resolution and consequences intact. Reopen the second and verify that its separate progress persists.
 
-Trace one event into the internal world journal and two characters' personal journals. Give both characters the same remark but let only one learn its relevance. Verify that both can find the remark and only the informed character sees the mission link. Check that reconnecting or switching universes reveals neither the world journal nor another character's private knowledge. Evaluate Reliquary or its individual libraries for storing and retrieving journal entries alongside the game's own records.
+Trace one event into the internal world journal and two characters' personal journals. Give both characters the same remark but let only one learn its relevance. Verify that both can find the remark and only the informed character sees the mission link. Check that reconnecting or switching universes reveals neither the world journal nor another character's private knowledge.
 
-**Output.** A data ownership specification covering identities, authoritative writes, save timing and recovery examples.
+**Phase 3 status.** The ownership, write and recovery rules above leave [interrupted combat](#interrupted-combat) open. Phase 4 covers storage capacity, item rarity, drop amounts and collection details. Phase 5 covers narrative memory retrieval. Phase 6 covers schema changes, storage performance, save intervals and recovery testing. Keep optional single-player checkpoints and station-specific lockers outside the baseline.
 
 ## Phase 4 — Gameplay systems
 
@@ -646,7 +710,7 @@ Test [campaign resolution](phase-1-game-design.md#campaign-resolution) in both d
 
 Define which authoritative events the narrative system may observe, which changes it may propose and how the game validates them. Cover NPC memory and cognition, faction behavior, dynamic missions, continuity across sessions, local inference budgets and play when inference is unavailable.
 
-Use the [journal example](phase-1-game-design.md#personal-and-world-journals) to test whether the narrator and NPCs can recall relevant events while keeping private discoveries, witness claims and established facts distinct.
+Use the [journal example](phase-1-game-design.md#personal-and-world-journals) to test whether the narrator and NPCs can recall relevant events while keeping private discoveries, witness claims and established facts distinct. Compare direct journal lookup with Reliquary or its libraries using the same facts and access rules. A missing or stale memory must never rewrite a committed outcome.
 
 Evaluate a Rust component alongside the Go simulation. Identify which capabilities could belong to Enclave and which depend on Space Rocks. Trace a completed contract through a delayed response, a duplicate response and an unavailable model.
 
@@ -659,6 +723,8 @@ Show [universe type and room access](#universe-type-and-room-access) separately 
 Review the existing menus against the [station start](phase-1-game-design.md#starting-at-a-station). Walk through selecting a character, creating or joining a compatible universe, arriving on foot and launching the starter ship. Identify any changes needed to pregame and docked access to inventory, hangar and shop functions. Check that players can still enter Arcade directly. Check that the in-game inventory, map and journal leave the action visible on smaller screens.
 
 Review networking, generated packet schemas, simulation budgets, Godot scene transitions, development tools, content creation, modding, authentication, hosting, packaging, deployment and verification. Verify the same campaign rules in the local package and the hosted deployment, including the separate identity and storage routes.
+
+Measure [automatic save](#save-timing-and-recovery) costs during a busy eight-player encounter on each storage route. Test migration failures, lost responses and restarts during reward delivery. Choose the save interval for ordinary changes using measured tick times and the amount of progress at risk.
 
 Check that [guests can join an active private universe](phase-1-game-design.md#guest-access-at-launch) at launch without requiring a social system, Discord integration or permission to restart the universe independently.
 

@@ -319,7 +319,7 @@ For example, a Hardcore pilot dies defending a shipyard. The universe retains th
 
 ## Player storage and dropped items
 
-Give players generous storage from the start and let them unlock more space. A pilot can keep a spare loadout in private storage and put a cannon in the shared stash for another character on the same account and mode. The starting capacity, size of each expansion and unlock method remain open. Players can deposit and withdraw Orebits through that same stash. Each character keeps an individual wallet and is responsible for their own repair debt.
+Players must reach a [storage facility](planning-roadmap.md#storage-access) to use private storage or the shared stash during campaign play. A pilot can leave a spare loadout in private storage, deposit Orebits or put a cannon in the shared stash for another character on the same account and mode. Each character keeps an individual wallet and repair debt. Start with generous storage and allow expansions. Decide capacity and unlocks in Phase 4.
 
 Stored items persist when the universe empties. If players can leave equipment in a station locker in the future, the locker and its contents stay in that universe. A character retiring to Softcore takes their personal inventory with them and leaves any such deposits behind.
 
