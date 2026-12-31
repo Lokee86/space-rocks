@@ -45,7 +45,7 @@ Private universe sessions default to **Close with owner**. The owner can choose 
 | Keep playing | Guests can continue advancing the campaign. Reserve [one slot](#campaign-room-capacity) for the owning account and leave the owner role vacant until it returns. Save and end the session when the last player leaves. |
 | Close with owner (default) | Save the shared progress and close the room for everyone. |
 
-The original account keeps the universe in both cases.
+The original account keeps the universe in both cases. An owner can save multiple private universes but run only one at a time. A room running under **Keep playing** still counts while the owner is away. Check the owning account when starting or resuming a private universe so that changing characters cannot bypass the limit.
 
 Outside combat, **Leave** applies the selected rule immediately. During combat, follow the [combat exit rules](#disconnects-during-combat) before closing a room because the owner or last player left.
 
@@ -390,6 +390,8 @@ In a private room with [Keep playing](#universe-session-lifetime), reserve one s
 
 Test an owner and seven guests in an eight-player room. Have the owner leave deliberately, then repeat with a disconnect that times out. In each case, reject an eighth guest and admit the returning owner without displacing anyone. Repeat with the owner absent until the last guest leaves. Verify that the room saves and closes despite the reservation. Public rooms reserve no owner slot.
 
+With guests still playing in universe A, try to start universe B from the same account after the reconnect timeout. Verify that the server declines the second start, leaves A and the owner's reserved slot intact, and lets the owner return to A. Once A closes, verify that B can start. If two start requests arrive together, allow only one to open a room.
+
 ### Local single-player and online solo play
 
 Run the same campaign rules and authoritative simulation on the local or hosted game server. Each saved Local Profile and each online account can own multiple characters and multiple universes independently. Use the same [character selection and progression rules](phase-1-game-design.md#session-design) in both environments.
@@ -402,7 +404,7 @@ Test an offline campaign with a saved Local Profile while the account API is una
 
 Test the same scenario locally and online. Create two compatible characters and two universes under one profile or account. Advance the first universe with one character, then visit it with the other. Verify that both see the changed world, that each retains a separate journal and that the second universe is unchanged. Repeat after a server restart.
 
-**Current question.** If guests are still playing in a private universe under [Keep playing](#universe-session-lifetime), can its owner start a second private universe while the first remains active?
+**Current question.** If guests keep a private universe running after its last [spawn point](#returning-to-a-universe) is lost, should the owner be able to end that session from the universe menu without rejoining?
 
 ### Remaining architecture work
 
