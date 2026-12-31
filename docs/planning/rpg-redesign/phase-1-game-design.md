@@ -333,6 +333,8 @@ Keep the [existing progression plan](../domains/gameplay/progression-and-rewards
 
 Use the [ship loadout plan](../domains/gameplay/player-build-and-loadouts.md) as a starting point for on-foot equipment. The ship plan uses active modules to provide actions and passive modules to modify the build. Applying the same distinction on foot would give players one set of rules to learn.
 
+Keep [ship and on-foot loadouts](planning-roadmap.md#equipment-synergies) independent. Each can support bonuses across compatible items within that loadout. Equipping personal gear never changes ship performance, and fitting a ship never changes the pilot's abilities on foot.
+
 For example, a jump pack could grant a powered leap and a passive upgrade could shorten its cooldown. Two characters with the same equipment would have the same combat abilities. Keep the arcade controls easy to learn and leave separate combat skill trees and proficiency ranks out of the initial design.
 
 ## Adaptive narrative

@@ -665,11 +665,23 @@ Equipment tiers overlap. An excellent early roll can beat an ordinary weapon fro
 
 **Horizontal progression.** Keep drops useful for other builds. For example, a pilot with a nearly complete missile loadout might find a beam weapon worth keeping, then look for a compatible ship and cooling modules. Measure the time to assemble a playable second build separately from the time to perfect the first.
 
-**Current question.** Should the rarest drops unlock whole new ways to play, or should a player be able to try each major build with readily available equipment and hunt rare pieces to refine it?
-
 Use [content-specific loot tables](phase-1-game-design.md#difficulty-and-loot). Each eligible participant rolls independently against the same source. A well-equipped friend can help a new pilot earn a late-game drop by tackling the encounter together. Do not require the pilot to grind through every previous equipment tier.
 
 Define item rarity tiers, expected drop rates and how readily players can replace lost gear. Use these to choose the [Lost and Found](#lost-and-found) threshold and identify individual exceptions. Playtesting can then check whether the rule protects important finds while keeping ordinary pickups worthwhile.
+
+### Equipment synergies
+
+Make the main playstyles accessible through ordinary gear. Rare equipment and selected affixes can enable more specialized builds. A build-defining affix can change which items work well together while preserving the [base weapon's behaviour](#equipment-variation). Choose specific effects once the combat mechanics are defined.
+
+Ship and on-foot loadouts are independent. An affix can affect compatible items in the same loadout. A ship module might boost all mounted energy weapons. A suit modifier might improve healing from other personal gear. Neither bonus can cross between the two loadouts. The same restriction applies to passive and triggered effects.
+
+Test a pilot with a ship bonus and a personal bonus that affect the same statistic. Equip and remove each source in turn. Check that only compatible targets in its own loadout change. Dock and launch repeatedly, then reconnect. Verify that each active bonus applies once and that the other loadout stays unchanged.
+
+### Temporary weapon pickups
+
+The [arcade loadout plan](../domains/gameplay/player-build-and-loadouts.md#pickup-interaction) lets a weapon pickup fill a compatible empty slot or temporarily replace a fitted weapon for the run. A campaign can span many sessions, and players may depend on a fitted weapon for several equipment interactions.
+
+**Current question.** Should temporary weapon pickups also appear in campaigns, or should campaign weapon drops go into inventory for the player to equip deliberately?
 
 ### Universe threat levels
 
