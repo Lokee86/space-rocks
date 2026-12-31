@@ -443,6 +443,8 @@ One option to test is to narrow the gap in damage dealt and taken while keeping 
 
 ## Difficulty and loot
 
+[Equipment drops](planning-roadmap.md#equipment-variation) combine authored base models with individually rolled affixes. Two copies of a cannon can have different bonuses while keeping the same firing behaviour.
+
 Keep most ship and on-foot equipment obtainable on Easy, Normal and Hard. A player hunting a particular item from the shared pool has better odds on higher difficulties. Reserve a small part of the equipment pool for drops on Hard. The exact items and drop rates remain open.
 
 For example, a Softcore pilot finds a cannon that drops only on Hard. In a Normal universe that pilot can trade it to another Softcore pilot who has never played on Hard. The recipient can equip it on Normal. The cannon stays within Softcore under the same trading and storage rules as any other item.

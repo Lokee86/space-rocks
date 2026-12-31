@@ -645,13 +645,17 @@ Trace one event into the internal world journal and two characters' personal jou
 
 ### Equipment variation
 
-Equipment determines [combat abilities](phase-1-game-design.md#classless-character-builds). The [inventory plan](../domains/gameplay/inventory-and-hangar.md#owned-item-identity) already distinguishes an equipment model from each copy a character owns. Decide what makes a second copy worth finding before assigning rarity tiers or drop rates.
+Equipment determines [combat abilities](phase-1-game-design.md#classless-character-builds). An authored base model defines what the equipment does. Each drop can roll multiple compatible affixes independently. Store those rolls on the [individual item](../domains/gameplay/inventory-and-hangar.md#owned-item-identity) so equipping, trading or reloading it preserves the same properties.
 
-**Current question.** When two copies of the same weapon drop, should their properties be fixed by the model, vary between individual drops, or combine a fixed design with a small set of random bonuses?
+Affixes can adjust numbers, introduce tradeoffs or add a secondary benefit such as life steal. Keep the weapon's defining behaviour on its base model. For example, a fragmentation cannon could leech health on a hit. A generic affix that splits projectiles or makes defeated targets explode would give unrelated weapons the same signature attack.
 
-For example, two cannons could fire the same burst while one cools faster and the other carries more ammunition. Compare the effect on build choices, trading, crafting and the value of repeating an encounter. Leave the example and numerical ranges open.
+**Rare item names.** The narrative engine can name a rare item with multiple affixes using its base model and rolled effects. The game determines the properties before asking for a name. Keep the base model and actual effects visible so players can compare drops. No separate random name list is needed.
+
+**Proposed fallback.** Show the base model name immediately and keep the item usable without inference. Once a generated name is accepted, save it on that copy so the name follows it through trades and reloads.
 
 ### Item rarity and recovery
+
+**Current question.** Can a great affix roll make an early weapon model competitive at endgame, or should later models eventually outclass it even with its best possible rolls?
 
 Define item rarity tiers, expected drop rates and how readily players can replace lost gear. Use these to choose the [Lost and Found](#lost-and-found) threshold and identify individual exceptions. Playtesting can then check whether the rule protects important finds while keeping ordinary pickups worthwhile.
 
@@ -721,6 +725,8 @@ Test [campaign resolution](phase-1-game-design.md#campaign-resolution) in both d
 Define which authoritative events the narrative system may observe, which changes it may propose and how the game validates them. Cover NPC memory and cognition, faction behavior, dynamic missions, continuity across sessions, local inference budgets and play when inference is unavailable.
 
 Use the [journal example](phase-1-game-design.md#personal-and-world-journals) to test whether the narrator and NPCs can recall relevant events while keeping private discoveries, witness claims and established facts distinct. Compare direct journal lookup with Reliquary or its libraries using the same facts and access rules. A missing or stale memory must never rewrite a committed outcome.
+
+Test [rare item naming](#equipment-variation) with a plasma cannon that rolls life steal and improved cooling. Equip or trade the cannon while the request is pending. Verify that a delayed name applies only to the intended copy, a duplicate reply cannot rename it again and a failed request leaves the item usable with its original stats.
 
 Evaluate a Rust component alongside the Go simulation. Identify which capabilities could belong to Enclave and which depend on Space Rocks. Trace a completed contract through a delayed response, a duplicate response and an unavailable model.
 
