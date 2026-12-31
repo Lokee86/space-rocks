@@ -323,7 +323,7 @@ Stored items persist when the universe empties. If players can leave equipment i
 
 When the last player leaves the entire universe, remove remaining player drops, player corpses and wrecks from player deaths. This includes unrecovered Mediumcore inventory, even when the owner ends the session for everyone. Players keep their ships and equipped gear under the usual [death penalties](#death-penalties).
 
-If a pilot logs out while another player is still in a station elsewhere, that departure alone does not trigger cleanup. Uncollected encounter rewards, naturally occurring resources and wrecks created by world events are separate questions.
+If a pilot logs out while another player is still in a station elsewhere, that departure alone does not trigger cleanup. Important uncollected encounter drops qualify for [time-limited recovery](planning-roadmap.md#lost-and-found) when they would otherwise disappear. Players must claim them on the character who earned them. Naturally occurring resources and wrecks created by world events have separate lifecycles.
 
 ## Classless character builds
 

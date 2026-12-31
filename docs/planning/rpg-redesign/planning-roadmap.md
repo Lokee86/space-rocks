@@ -491,9 +491,21 @@ An owner can permanently delete an inactive Private universe after confirmation.
 
 Deleting a character removes that character's progression, personal inventory, ships, private storage and personal records across universes. Preserve account-owned universes and shared stashes. Surviving universes retain the character's actions and the memories of NPCs who knew them. A new character using the same name has a separate identity.
 
-**Current question.** When a boss dies, does each eligible character immediately own their personal loot, or must they collect it at the scene before the room closes?
+### Lost and Found
+
+Players collect personal loot at the scene. When an uncollected drop would disappear, including at room shutdown or the end of a mission, check its recovery eligibility. An explicit item rule can include or exclude the item. Otherwise use the [rarity threshold](#item-rarity-and-recovery). Ordinary ineligible drops disappear. Player discards and items lost through [death penalties](phase-1-game-design.md#death-penalties) never qualify.
+
+Move each eligible drop to the earning character's Lost and Found. The player must collect it before the claim expires. A station or hangar pickup using a real-time deadline is the proposed approach. Leave the exact collection point and duration open.
+
+Keep pending claims with the character across universes and activities. A guest can claim an item without returning to the original Private universe. Deleting or expiring that universe cannot erase the claim. A character who retires from Hardcore retains their pending claims under the [normal retirement rules](phase-1-game-design.md#hardcore-retirement). Keep the original expiry and allow one collection per drop.
+
+**Current question.** Should each character have their own Orebits balance and repair debt, or should characters on the same account and in the same mode share a wallet?
 
 ### Persistence checks
+
+Close a Private room before a guest collects a rare engine. Delete the universe and let the guest collect the engine elsewhere. Verify that a second character on the same account cannot claim it and that retrying collection after a disconnect cannot duplicate it. Repeat after the deadline and verify that the claim has expired.
+
+Test an included item below the rarity threshold and an excluded item above it. Only the first enters Lost and Found. Pick up the first item before despawn in another run and verify that no claim appears. Repeat with the same item lost from a Mediumcore wreck and confirm it stays lost.
 
 Have a guest recover the flight recorder, then delete that character after the session ends. Verify that the investigator can still receive the evidence and that a new character with the same name inherits neither the guest's journal nor their relationships. Delete the inactive universe separately and verify that the owner's characters and both accounts' shared stashes survive.
 
@@ -552,6 +564,12 @@ Trace one event into the internal world journal and two characters' personal jou
 **Output.** A data ownership specification covering identities, authoritative writes, save timing and recovery examples.
 
 ## Phase 4 — Gameplay systems
+
+### Item rarity and recovery
+
+Define item rarity tiers, expected drop rates and how readily players can replace lost gear. Use these to choose the [Lost and Found](#lost-and-found) threshold and identify individual exceptions. Playtesting can then check whether the rule protects important finds while keeping ordinary pickups worthwhile.
+
+### Gameplay review
 
 Consider whether Softcore characters should have an optional reason to return to their corpse or wreck. If adopted, the player could recover what remains after [session cleanup](#session-cleanup) at their spawn point or directly in their inventory. An extra penalty for using that fallback is an open question. The current [death penalty](phase-1-game-design.md#death-penalties) remains durability damage alone.
 
