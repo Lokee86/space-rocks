@@ -475,9 +475,21 @@ When a character repeatable quest has a cooldown, store its next available time 
 
 When a [Public universe expires](#public-universe-dormancy-and-expiry), delete the world and every character's records tied exclusively to it. These include map discoveries, quest inventory, individual quest progress and completion records for that universe, personal journal entries and respawn point selections. Preserve ordinary inventory, character progression, faction standing, character-wide quest cooldowns and shared stashes. Leave all other universes and their character records intact.
 
-**Current question.** Can two different characters on the same online account play at the same time on separate devices, or can the account have only one character in play at a time?
+### Online account sessions
+
+An online account has one active login and at most one character in play. The limit applies in menus, lobbies and gameplay. A successful sign-in automatically signs the account out everywhere else. No confirmation on the old device is required. A failed attempt leaves the current login alone.
+
+Apply the [account session policy](../domains/platform/account-and-identity-systems.md#tokensession-policy) to all devices. Once the new login succeeds, reject input, inventory changes and reconnect attempts from the old session. A delayed disconnect from that session cannot sign out the new one.
+
+If the previous device was in a match, apply the usual [combat disconnect rules](#disconnects-during-combat). The character remains subject to damage and death under those rules. A [reconnect](#returning-to-a-universe) restores control of the existing character in place. Changing devices cannot put a second character in play or reset the reconnect window.
+
+**Current question.** Should private universe owners be able to restore an earlier save, or should a universe always resume from its latest saved state?
 
 ### Persistence checks
+
+Sign in on a second device while the first is in a menu, a lobby and a live match in separate trials. Try a failed sign-in before each successful one. Verify that only the successful sign-in displaces the first session. Send a delayed stash withdrawal and a reconnect request from the old session. Neither may change the account or interrupt the new session.
+
+Repeat during a Hardcore fight. Reconnect on the second device and verify that damage persists and only one device controls the character. If the character dies before reconnecting, apply retirement once. Verify that switching devices again cannot extend the original disconnect deadline.
 
 Have two characters collect supplies independently before meeting the merchant. Turn in one character's supplies twice using two batches on a job without a cooldown. Verify that only the delivering character receives the two payouts and that the other character's supplies survive both turn-ins, a Mediumcore death and a visit to another universe. On a universe repeatable job, verify that a second character can finish after the first and that neither can repeat it in that universe.
 
@@ -499,7 +511,7 @@ Verify that a [room ban](#local-moderation) cannot be bypassed by switching char
 
 Test the [cooperative session](phase-1-game-design.md#cooperative-session) with a guest who retrieves the flight recorder before meeting the investigator, then disconnects. Save and reopen with the owner alone. Verify that the recovery flag persists, the investigator still needs the evidence and the owner's first interaction completes the handoff. Repeat with two players talking to the investigator at once. Resolve the objective once, preserve the identities of both finder and speaker, and keep their journal entries private. A fresh universe still has its own investigation.
 
-Apply the same ownership model to [Local Profiles and online accounts](#local-single-player-and-online-solo-play). Keep character progression, universe state and shared definitions separate. Trace a Softcore pilot taking a [cannon that drops only on Hard](phase-1-game-design.md#difficulty-and-loot) into a Normal universe. Verify that a Softcore recipient who has never played on Hard can trade for it and equip it, and that neither trading nor storage can move it into Hardcore. Decide how to handle concurrent use, interrupted saves, restored timelines and duplicate grants.
+Apply the same ownership model to [Local Profiles and online accounts](#local-single-player-and-online-solo-play). Keep character progression, universe state and shared definitions separate. Trace a Softcore pilot taking a [cannon that drops only on Hard](phase-1-game-design.md#difficulty-and-loot) into a Normal universe. Verify that a Softcore recipient who has never played on Hard can trade for it and equip it, and that neither trading nor storage can move it into Hardcore. Apply the [single-login rule](#online-account-sessions) to concurrent access. Decide how to handle interrupted saves, restored timelines and duplicate grants.
 
 Extend the [existing player-data routes](../../domains/platform/player-data-routing-flow.md) for RPG saves. Keep Guest data transient, [Local Profile data in embedded SQLite](../../../services/game-server/cmd/game-server/player_data_local_store_localpackage.go) and authenticated account data in PostgreSQL through the API. Define character and universe save boundaries, migrations and recovery within each route. Preserve the ban on transferring offline progression into online accounts. Evaluate Reliquary for memories. Consult [inventory and hangar](../domains/gameplay/inventory-and-hangar.md) and [compatibility and migrations](../domains/technical/compatibility-versioning-and-migrations.md).
 

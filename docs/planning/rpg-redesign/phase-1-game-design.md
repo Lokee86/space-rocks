@@ -98,7 +98,7 @@ The [existing player experience plan](../domains/gameplay/player-experience-syst
 
 ## Session design
 
-Players [select a character at login](planning-roadmap.md#character-selection-at-login) and keep that character across lobbies, missions, Arcade matches and campaign visits. To change characters, log out and choose again at the next login.
+Players [select a character at login](planning-roadmap.md#character-selection-at-login) and keep that character across lobbies, missions, Arcade matches and campaign visits. To change characters, log out and choose again at the next login. An online account can have [one active login](planning-roadmap.md#online-account-sessions). Signing in successfully on another device automatically signs out the previous device, even in a menu or lobby.
 
 The recurring loop is to choose a goal, prepare a loadout, pursue the goal in space or on foot, then use what happened to decide what to do next. A new piece of gear can change how a character fights. A discovery or a change in the universe can give that character a new destination even when their equipment stays the same.
 
