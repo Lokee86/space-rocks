@@ -60,7 +60,7 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 | A station that turns hostile while a pilot is inside still allows departure. | A pilot who reaches their ship can launch. Station defenses can target the ship immediately on launch. |
 | A Hardcore universe remembers character deaths. | Those deaths remain part of its history across sessions. Softcore deaths generally leave no lasting narrative record. |
 | Named NPCs can die permanently in any universe. | Even a central campaign character stays dead. Later events and conversations must respect that death. |
-| Characters have three death penalty tiers. | Softcore takes durability damage, Mediumcore adds recoverable inventory drops and Hardcore retires to Softcore. |
+| Characters have three death penalty tiers. | Softcore takes durability damage and drops some carried Orebits. Mediumcore also drops carried items. Hardcore retires to Softcore. |
 | Softcore and Mediumcore characters keep their ships and equipped gear. | At zero durability, the player must repair the ship or item before using it again. |
 | Each universe has a difficulty tier such as Easy, Normal or Hard. | Encounters scale dynamically with player power on every tier. Difficulty is independent of character modes such as Softcore and Hardcore. |
 | Higher difficulties improve drop rates. A small selection of gear drops only on Hard. | Characters in the same mode can trade freely. Difficulty places no restrictions on trading or equipping gear. |
@@ -259,8 +259,8 @@ Apply the character's chosen penalty once per death in campaign play and one-sho
 
 | Character tier | Universe mode | Death penalty |
 | --- | --- | --- |
-| Softcore | Softcore | Equipment takes durability damage. The character keeps carried items. |
-| Mediumcore | Softcore | Equipment takes the same durability damage. The character also drops recoverable items from carried inventory. |
+| Softcore | Softcore | Equipment takes durability damage. The character drops some carried Orebits and keeps their items. |
+| Mediumcore | Softcore | The same durability and currency penalties apply. The character also drops items from carried inventory. |
 | Hardcore | Hardcore | Death permanently retires the character to ordinary Softcore, even if teammates win the encounter. |
 
 Mediumcore shares Softcore recovery, trading, storage and narrative rules. Only the inventory drop differs. The host's choice of character never changes another player's penalty.
@@ -283,7 +283,9 @@ If the intended station has been destroyed or become hostile, use another eligib
 
 ## Wreck recovery
 
-Only Mediumcore characters drop inventory on death. Recover the dropped items from the ship's wreck in space or the character's corpse on foot. Any items still there when the [universe empties](#player-storage-and-dropped-items) are lost. For now, “cargo” describes items carried aboard. This rule can work with a single carried inventory and does not require a separate cargo hold.
+Softcore and Mediumcore characters drop a portion of their carried Orebits at the ship's wreck in space or the character's corpse on foot. Mediumcore characters also drop items from carried inventory. Anyone who can loot the site can take the drops under the [same world pickup rules](planning-roadmap.md#wallets-and-death-drops) whether an NPC or a player caused the death. Unclaimed drops are lost when the [universe empties](#player-storage-and-dropped-items).
+
+For now, “cargo” describes items carried aboard. This rule can work with a single carried inventory and does not require a separate cargo hold.
 
 The [inventory and hangar plan](../domains/gameplay/inventory-and-hangar.md#hangarinventory-model) tracks everything a player owns, including spare ships. Wreck recovery concerns what the character was carrying on that trip. Keep the durability rules for equipped gear and the existing storage rules intact.
 
@@ -317,11 +319,11 @@ For example, a Hardcore pilot dies defending a shipyard. The universe retains th
 
 ## Player storage and dropped items
 
-Give players generous storage from the start and let them unlock more space. A pilot can keep a spare loadout in private storage and put a cannon in the shared stash for another character on the same account and mode. The starting capacity, size of each expansion and unlock method remain open.
+Give players generous storage from the start and let them unlock more space. A pilot can keep a spare loadout in private storage and put a cannon in the shared stash for another character on the same account and mode. The starting capacity, size of each expansion and unlock method remain open. Players can deposit and withdraw Orebits through that same stash. Each character keeps an individual wallet and is responsible for their own repair debt.
 
 Stored items persist when the universe empties. If players can leave equipment in a station locker in the future, the locker and its contents stay in that universe. A character retiring to Softcore takes their personal inventory with them and leaves any such deposits behind.
 
-When the last player leaves the entire universe, remove remaining player drops, player corpses and wrecks from player deaths. This includes unrecovered Mediumcore inventory, even when the owner ends the session for everyone. Players keep their ships and equipped gear under the usual [death penalties](#death-penalties).
+When the last player leaves the entire universe, remove remaining player drops, player corpses and wrecks from player deaths. This includes unclaimed Orebits and Mediumcore inventory, even when the owner ends the session for everyone. Players keep their ships and equipped gear under the usual [death penalties](#death-penalties).
 
 If a pilot logs out while another player is still in a station elsewhere, that departure alone does not trigger cleanup. Important uncollected encounter drops qualify for [time-limited recovery](planning-roadmap.md#lost-and-found) when they would otherwise disappear. Players must claim them on the character who earned them. Naturally occurring resources and wrecks created by world events have separate lifecycles.
 

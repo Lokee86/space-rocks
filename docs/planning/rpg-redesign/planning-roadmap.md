@@ -210,7 +210,7 @@ Test **End session for everyone** with a Hardcore owner and guest both under NPC
 
 ### Session cleanup
 
-Apply [cleanup](phase-1-game-design.md#player-storage-and-dropped-items) when the entire universe empties, including an owner shutdown. Despawn player corpses and wrecks from player deaths along with any unrecovered Mediumcore items. Verify that leaving one player in a distant interior prevents this cleanup. After everyone leaves, reopen the universe and check that the corpses, wrecks and lost items are all gone.
+Apply [cleanup](phase-1-game-design.md#player-storage-and-dropped-items) when the entire universe empties, including an owner shutdown. Despawn player corpses and wrecks from player deaths along with unclaimed Orebits and Mediumcore items. Verify that leaving one player in a distant interior prevents this cleanup. After everyone leaves, reopen the universe and check that the corpses, wrecks and lost items are all gone.
 
 ### Returning to a universe
 
@@ -499,9 +499,21 @@ Move each eligible drop to the earning character's Lost and Found. The player mu
 
 Keep pending claims with the character across universes and activities. A guest can claim an item without returning to the original Private universe. Deleting or expiring that universe cannot erase the claim. A character who retires from Hardcore retains their pending claims under the [normal retirement rules](phase-1-game-design.md#hardcore-retirement). Keep the original expiry and allow one collection per drop.
 
-**Current question.** Should each character have their own Orebits balance and repair debt, or should characters on the same account and in the same mode share a wallet?
+### Wallets and death drops
+
+Each character has an individual [Orebits wallet](../domains/gameplay/shop-commerce-and-economy.md#currency-and-wallet-policy). A character can deposit funds into the account's shared stash for that mode and withdraw them into their wallet. Repair debt stays with the character who incurred it. A repair on credit never draws on another character or the shared stash.
+
+In campaigns and one-shot missions, a Softcore or Mediumcore death drops a portion of the character's positive wallet balance. A zero or negative balance produces no drop. Mediumcore also risks carried items. Stored funds and gear stay safe. Arcade retains its [round-end participation penalty](phase-1-game-design.md#softcore-participation-and-death-penalties).
+
+Use ordinary world pickup rules at the [wreck or corpse](phase-1-game-design.md#wreck-recovery) for both PvE and PvP deaths. Another player can collect what the character lost. Each drop exists once, with no reservation for the original owner or the killer. Personal encounter rolls remain separate. Unclaimed death drops disappear at [session cleanup](#session-cleanup) and never enter [Lost and Found](#lost-and-found).
+
+**Current question.** During a campaign, can characters access storage from anywhere or must they reach a location that offers storage services?
 
 ### Persistence checks
+
+Deposit Orebits with one character and withdraw them with another in the same mode. Verify that switching modes cannot reach the deposit. Put the first character in repair debt and check that the second character and shared stash retain their balances. Retry an interrupted transfer and verify that the funds move once.
+
+Repeat a death under NPC fire and in PvP. Have another player and the owner try to collect the same drop. Verify that only one pickup succeeds, even after a retry. Leave another drop until the room closes and verify that neither player can recover it afterward.
 
 Close a Private room before a guest collects a rare engine. Delete the universe and let the guest collect the engine elsewhere. Verify that a second character on the same account cannot claim it and that retrying collection after a disconnect cannot duplicate it. Repeat after the deadline and verify that the claim has expired.
 
@@ -547,7 +559,7 @@ Test [piloted ship destruction](phase-1-game-design.md#death-penalties) in campa
 
 Test [wreck recovery](phase-1-game-design.md#wreck-recovery) with a Mediumcore pilot carrying a spare weapon and freshly collected materials. Verify that each item assigned to the wreck can be recovered exactly once, equipped gear takes durability damage and stored items remain untouched. Recover one item and leave the rest. After [session cleanup](#session-cleanup), verify that the pilot keeps the recovered item, loses the rest of the drops and can still repair and use the same ship.
 
-Test a Softcore pilot and a Mediumcore pilot in the same Softcore universe. Both take durability damage and only the Mediumcore pilot drops carried items, regardless of who opened the universe. Verify direct trading, shared stash access for characters on the same account and exclusion from Hardcore universes and storage.
+Test a Softcore pilot and a Mediumcore pilot in the same Softcore universe. Give both a positive wallet balance. Both take durability damage and drop Orebits. Only the Mediumcore pilot drops carried inventory, regardless of who opened the universe. Verify direct trading, shared stash access for characters on the same account and exclusion from Hardcore universes and storage.
 
 Test [durability and repair credit](phase-1-game-design.md#durability-and-repair-credit) with a solo Softcore pilot away from a station, one ship at zero durability and no Orebits. Verify that the pilot can reach repairs without flying the broken ship, repair it on credit and resume play. Check that the balance persists across reconnects, ordinary purchases cannot add to the debt and earnings reduce it. Repeat while already in debt. For a broken weapon or module, verify that it stays owned and unusable until repaired.
 
@@ -571,7 +583,7 @@ Define item rarity tiers, expected drop rates and how readily players can replac
 
 ### Gameplay review
 
-Consider whether Softcore characters should have an optional reason to return to their corpse or wreck. If adopted, the player could recover what remains after [session cleanup](#session-cleanup) at their spawn point or directly in their inventory. An extra penalty for using that fallback is an open question. The current [death penalty](phase-1-game-design.md#death-penalties) remains durability damage alone.
+Tune the fraction of [carried Orebits lost on death](#wallets-and-death-drops) alongside repair costs. Compare the value of returning to a corpse or wreck with the risk of another player reaching it first. Check both space and on-foot play.
 
 Review each candidate against the Phase 1 gameplay loop. Identify how the selected systems interact and which rules they share.
 
