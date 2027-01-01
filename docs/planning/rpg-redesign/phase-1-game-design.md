@@ -501,7 +501,7 @@ After success or failure, players can [return to the same lobby](planning-roadma
 
 Players who want to reach endgame entirely on foot can choose standalone activities that start them at the action. Softcore and Mediumcore characters can use Arcade and one-shot missions. Active Hardcore characters rely on one-shot missions for this route because Arcade is unavailable to them. Progress earned this way leaves the campaign in each universe where its players left it.
 
-All four arcade modes, one-shot missions and campaign play contribute to the same progression. A Softcore pilot could earn currency in Score Attack, spend it on a ship module in the RPG and take that module into an arcade match.
+All four Arcade modes, one-shot missions and campaign play contribute to the same progression. A Softcore pilot could earn currency in Score Attack, spend it on a ship module in the RPG and bring it into any Arcade mode whose [match rules](planning-roadmap.md#arcade-equipment-and-consumables) allow it.
 
 Keep campaign events and objectives with their universe. An arcade victory can advance the pilot without changing the outcome of a conflict in a saved universe. Compare reward rates across activities when tuning difficulty and match rules.
 

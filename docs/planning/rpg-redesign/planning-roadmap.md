@@ -677,11 +677,19 @@ Ship and on-foot loadouts are independent. An affix can affect compatible items 
 
 Test a pilot with a ship bonus and a personal bonus that affect the same statistic. Equip and remove each source in turn. Check that only compatible targets in its own loadout change. Dock and launch repeatedly, then reconnect. Verify that each active bonus applies once and that the other loadout stays unchanged.
 
-### Temporary weapon pickups
+### Arcade equipment and consumables
 
-The [arcade loadout plan](../domains/gameplay/player-build-and-loadouts.md#pickup-interaction) lets a weapon pickup fill a compatible empty slot or temporarily replace a fitted weapon for the run. A campaign can span many sessions, and players may depend on a fitted weapon for several equipment interactions.
+Use the existing [mode presets](../domains/gameplay/modes-and-match-rules.md#preset-driven-room-modes) to decide what players can bring into each Arcade round. A preset can allow a full personal loadout, restrict specific equipment or provide the entire kit. Leave the choice for each mode open. A character can still [earn persistent rewards](phase-1-game-design.md#shared-progression) in a round that supplies all its equipment.
 
-**Current question.** Should temporary weapon pickups also appear in campaigns, or should campaign weapon drops go into inventory for the player to equip deliberately?
+The planned [BuildEligibility](../domains/gameplay/player-build-and-loadouts.md#buildeligibility) checks the resolved rules against the character's equipment before selection. Show eligible choices and explain restrictions. The server validates the submitted build against the same rules. Extend the [existing restriction categories](../domains/gameplay/player-build-and-loadouts.md#mode-rule-restriction-categories) to cover RPG equipment and affixes.
+
+Keep temporary power-up pickups in Arcade. Where the preset permits it, a [weapon pickup](../domains/gameplay/player-build-and-loadouts.md#pickup-interaction) can fill an empty compatible slot or temporarily replace a weapon for the round. Neither issued gear nor a pickup changes the saved loadout.
+
+In campaigns and one-shot missions, collect weapons into inventory and equip them deliberately. Players choose when to use consumables. For example, picking up a shield booster adds it to inventory. Using it consumes the item and starts the temporary effect.
+
+Test the same character in a restricted round and one with a fully issued kit. Verify that the server rejects a disallowed selection, temporary equipment disappears at round end and the character retains earned rewards. Check that collecting a booster in a mission leaves it available until the player activates it.
+
+**Current question.** When a mode supplies the full kit, how should the [round-end participation penalty](phase-1-game-design.md#softcore-participation-and-death-penalties) work if the character used none of their own equipment?
 
 ### Universe threat levels
 
