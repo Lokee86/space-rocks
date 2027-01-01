@@ -4,15 +4,17 @@ created: "2026-12-25"
 document_id: 759f1f0d-2f29-4401-8da1-697bbca63c4b
 document_type: general
 policy_exempt: false
-summary: Seven phases for designing the RPG and reconciling it with the arcade game and preserved P4 work.
+summary: Seven phases for designing a new action RPG in Rust and Bevy, drawing on selected Space Rocks concepts.
 ---
-# Space Rocks RPG planning roadmap
+# Bevy action RPG planning roadmap
 
 Parent index: [RPG Redesign](!INDEX.md)
 
 ## Purpose
 
-Define what players will do in Space Rocks, then determine what the game needs to support that experience. Preserve the reasoning in the [original development roadmap](../development-roadmap.md) while the RPG design takes shape.
+Build a new multiplayer action RPG from scratch in Rust with Bevy. The [game design](phase-1-game-design.md) and the decisions recorded here carry forward. Continue Phase 4 where it left off.
+
+Use Space Rocks as a design reference. For example, keep the distinction between a room, a match and its simulation, then design how Bevy runs that simulation. Links to the [original development roadmap](../development-roadmap.md), source code and service documentation explain where ideas came from. The new game has no requirement to port that code, reproduce its service layout or support its clients and saves.
 
 ## Overview
 
@@ -34,13 +36,13 @@ Describe a typical session from the player's perspective. Establish the core act
 
 Give exploration a dedicated design pass. Describe what motivates a player to leave a known route, what they might discover in space or on foot and why the discovery matters. Check the loop against players who prefer to spend most of their time in either setting.
 
-**Output.** A high-level design for the whole game with an example session, a repeatable gameplay loop and explicit deferrals. Use the [player experience plan](../domains/gameplay/player-experience-systems.md) to identify what changes.
+**Output.** A high-level design for the whole game with an example session, a repeatable gameplay loop and explicit deferrals. Compare the proposed flow with the [Space Rocks player experience plan](../domains/gameplay/player-experience-systems.md).
 
 ## Phase 2 — World and simulation architecture
 
 ### One room, one match, one simulation
 
-Keep the [existing room and match lifecycle](../../services/game-server/rooms/room-match-lifecycle.md). A room runs one match at a time. Each match has one authoritative simulation, even when all eight players are on different maps.
+A room runs one match at a time. Each match has one authoritative simulation, even when all eight players are on different maps. This preserves the [room and match lifecycle](../../services/game-server/rooms/room-match-lifecycle.md) as a design rule. Sectors and interiors are locations within that simulation.
 
 | Scope | Responsibility |
 | --- | --- |
@@ -408,7 +410,7 @@ Test two pilots speaking separately to the same investigator. While one asks abo
 
 ### Campaign room capacity
 
-Use the [existing room limit](../../services/game-server/rooms/lobby-and-start-rules.md) across all sectors and interiors in a campaign. The server currently sets [playerids.MaxPlayers](../../../services/game-server/internal/playerids/playerids.go) to eight. [Room creation](../../../services/game-server/internal/rooms/room_creation.go) accepts a lower capacity. Keep the limit in one place so it can change without revising each location or mission.
+Set a configurable limit of eight players per room across all sectors and interiors. Allow a room to use a lower capacity. Keep the limit in one place so it can change without revising each location or mission. See the [Space Rocks room rules](../../services/game-server/rooms/lobby-and-start-rules.md) for the original rationale.
 
 Test eight pilots together, then spread them across sectors and interiors. Verify that docking and jumping preserve each player's room slot and a ninth player cannot join in either case. Repeat with a lower configured capacity. Compare [server tick times](../domains/technical/runtime-performance-and-scale-budget.md) for the grouped and distributed cases.
 
@@ -422,9 +424,9 @@ With guests still playing in universe A, try to start universe B from the same a
 
 Run the same campaign rules and authoritative simulation on the local or hosted game server. Each saved Local Profile and each online account can own multiple characters and multiple universes independently. Use the same [character selection and progression rules](phase-1-game-design.md#session-design) in both environments.
 
-Reuse the [existing local single-player path](../../domains/technical/local-singleplayer-routing-flow.md) for offline campaigns. The packaged client connects to the [local game server](../../../services/game-server/cmd/game-server/listen_address_localpackage.go) over loopback. The server [creates a non-joinable room](../../../services/game-server/internal/rooms/manager.go) and [starts the authoritative simulation](../../../services/game-server/internal/rooms/lifecycle.go) without requiring online login. The existing [release checks](../../../tools/release/README.md) cover local matches and profile persistence. Extend those checks to campaign saves as the RPG is built.
+Run the same authoritative game rules locally and online. The offline package starts a local simulation in a non-joinable room without requiring online login. Test that local campaigns can start, save and resume without a network connection. The [Space Rocks local server](../../domains/technical/local-singleplayer-routing-flow.md) illustrates one way to do this. Phase 6 covers how the local simulation runs in the Bevy package.
 
-Keep the [identity rules](../domains/platform/account-and-identity-systems.md#migration-transfer-and-merge) and [player-data mode checks](../../../services/player-data/playerdata/mode_policy.go). Guest and Local Profile are local identities. An authenticated player alone in a Closed online room can [change access](#changing-access-during-play) without restarting. A local room cannot open to online players or transfer progress into an authenticated account.
+Preserve the [identity rules](../domains/platform/account-and-identity-systems.md#migration-transfer-and-merge) in both deployments. Guest and Local Profile are local identities. An authenticated player alone in a Closed online room can [change access](#changing-access-during-play) without restarting. A local room cannot open to online players or transfer progress into an authenticated account.
 
 Test an offline campaign with a saved Local Profile while the account API is unavailable. Verify that it stays out of room discovery. Separately, invite a guest into a Closed online room and verify that neither local characters nor local saves appear in the online session.
 
@@ -464,12 +466,12 @@ Keep character and universe identities independent of names, sessions and room I
 
 ### Authority and storage routes
 
-Use the [existing player-data routes](../../domains/platform/player-data-routing-flow.md). The authoritative game server validates the action and its outcome. The player-data layer routes writes by identity. The client requests actions and displays the result. Apply the same game rules on the [local and hosted servers](#local-single-player-and-online-solo-play).
+Carry forward the [separation of local and hosted data](../../domains/platform/player-data-routing-flow.md). The authoritative game server validates the action and its outcome. The player-data layer routes writes by identity. The client requests actions and displays the result. Apply the same game rules on the [local and hosted servers](#local-single-player-and-online-solo-play).
 
 | Identity | Planned RPG save destination |
 | --- | --- |
 | Guest | Temporary state for this local session only. |
-| Saved Local Profile | [Embedded SQLite](../../../services/game-server/cmd/game-server/player_data_local_store_localpackage.go) through the local store. |
+| Saved Local Profile | Embedded SQLite through the local store. |
 | Authenticated account | PostgreSQL through the account API. This includes solo play in a Closed online room. |
 
 Never import local progression into hosted accounts. Keep game facts and journal permissions available independently of narrative inference. Evaluate Reliquary for retrieving memories against the [journal rules](phase-1-game-design.md#personal-and-world-journals) in Phase 5.
@@ -679,9 +681,9 @@ Test a pilot with a ship bonus and a personal bonus that affect the same statist
 
 ### Arcade equipment and consumables
 
-Use the existing [mode presets](../domains/gameplay/modes-and-match-rules.md#preset-driven-room-modes) to decide what players can bring into each Arcade round. A preset can allow a full personal loadout, restrict specific equipment or provide the entire kit. Leave the choice for each mode open. A character can still [earn persistent rewards](phase-1-game-design.md#shared-progression) in a round that supplies all its equipment.
+Use [mode presets](../domains/gameplay/modes-and-match-rules.md#preset-driven-room-modes) to decide what players can bring into each Arcade round. Deathmatch uses personal loadouts. Other presets can allow full or restricted loadouts or supply all equipment. A character can still [earn persistent rewards](phase-1-game-design.md#shared-progression) in a round that supplies all its equipment.
 
-The planned [BuildEligibility](../domains/gameplay/player-build-and-loadouts.md#buildeligibility) checks the resolved rules against the character's equipment before selection. Show eligible choices and explain restrictions. The server validates the submitted build against the same rules. Extend the [existing restriction categories](../domains/gameplay/player-build-and-loadouts.md#mode-rule-restriction-categories) to cover RPG equipment and affixes.
+Apply the [loadout eligibility rules](../domains/gameplay/player-build-and-loadouts.md#buildeligibility) before selection. Show eligible choices and explain restrictions. The server validates the submitted build against the same rules. Include RPG equipment and affixes in the [restriction categories](../domains/gameplay/player-build-and-loadouts.md#mode-rule-restriction-categories).
 
 Keep temporary power-up pickups in Arcade. Where the preset permits it, a [weapon pickup](../domains/gameplay/player-build-and-loadouts.md#pickup-interaction) can fill an empty compatible slot or temporarily replace a weapon for the round. Neither issued gear nor a pickup changes the saved loadout.
 
@@ -689,7 +691,9 @@ In campaigns and one-shot missions, collect weapons into inventory and equip the
 
 Test the same character in a restricted round and one with a fully issued kit. Verify that the server rejects a disallowed selection, temporary equipment disappears at round end and the character retains earned rewards. Check that collecting a booster in a mission leaves it available until the player activates it.
 
-**Current question.** When a mode supplies the full kit, how should the [round-end participation penalty](phase-1-game-design.md#softcore-participation-and-death-penalties) work if the character used none of their own equipment?
+**Open question.** Should Deathmatch use the full power of a player's rolled stats and affixes, normalize equipment power while preserving build choices, or support both through match rules?
+
+If a mode supplies every item, decide how its [round-end participation penalty](phase-1-game-design.md#softcore-participation-and-death-penalties) works before including it. Deathmatch uses the personal equipment rule.
 
 ### Universe threat levels
 
@@ -769,7 +773,7 @@ Trace two uses of the same unwanted item in separate runs. Sell it to a merchant
 
 Check that crafting requires the ingredients and a crafting station. Under the baseline rules, a new character with both can make any item with a recipe. If a recipe has a progression requirement, check crafting before and after meeting it.
 
-**Output.** Focused system plans linked to the [gameplay planning index](../domains/gameplay/!INDEX.md). For each selected activity, define inputs, consequences, failure cases and a way to verify it in play.
+**Output.** Focused system plans for the new game. Use the [Space Rocks gameplay index](../domains/gameplay/!INDEX.md) for examples. For each selected activity, define inputs, consequences, failure cases and a way to verify it in play.
 
 ## Phase 5 — Adaptive narrative framework
 
@@ -789,7 +793,7 @@ Use the [journal example](phase-1-game-design.md#personal-and-world-journals) to
 
 Test [rare item naming](#equipment-variation) with a plasma cannon that rolls life steal and improved cooling. Equip or trade the cannon while the request is pending. Verify that a delayed name applies only to the intended copy, a duplicate reply cannot rename it again and a failed request leaves the item usable with its original stats.
 
-Evaluate a Rust component alongside the Go simulation. Identify which capabilities could belong to Enclave and which depend on Space Rocks. Trace a completed contract through a delayed response, a duplicate response and an unavailable model.
+Define how the narrative framework observes confirmed events and submits proposed actions to the authoritative Bevy simulation. Identify which capabilities could belong to Enclave and which depend on this game's rules. Trace a completed contract through a delayed response, a duplicate response and an unavailable model.
 
 **Output.** Narrative framework specification and integration contracts, including fallback behavior and the limits of narrative authority.
 
@@ -797,15 +801,17 @@ Evaluate a Rust component alongside the Go simulation. Identify which capabiliti
 
 Show [universe type and room access](#universe-type-and-room-access) separately in the room browser and join flow. Verify that [local moderation](#local-moderation) is available only to the private universe owner and that access to one game grants no platform-wide privileges.
 
-Review the existing menus against the [station start](phase-1-game-design.md#starting-at-a-station). Walk through selecting a character, creating or joining a compatible universe, arriving on foot and launching the starter ship. Identify any changes needed to pregame and docked access to inventory, hangar and shop functions. Check that players can still enter Arcade directly. Check that the in-game inventory, map and journal leave the action visible on smaller screens.
+Design the menus around the [station start](phase-1-game-design.md#starting-at-a-station). Walk through selecting a character, creating or joining a compatible universe, arriving on foot and launching the starter ship. Decide how to provide pregame and docked access to inventory, hangar and shop functions. Check that players can enter Arcade directly. Check that the in-game inventory, map and journal leave the action visible on smaller screens.
 
-Review networking, generated packet schemas, simulation budgets, Godot scene transitions, development tools, content creation, modding, authentication, hosting, packaging, deployment and verification. Verify the same campaign rules in the local package and the hosted deployment, including the separate identity and storage routes.
+Design the Rust and Bevy architecture for the agreed game. Define how the simulation advances independently of rendering, how local and hosted games run the same rules, and how clients stream nearby maps. Trace one pilot docking while another continues fighting outside. Confirm that changing what the first client renders leaves the shared simulation running and advances each entity only once per tick.
+
+Choose the network protocol, replication strategy, save formats, development tools and content workflow. Cover simulation budgets, modding, authentication, hosting, packaging, deployment and verification. Verify the same campaign rules in the local package and the hosted deployment, including the separate identity and storage routes.
 
 Measure [automatic save](#save-timing-and-recovery) costs during a busy eight-player encounter on each storage route. Test migration failures, lost responses and restarts during reward delivery. Choose the save interval for ordinary changes using measured tick times and the amount of progress at risk.
 
 Check that [guests can join an active private universe](phase-1-game-design.md#guest-access-at-launch) at launch without requiring a social system, Discord integration or permission to restart the universe independently.
 
-**Output.** Revised technical plans and measurable checks for the selected release scope. Start with the [realtime protocol](../protocol/realtime-protocol-architecture.md), [runtime budgets](../domains/technical/runtime-performance-and-scale-budget.md) and [quality gates](../domains/technical/verification-and-quality-gates.md).
+**Output.** A technical plan for the Bevy game with measurable checks for the selected release scope. Consult the Space Rocks [realtime protocol](../protocol/realtime-protocol-architecture.md), [runtime budgets](../domains/technical/runtime-performance-and-scale-budget.md) and [quality gates](../domains/technical/verification-and-quality-gates.md) for useful scenarios. Measure the new implementation independently.
 
 ## Phase 7 — Development roadmap
 
@@ -813,21 +819,11 @@ Set development milestones here once the full design and its dependencies are un
 
 For example, the RPG could already support salvaging a recorder, handing it over and saving the outcome. The framework could then use those same events to shape what an investigator says and how other characters respond. Design both parts together so the game records the facts the narrative will need.
 
-Compare each existing system and plan with the agreed design. Review main, the modes and match rules branch, and preserved P4 work separately. Check implementation, tests and dependencies before assigning a disposition.
+Derive the development plan from the agreed gameplay and technical requirements. For each milestone, describe a playable outcome, the systems it depends on and the checks that demonstrate it works. Use examples from Space Rocks when they clarify a requirement. Leave its branch integration and unfinished work on its own roadmap.
 
-Retain the four [standalone arcade modes](phase-1-game-design.md#standalone-arcade-modes). For changes to shared systems, verify that each mode can still start, play through to its own end condition and report results without loading a campaign. Identify which parts of the original roadmap serve both arcade and RPG play. Schedule any extra modes and remaining arcade work separately from the first playable campaign.
+Include the four [standalone Arcade modes](phase-1-game-design.md#standalone-arcade-modes). Verify that each can start, reach its own end condition and report results without loading a campaign. Decide their delivery order alongside the campaign and one-shot missions.
 
-| Disposition | Meaning |
-| --- | --- |
-| Retain | The existing design meets the requirement. |
-| Extend | Preserve the owner and add behavior. |
-| Redesign | Change a fundamental assumption or ownership boundary. |
-| Recover | Adapt preserved work with its tests and required contracts. |
-| Retire | Remove the requirement from the forward plan and preserve its history. |
-| Defer | Record the condition that would bring it back into scope. |
-| New | Define a new system and its responsibilities. |
-
-**Output.** A reconciliation register and a dependency-ordered implementation roadmap with playable milestones, release targets and acceptance tests. Record the reason and verification owner for each disposition.
+**Output.** A dependency-ordered implementation roadmap for the new game with playable milestones, release targets and acceptance tests.
 
 ## Related docs
 
@@ -838,4 +834,4 @@ Retain the four [standalone arcade modes](phase-1-game-design.md#standalone-arca
 
 ## Notes
 
-Technology choices and candidate activities remain open until the relevant design work settles them. Keep historical plans available when a decision changes.
+Rust and Bevy are settled. Record other technology choices as the relevant design work settles them. Keep historical plans available when a decision changes.

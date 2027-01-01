@@ -4,7 +4,7 @@ created: "2026-12-25"
 document_id: 82e9cfaf-7aff-4e74-8a92-a0bf03544fb4
 document_type: general
 policy_exempt: false
-summary: Planning sequence and design decisions for the Space Rocks multiplayer RPG.
+summary: Seven-phase design plan for a new multiplayer action RPG built from scratch in Rust and Bevy.
 ---
 # RPG Redesign
 
@@ -12,12 +12,14 @@ Parent index: [Planning](../!INDEX.md)
 
 ## Ownership
 
-This folder holds the seven-phase planning process for the RPG. The first three phases cover [game design](phase-1-game-design.md), [world and simulation architecture](planning-roadmap.md#phase-2--world-and-simulation-architecture) and [persistence and data ownership](planning-roadmap.md#phase-3--persistence-and-data-ownership). Continue with [Phase 4 — Gameplay systems](planning-roadmap.md#phase-4--gameplay-systems).
+This folder holds the design for a new game built from scratch in Rust with Bevy. Keep the agreed RPG design and draw selectively on Space Rocks for additional ideas. The [roadmap](planning-roadmap.md#purpose) explains how to use the earlier material.
+
+The first three phases cover [game design](phase-1-game-design.md), [world and simulation architecture](planning-roadmap.md#phase-2--world-and-simulation-architecture) and [persistence and data ownership](planning-roadmap.md#phase-3--persistence-and-data-ownership). Continue with [Phase 4 — Gameplay systems](planning-roadmap.md#phase-4--gameplay-systems).
 
 ## Does Not Belong
 
 - Current implementation contracts, which belong in the service, protocol and domain documentation.
-- Copies of the existing arcade plans. Link to their owners and record how the new design affects them.
+- Copies of Space Rocks plans. Link to the source and describe which ideas the new game adopts.
 
 ## Direct Files
 <!-- doc-ledger:files:start -->
@@ -41,4 +43,4 @@ This folder holds the seven-phase planning process for the RPG. The first three 
 
 ## Notes
 
-The phase numbers here describe design work. The P0 through P11 labels in the development roadmap retain their original meaning.
+Phase numbers describe design work for the new game. P0 through P11 refer to the original Space Rocks roadmap.

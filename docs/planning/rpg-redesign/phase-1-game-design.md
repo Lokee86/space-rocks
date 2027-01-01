@@ -4,7 +4,7 @@ created: "2026-12-25"
 document_id: 0bb2ff22-dcae-4db3-a5c5-338a931f7a95
 document_type: general
 policy_exempt: false
-summary: Agreed player experience, gameplay loop, campaign rules and deferred decisions for the Space Rocks RPG.
+summary: Agreed player experience, gameplay loop, campaign rules and deferred decisions for a new action RPG built in Bevy.
 ---
 # Phase 1 — Game design and scope
 
@@ -12,11 +12,11 @@ Parent index: [RPG Redesign](!INDEX.md)
 
 ## Purpose
 
-Space Rocks already has a playable multiplayer arcade game. Describe the full intended game from the player's perspective, including how the RPG and Arcade fit together. [Phase 7](planning-roadmap.md#phase-7--development-roadmap) sets development milestones.
+This design describes a new game built from scratch in Rust and Bevy. It draws on selected ideas from Space Rocks, including arcade combat and configurable match rules. [Phase 7](planning-roadmap.md#phase-7--development-roadmap) sets development milestones.
 
 ## Overview
 
-Space Rocks is a multiplayer action RPG with simple arcade combat in space and on foot. Its purpose is to demonstrate how an adaptive narrative engine can support one authored campaign built around a central conflict. Players bring established characters into a shared universe where earlier decisions shape later encounters.
+The game is a multiplayer action RPG with simple arcade combat in space and on foot. Its purpose is to demonstrate how an adaptive narrative engine can support one authored campaign built around a central conflict. Players bring established characters into a shared universe where earlier decisions shape later encounters.
 
 Keep the action RPG systems simple. Focus the project's ambition on how the adaptive narrative responds to what players do.
 
@@ -24,8 +24,8 @@ Keep the action RPG systems simple. Focus the project's ambition on how the adap
 
 | Decision | Consequence for play |
 | --- | --- |
-| Space Rocks is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
-| Keep the four existing arcade modes alongside the RPG. | Players can start an Arcade Survival, Score Attack, Free-for-all Deathmatch or Team Deathmatch session without starting a campaign. |
+| The game is a multiplayer action RPG. | Fighting bosses and pursuing different or better gear are examples of what could bring players back. |
+| Include four standalone Arcade modes alongside the campaign. | Players can start an Arcade Survival, Score Attack, Free-for-all Deathmatch or Team Deathmatch session without starting a campaign. |
 | Campaign universes and configurable matches offer non-PvP (default) and PvP. | In non-PvP, opponents can fight each other if both flag for PvP. |
 | Arcade, one-shot missions and narrative play advance the same character progression. | Active Hardcore characters can enter narrative universes and one-shot missions. Retirement unlocks Arcade and preserves access to one-shot missions. |
 | Softcore Arcade participation carries a persistent equipment penalty once per round. | At round end, apply damage comparable to one narrative death regardless of the number of deaths in the round. |
@@ -162,7 +162,7 @@ For example, if hidden gates are included, a player might find a shortcut to a m
 
 ## Shared combat mechanics
 
-Players move, turn, target and fire on foot using the same rules they learned in a ship. Use the existing [input and targeting](../../services/client/input-and-targeting.md) and [weapon mechanics](../../systems-design/combat/weapons.md) in both settings.
+Players move, turn, target and fire on foot using the same rules they learned in a ship. Draw on the Space Rocks [input and targeting](../../services/client/input-and-targeting.md) and [weapon mechanics](../../systems-design/combat/weapons.md) when designing both settings.
 
 For example, a character might come to a stop sooner than a ship when the player releases the movement control. A corridor wall can block a shot that would have a clear path in open space. The exact physics values and terrain interactions remain open.
 
@@ -479,7 +479,7 @@ One option is to reuse recipes for upgrades and modifications by including an ex
 
 ## Standalone arcade modes
 
-Keep all four modes playable as the RPG develops. The [original development roadmap](../development-roadmap.md) remains a source of planned work for both parts of the game. Its ship loadouts, equipment and encounter systems are candidates for reuse. Additional arcade modes and completing more of that roadmap are options for later releases. Their scope and timing remain open.
+Include Arcade Survival, Score Attack, Free-for-all Deathmatch and Team Deathmatch. Deathmatch players bring their own equipment. The [match rules](planning-roadmap.md#arcade-equipment-and-consumables) determine which parts of a personal loadout apply in each mode. Additional Arcade modes remain optional.
 
 Arcade and one-shot missions use [separate lobbies](planning-roadmap.md#separate-arcade-and-mission-lobbies). Each room keeps the activity advertised in the browser for its entire lifetime. To switch between Arcade and missions, leave the current lobby and join or create another one.
 
@@ -568,7 +568,7 @@ The high-level game design is complete. The sessions above illustrate the intend
 
 - **World and persistence.** [Phase 2](planning-roadmap.md#phase-2--world-and-simulation-architecture) covers room lifetimes, travel between maps and off-screen events. Phase 3 covers save boundaries and recovery.
 - **Gameplay and playtesting.** Refine world generation, encounter scaling, loot, respawn locations, Mediumcore drops and merchant rotations. Compare these choices against the solo and cooperative sessions.
-- **Narrative and platform.** Define the narrative framework, its integration with the simulation and any menu changes in Phases 5 and 6.
+- **Narrative and platform.** Define the narrative framework, its integration with the simulation and the Bevy game's menus in Phases 5 and 6.
 - **Possible later features.** Revisit guest access to inactive private universes, escape pods, robotic companions and additional Arcade modes separately.
 
 ## Related docs
