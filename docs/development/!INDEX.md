@@ -18,6 +18,7 @@ Development documentation owns repository-wide maintenance, verification, covera
 - [behavioral-contract-matrix.md](behavioral-contract-matrix.md) - Critical behavioral invariants and the tests or gates that protect them.
 - [documentation-audit.md](documentation-audit.md) - Current documentation audit scope, findings, remediation status, and retained debt.
 - [documentation-coverage.md](documentation-coverage.md) - Mapping from production boundaries to canonical current documentation.
+- [p4-modes-match-rules-functional-audit-4316250.md](p4-modes-match-rules-functional-audit-4316250.md) - Archived functional audit of feature/p4-modes-match-rules at 4316250 with 23 findings, evidence and regression probes.
 <!-- doc-ledger:files:end -->
 
 ## Direct Folders
